@@ -1,0 +1,22 @@
+export const NavbarMenu = [
+    {
+        id:1,
+        title:"home",
+        link:"/"
+    },
+    {
+        id:2,
+        title:"Service",
+        link:"/"
+    },
+    {
+        id:3,
+        title:"Products",
+        link:"/"
+    },
+    {
+        id:3,
+        title:"about",
+        link:"/"
+    }
+  ]
