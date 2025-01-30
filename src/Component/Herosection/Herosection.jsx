@@ -11,7 +11,7 @@ import { slides } from '../../MockData/data';
 
 const Herosection = () => {
   return (
-     <div className="herosection h-screen w-full flex items-center justify-center">
+     <div className="herosection h-65vh w-full flex items-center justify-center">
       <Swiper
         direction="horizontal"
         spaceBetween={50}
@@ -32,7 +32,7 @@ const Herosection = () => {
               transition={{ duration: 0.8, ease: 'easeInOut' }}
               className="relative text-center"
             >
-              <img src={slides.image} alt={`Slide ${index + 1}`} className="w-full h-[100vh] rounded-[20px]" />
+              <img src={slides.image} alt={`Slide ${index + 1}`} className="w-full h-[65vh] rounded-[20px]" />
               <div className="absolute inset-0 flex items-center justify-center bg-[#0000007d] rounded-[20px]">
                 <h2 className="text-4xl font-bold text-white p-4 ">{slides.title}</h2>
               </div>
