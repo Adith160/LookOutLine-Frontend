@@ -1,0 +1,24 @@
+.herosection {
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    border-radius: 20px;
+    padding: 0rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+  }
+  .swiper-button-next , .swiper-button-prev{
+    display: none;
+  }
+  .swiper-pagination-fraction, .swiper-pagination-custom, .swiper-horizontal > .swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal{
+        width: 2%;
+        top: 21rem;
+        left: 80rem;
+}
+.swiper-pagination-bullet {
+    background: #ffffff;
+}
