@@ -1,0 +1,28 @@
+export const LoginStyle ={
+    main:"flex h-[100vh] w-[136vh] justify-center items-center m-auto",
+    leftmain:"flex w-1/2 bg-gray-50 h-[68vh]",
+    left1:"text-center",
+    leftimg:"w-full h-full mx-auto",
+    rightmain:"flex flex-col justify-center items-center w-full lg:w-1/2 bg-white p-[1.9vh]",
+    welcome:"text-3xl font-bold text-gray-900",
+    details:"text-gray-500 mb-6",
+    form:"w-full max-w-md",
+    form1:"mb-4",
+    email:"block text-gray-700",
+    emailbox:"w-full p-3 mt-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500",
+    passwordiv:"mb-4",
+    password:"block text-gray-700",
+    passwordbox:"w-full p-3 mt-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500",
+    forgot:"flex items-center justify-between mb-6",
+    label:"flex items-center",
+    input:"mr-2",
+    rememberme:"text-gray-600 text-sm",
+    forgotbox:"text-orange-600 text-sm hover:underline",
+    submit:"w-full bg-orange-400 hover:bg-orange-500 text-white p-3 rounded-lg font-semibold",
+    google:"w-full mt-3 flex items-center justify-center border border-gray-300 text-gray-700 p-3 rounded-lg",
+    googletext:"w-5 h-5 mr-2",
+    donthaveacc:"mt-6 text-gray-600 text-sm",
+    text:"text-orange-600 hover:underline",
+    
+
+}

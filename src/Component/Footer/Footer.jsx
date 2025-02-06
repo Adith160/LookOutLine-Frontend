@@ -2,6 +2,7 @@ import React from "react";
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from "react-icons/fa";
 import logo from "../../assets/images/logo.png";
 import { FooterStyles } from "./FooterStyle";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -61,7 +62,7 @@ const Footer = () => {
               </ul>
               <ul className={FooterStyles.Links1}>
                 <li><a href="#" className={FooterStyles.Pricing}>Products</a></li>
-                <li><a href="#" className={FooterStyles.Blog}>Latest Updates</a></li>
+                <li><Link to="/cancel" className={FooterStyles.Blog}>Cancellation</Link></li>
                 <li><a href="#" className={FooterStyles.Contact}>Contact</a></li>
               </ul>
             </div>

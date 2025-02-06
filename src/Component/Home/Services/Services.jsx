@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
-import { ServiceStyles } from "./serviceStyle";
-import service from "../../assets/images/service.jpg";
-import service1 from "../../assets/images/service1.jpg";
+import { Servicesstyle } from "./Servicesstyle";
+import service from "../../../assets/images/service.jpg";
+import service1 from "../../../assets/images/service1.jpg";
 
-const Service = () => {
+const Services = () => {
+
   const [count, setCount] = useState(0);
   const counterRef = useRef(null);
 
@@ -36,57 +37,59 @@ const Service = () => {
     return () => observer.disconnect();
   }, []);
 
+
   return (
-    <div className={ServiceStyles.FlexMain}>
+    <div className={Servicesstyle.FlexMain}>
+      
       {/* First Rectangle Box */}
-      <div className={ServiceStyles.FirstrectangleBox}>
-        <img src={service} alt="Service" className={ServiceStyles.Firstimg} />
-        <div className={ServiceStyles.Firsttext}>
+      <div className={Servicesstyle.FirstrectangleBox}>
+        <img src={service} alt="Service" className={Servicesstyle.Firstimg} />
+        <div className={Servicesstyle.Firsttext}>
           {/* FREE SERVICES (Top-Left) */}
-          <span className={ServiceStyles.Toplefttext}>
+          <h3 className={Servicesstyle.Toplefttext}>
             FREE SERVICES
-          </span> 
+          </h3> 
           {/* Free Evaluation (Bottom-Left) */}
-          <h2 className={ServiceStyles.evaluation}>
-            Free Evaluation Of Your Needs
-          </h2>
+          <p className={Servicesstyle.evaluation}>
+            Free Evaluation Of Your <br/>Needs
+          </p>
         </div>
       </div>
 
       {/* Middle Square Box with Animated Counter */}
       <div
         ref={counterRef}
-        className={ServiceStyles.Middlesquare}
+        className={Servicesstyle.Middlesquare}
       >
         {/* Animated Transparent Number */}
-        <h2 className={ServiceStyles.Animated}
+        <h2 className={Servicesstyle.Animated}
         style={{
           color: 'transparent',
           WebkitTextStroke: '1px white',
         }}>
           <span>{count}</span>
-          <span className={ServiceStyles.textsquare}>+</span>
+          <span className={Servicesstyle.textsquare}>+</span>
         </h2>
-        <p className={ServiceStyles.Proffesional}>
+        <p className={Servicesstyle.Proffesional}>
           Professional and Experienced staff ready to help you
         </p>
       </div>
 
       {/* Last Rectangle Box */}
-      <div className={ServiceStyles.secondrectangle}>
-        <img src={service1} alt="Booking Service" className={ServiceStyles.secondimg}/>
-        <div className={ServiceStyles.secondtext}>
+      <div className={Servicesstyle.secondrectangle}>
+        <img src={service1} alt="Booking Service" className={Servicesstyle.secondimg}/>
+        <div className={Servicesstyle.secondtext}>
           <div>
-            <h2 className={ServiceStyles.easybooking}>Easy Booking & Fast<br/> Communication</h2>
+            <h2 className={Servicesstyle.easybooking}>Easy Booking & Fast<br/> Communication</h2>
           
-          </div>
-          <button className={ServiceStyles.Button}>
+          </div>       
+          <button className={Servicesstyle.Button}>
             Book Now →
           </button>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Service;
+export default Services
