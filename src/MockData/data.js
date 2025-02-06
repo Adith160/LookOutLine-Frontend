@@ -12,7 +12,7 @@ export const NavbarMenu = [
     {
         id:3,
         title:"Products",
-        link:"/"
+        link:"/products"
     },
     {
         id:3,
