@@ -1,10 +1,12 @@
 import React from "react";
 import { useState } from 'react'
 import { ShoppingCart, Search, PhoneCall, Menu } from "lucide-react";
-import '../Navbar/Navbar.css';
+import './Navbar.css';
 import logo from '../../assets/images/logo.png';
 import { NavbarMenu } from '../../MockData/data';
 import clsx from 'clsx';
+import { Link } from "react-router-dom";
+
 
 const Navbar = () => {
   const [isSideMenuOpen, setMenu] = useState(false);
@@ -12,7 +14,7 @@ const Navbar = () => {
 
   return (
     <>
-    <nav className="navbar">
+    <nav className="navbar lg:w-[100%] ">
       {/* Left Logo */}
       <div className="logo">
         <img src={logo} alt="Look out Line Logo" className="logo-img" />
@@ -23,7 +25,9 @@ const Navbar = () => {
              {NavbarMenu.map((item) =>  {
                 return(
                   <li key={item.id} className="nav-item">
-                    <a href={item.link}>{item.title}</a>
+                    <Link className="" to={item.link}>
+                     {item.title}
+                    </Link>
                   </li>
                 )
               })
@@ -49,7 +53,9 @@ const Navbar = () => {
         </div>
 
         {/* Get A Quote Button */}
-        <button className="login-btn">Login</button>
+        <button className="login-btn">          
+          <Link  to='/login'>Login</Link>
+        </button>
         <div className='flex lg:hidden'>
         <Menu onClick={() => setMenu(true)}
               className="text-3xl cursor-pointer lg:hidden"/>
@@ -68,8 +74,9 @@ const Navbar = () => {
              {NavbarMenu.map((item) =>  {
                 return(
                   <li key={item.id} className="nav-item">
-                    <a href={item.link} 
-                    className='inline-block py-1 px-3 '>{item.title}</a>
+                    <Link className="inline-block py-1 px-3" to={item.link}>
+                     {item.title}
+                    </Link>
                   </li>
                 )
               })
