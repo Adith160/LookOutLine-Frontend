@@ -43,10 +43,10 @@ const Aboutpage = () => {
       <h3 className={aboutStyles.wtweoffer}>What We Offer</h3>
       <div className={aboutStyles.grid1}>
         {[ 
-          { title: "High-definition security cameras", icon: <FaShieldAlt /> },
-          { title: "Custom surveillance system installations", icon: <FaUsers /> },
-          { title: "Maintenance and support services", icon: <FaDollarSign /> },
-          { title: "Smart monitoring solutions for residential and commercial use", icon: <FaHeadset /> }
+          { title: "HD security cameras", icon: <FaShieldAlt /> },
+          { title: "Custom surveillance installations", icon: <FaUsers /> },
+          { title: "Maintenance and support ", icon: <FaDollarSign /> },
+          { title: "Smart monitoring solutions", icon: <FaHeadset /> }
         ].map((item, index) => (
           <div key={index} className={aboutStyles.item}>
             <motion.div className={aboutStyles.icons} whileHover={{ scale: 1.2 }}>
