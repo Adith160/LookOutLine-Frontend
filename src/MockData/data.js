@@ -7,7 +7,7 @@ export const NavbarMenu = [
     {
         id:2,
         title:"Service",
-        link:""
+        link:"/service"
     },
     {
         id:3,

@@ -3,7 +3,7 @@ import Navbar from '../Navbar/Navbar'
 import Footer from '../Footer/Footer'
 import Herosection from './Herosection/Herosection'
 import Comming from './Comming/Comming'
-import Service from './Services/Services'
+import Cards from './Cards/cards'
 import MultiSlider from './Multislider/Multislider'
 
 const Home = () => {
@@ -11,7 +11,7 @@ const Home = () => {
     < div className='xl:mx-[3.7rem] md-mx-[2.7rem]'>
     <Navbar/>
     <Herosection/>
-    <Service/>
+    <Cards/>
     <MultiSlider/>
     <Comming/>
     <Footer/>
