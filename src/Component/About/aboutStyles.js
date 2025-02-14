@@ -1,0 +1,27 @@
+export const aboutStyles={
+    main:"container mx-auto px-10 py-12 max-w-7xl",
+    aboutus:"text-4xl font-bold text-center mb-15",
+    gridmain:"grid md:grid-cols-2 gap-8 items-center",
+    whoarewemain:"rounded-lg shadow-lg p-6 bg-white flex flex-col justify-between",
+    whoarewe:"text-xl font-semibold mb-2",
+    desc:"text-gray-600",
+    missionmain:"rounded-lg shadow-lg p-6 bg-white",
+    mission:"text-xl font-semibold mb-2",
+    desc:"text-gray-600 mb-2",
+    wtweoffer:"text-4xl font-semibold text-center mt-10",
+    grid1:"grid md:grid-cols-4 gap-6 mt-15",
+    item:"p-4 flex flex-col items-center bg-white shadow-lg rounded-lg",
+    icons:"text-orange-400 text-4xl",
+    text:"text-center mt-4",
+    title:"text-lg font-semibold",
+    whychoose:"text-4xl font-semibold text-center mt-10",
+    grid2:"grid md:grid-cols-2 gap-10 mt-15",
+    industry:"p-6 bg-white rounded-lg shadow-lg",
+    industrytitle:"text-lg text-black font-bold mb-4",
+    industrydesc:"text-gray-600",
+    commintment:"text-3xl font-bold mb-8 mt-9",
+    commit:"text-center mt-12 p-6 bg-orange-500 text-white rounded-lg shadow-lg",
+    getintouch:"text-xl font-semibold mb-3",
+    
+
+}

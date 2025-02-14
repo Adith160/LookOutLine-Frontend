@@ -1,0 +1,16 @@
+export const cancelStyles ={
+    main:"px-2 py-12 max-w-7xl m-auto",
+    main1:"max-w-8xl mx-auto bg-white p-15 shadow-md rounded-lg",
+    cancel:"text-4xl font-bold text-center mb-4",
+    desc:"text-lg text-center text-gray-700 mb-8",
+    cancelmain:"mb-6",
+    orderpolicy:"text-2xl font-semibold mb-3",
+    cctvproducts:"text-lg font-medium mt-4",
+    installation:"text-lg font-medium mt-4",
+    cancelmain2:"mb-6",
+    returnpolicy:"text-2xl font-semibold mb-3",
+    cctv2:"text-lg font-medium mt-4",
+    installation2:"text-lg font-medium mt-4",
+    cancelmain3:"mb-6",
+    refund:"text-2xl font-semibold mb-3",
+}
