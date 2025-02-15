@@ -1,5 +1,5 @@
 export const cardStyles = {
-    FlexMain: "container mx-auto px-4 sm:px-6 lg:px-31 py-6 lg:py-12 z-1 relative",
+    FlexMain: "mx-auto max-w-7xl lg:gap-x-8 px-1",
     Flex1:"flex flex-col lg:flex-row gap-4 lg:gap-6 items-stretch justify-center" ,
     FirstrectangleBox: "relative w-full lg:w-[60%] h-[200px] sm:h-[250px] rounded-[1vw] overflow-hidden shadow-xl group",
     Firstimg: "absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",

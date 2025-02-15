@@ -4,127 +4,120 @@ import { Link } from "react-router-dom";
 const Product = () => {
 
   const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
-  const [category, setCategory] = useState("all");
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const productsPerPage = 6;
+  const itemsPerPage = 8;
 
   useEffect(() => {
-    fetch("https://fakestoreapi.com/products") 
-      .then((res) => res.json())
+    fetch("https://api.escuelajs.co/api/v1/products")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.json();
+      })
       .then((data) => {
         setProducts(data);
-        setFilteredProducts(data);
+        const uniqueCategories = [...new Set(data.map(product => product.category.name))];
+        setCategories(uniqueCategories);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError(error.message);
         setLoading(false);
       });
   }, []);
 
-  const handleFilter = (selectedCategory) => {
-    setCategory(selectedCategory);
-    setCurrentPage(1);
-    if (selectedCategory === "all") {
-      setFilteredProducts(products);
-    } else {
-      setFilteredProducts(products.filter((product) => product.category === selectedCategory));
+  const filteredProducts = selectedCategory 
+    ? products.filter(product => product.category.name === selectedCategory) 
+    : products;
+
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const paginatedProducts = filteredProducts.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+  const pageNumbers = [];
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+      pageNumbers.push(i);
+    } else if (i === currentPage - 2 || i === currentPage + 2) {
+      pageNumbers.push("...");
     }
-  };
+  }
 
-  const indexOfLastProduct = currentPage * productsPerPage;
-  const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
-  const currentProducts = filteredProducts.slice(indexOfFirstProduct, indexOfLastProduct);
-  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  if (loading) return (
+    <div className="flex justify-center items-center h-screen">
+      <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500"></div>
+    </div>
+  );
+  if (error) return <p className="text-center text-red-500">Error: {error}</p>;
 
-  const handlePrevPage = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
-  };
-
-  const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-  };
 
 
   return (
-    <div className="max-w-7xl mx-auto p-6 flex gap-6">
-    {loading ? (
-      <div className="flex justify-center items-center w-full h-64 text-lg font-semibold">Loading...</div>
-    ) : (
-      <>        
-        <div className="hidden md:block w-1/4 h-fit bg-white p-4 rounded-[1vw] shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
-          <h2 className="text-lg font-bold mb-4">Filter by Category</h2>
-          <ul className="space-y-2">
-            <li>
-              <button className={`w-full text-left p-2 rounded-lg ${category === "all" ? "bg-orange-500 text-white" : "bg-gray-200"}`} onClick={() => handleFilter("all")}>
-                All Categories
-              </button>
-            </li>
-            <li>
-              <button className={`w-full text-left p-2 rounded-lg ${category === "men's clothing" ? "bg-orange-500 text-white" : "bg-gray-200"}`} onClick={() => handleFilter("men's clothing")}>
-                Men's Clothing
-              </button>
-            </li>
-            <li>
-              <button className={`w-full text-left p-2 rounded-lg ${category === "women's clothing" ? "bg-orange-500 text-white" : "bg-gray-200"}`} onClick={() => handleFilter("women's clothing")}>
-                Women's Clothing
-              </button>
-            </li>
-            <li>
-              <button className={`w-full text-left p-2 rounded-lg ${category === "jewelery" ? "bg-orange-500 text-white" : "bg-gray-200"}`} onClick={() => handleFilter("jewelery")}>
-                Jewelry
-              </button>
-            </li>
-            <li>
-              <button className={`w-full text-left p-2 rounded-lg ${category === "electronics" ? "bg-orange-500 text-white" : "bg-gray-200"}`} onClick={() => handleFilter("electronics")}>
-                Electronics
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        <div className="w-3/4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {currentProducts.map((product) => (
-               <Link to={`/product/${product.id}`}>
-              <div key={product.id} className="bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl p-2">
-                <img src={product.image} alt={product.title} className="h-48 mx-auto object-cover rounded-t-xl" />
-                <div className="px-4 py-3 w-72">
-                <h2 className="text-lg font-bold text-black truncate capitalize">{product.title}</h2>
-                <p className="text-lg font-semibold text-black cursor-auto my-3">${product.price}</p>             
-                </div>
-              </div>
-              </Link>
-            ))}
-          </div>
-          <div className="flex justify-center mt-6 space-x-2">
+    <div className="lg:max-w-7xl sm:max-w-6x1 mx-auto py-6 px-2 flex gap-6">
+      <div className="hidden lg:block w-1/4 h-fit p-4 bg-white rounded-[1vw] shadow-[0_2px_10px_rgba(0,0,0,0.25)] space-y-2">
+      <h2 className="text-lg font-bold mb-4">Filter by Categories</h2>
+        <div className="flex flex-col gap-2">
+        <button
+            className={`w-full text-left p-2 rounded-lg ${selectedCategory === "" ? "bg-blue-500 text-white" : "bg-gray-200"}`}
+            onClick={() => setSelectedCategory("")}
+          >
+            All Categories
+          </button>
+          {categories.map((category, index) => (
             <button
-              onClick={handlePrevPage}
-              disabled={currentPage === 1}
-              className="px-4 py-2 rounded-lg bg-gray-200 disabled:opacity-50"
+              key={index}
+              className={`w-full text-left p-2 rounded-lg ${selectedCategory === category ? "bg-blue-500 text-white" : "bg-gray-200"}`}
+              onClick={() => setSelectedCategory(category)}
             >
-              ◀ Prev
+              {category}
             </button>
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i + 1}
-                className={`px-4 py-2 rounded-lg ${currentPage === i + 1 ? "bg-orange-500 text-white" : "bg-gray-200"}`}
-                onClick={() => setCurrentPage(i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-            <button
-              onClick={handleNextPage}
-              disabled={currentPage === totalPages}
-              className="px-4 py-2 rounded-lg bg-gray-200 disabled:opacity-50"
-            >
-              Next ▶
-            </button>
-          </div>
+          ))}
         </div>
-      </>
-    )}
-  </div>
-  
+        </div>
+      <div className="w-1/1 lg:w-3/4 md:w-1/1 sm:w-1/1 p-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {paginatedProducts.map((product) => (
+            <Link to={`/product/${product.id}`}>
+            <div key={product.id} className="bg-white shadow-md rounded-lg p-4">
+              <img src={product.images[0]} alt={product.title} className="w-full h-48 object-cover rounded" />
+              <h2 className="text-lg font-semibold mt-2">{product.title}</h2>
+              <p className="text-gray-600">${product.price}</p>
+            </div>
+            </Link>
+          ))}
+        </div>
+        <div className="flex justify-center items-center mt-5 gap-2 bg-gray-100 p-3 rounded-lg">
+          <button 
+            className="p-2 h-10 w-10 text-center justific-center bg-gray-300 rounded-lg disabled:opacity-50" 
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} 
+            disabled={currentPage === 1}
+          >
+            &#x276E;
+          </button>
+          {pageNumbers.map((num, index) => (
+            <button 
+              key={index} 
+              className={`p-2 h-10 w-10 text-center justific-center relative  rounded-lg ${num === currentPage ? "bg-blue-500 text-white" : "bg-gray-200"}`} 
+              onClick={() => num !== "..." && setCurrentPage(num)}
+              disabled={num === "..."}
+            >
+              {num}
+            </button>
+          ))}
+          <button 
+            className="p-2 h-10 w-10 text-center justific-center bg-gray-300 rounded-lg disabled:opacity-50" 
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} 
+            disabled={currentPage === totalPages}
+          >
+            &#x276F;
+          </button>
+        </div>
+      </div>
+    </div>  
     )
 }
 

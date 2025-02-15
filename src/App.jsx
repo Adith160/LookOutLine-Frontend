@@ -10,6 +10,7 @@ import About from './Component/About/About';
 import Cancel from './Component/Cancellation/Cancel';
 import Login from './Component/Login/Login';
 import Signup from './Component/Signup/Signup';
+import Cart from './Component/Cart/Cart';
 
 function App() {
 
@@ -26,7 +27,6 @@ function App() {
       <Route path="/cancel" element={<Cancel />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
-      
       </Routes>  
          {/*---------------------  */}         
       <Footer/>
