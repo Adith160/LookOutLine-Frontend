@@ -9,7 +9,7 @@
     transform: translateX(-50%);
   }
   .awssld__timer {
-    background-color: #ff99003f !important;
+    background-color: none !important;
   }
   .awssld__wrapper {
     border-radius: 1vw;

@@ -42,7 +42,7 @@ const Cards = () => {
           {/* First Box - Cleaning Services */}
           <div className={cardStyles.FirstrectangleBox}>
             <img 
-              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80"
+              src="https://iindia.hik-connect.com/views/login/child/attendance/img/img_right.ddbd9252.webp"
               alt="Cleaning Service" 
               className={cardStyles.Firstimg}
             />
@@ -82,7 +82,7 @@ const Cards = () => {
           {/* Last Box - Booking Service */}
           <div className={cardStyles.lastmainbox}>
             <img 
-              src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&q=80"
+              src="https://iindia.hik-connect.com/views/login/child/attendance/img/img_access.68882931.webp"
               alt="Booking Service" 
               className={cardStyles.lastimg}
             />

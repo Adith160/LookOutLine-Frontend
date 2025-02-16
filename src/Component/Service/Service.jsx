@@ -4,10 +4,10 @@ import { FcServices } from "react-icons/fc";
 import { Servicestyles } from '../Service/Servicestyles';
 
 const services = [
-  { id: 1, title: "Residential Cleaning", description: "We provide the best service quality for residential cleaning.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1000", icon: Home },
-  { id: 2, title: "Office Cleaning", description: "Professional office cleaning services to keep your workspace spotless.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1000", icon: Briefcase },
-  { id: 3, title: "Floor Cleaning", description: "Expert floor cleaning to maintain a pristine environment.", image: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1000", icon: Home },
-  { id: 4, title: "Window Cleaning", description: "Crystal-clear window cleaning for homes and offices.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1000", icon: Home },
+  { id: 1, title: "Residential Cleaning", description: "We provide the best service quality for residential cleaning.", image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp", icon: Home },
+  { id: 2, title: "Office Cleaning", description: "Professional office cleaning services to keep your workspace spotless.", image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_2.289886a1.webp", icon: Briefcase },
+  { id: 3, title: "Floor Cleaning", description: "Expert floor cleaning to maintain a pristine environment.", image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_3.2283d295.webp", icon: Home },
+  { id: 4, title: "Window Cleaning", description: "Crystal-clear window cleaning for homes and offices.", image: "https://mfs.ezvizlife.com/f93bed5efa8f1c828452599b470365dc.jpg", icon: Home },
   { id: 5, title: "Carpet Cleaning", description: "Deep carpet cleaning for a fresh and allergen-free space.", image: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1000", icon: Briefcase },
   { id: 6, title: "Deep Cleaning", description: "Thorough deep cleaning services for a spotless environment.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1000", icon: Home }
 ];

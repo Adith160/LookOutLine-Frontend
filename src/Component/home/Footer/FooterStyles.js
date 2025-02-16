@@ -1,5 +1,5 @@
 export const FooterStyles ={
-    FooterMain:"bg-[#15192B] h-full text-white py-12 px-6 relative rounded-[1vw] mx-auto max-w-7xl",
+    FooterMain:"bg-[#15192B] h-full text-white py-12 px-6 relative rounded-tl-[1vw] rounded-tr-[1vw] mx-auto max-w-7xl",
     Footer1:"container mx-auto flex flex-col md:flex-row md:justify-between items-center md:items-center gap-12",
     leftsection:"md:w-1/3 flex flex-col items-center text-center",
     logo:"h-23 w-50 mb-10",

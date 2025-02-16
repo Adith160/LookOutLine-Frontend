@@ -47,7 +47,7 @@ const Footer = () => {
     className={FooterStyles.email}
   />
   <button className={FooterStyles.button}>
-    Subscribe Now
+    Get in touch
   </button>
 </div>
 </div>

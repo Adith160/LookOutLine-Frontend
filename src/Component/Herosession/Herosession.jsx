@@ -13,7 +13,7 @@ const Herosession = () => {
          <div className="mx-auto max-w-7xl lg:gap-x-8 px-1">
             <div className="flex flex-col justify-center lg:gap-x-6  py-6 xl:col-span-6">
             <AutoplaySlider className=""
-      play={false}
+      play={true}
       cancelOnInteraction={false}
       interval={6000}
     >
