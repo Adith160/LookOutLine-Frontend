@@ -5,38 +5,59 @@ const Productdetails = () => {
   const {id} = useParams();
   const [product, setProduct] = useState(null);
   const [selectedImage, setSelectedImage] = useState("");
+  const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
-    fetch(`https://fakestoreapi.com/products/${id}`) 
+    fetch(`https://api.escuelajs.co/api/v1/products/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setProduct(data);
-        setSelectedImage(data.image);
+        setSelectedImage(data.images[0]);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching product data:", err);
+        setLoading(false);
       });
   }, []);
- 
-  if (!product) return <div className="text-center p-10">Loading...</div>;
-  return (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto p-8">
-  <div className='flex gap-10'>
-  <div className="grid gap-2 h-auto">
-      {[product.image, product.image, product.image].map((img, index) => (
-        <img
-          key={index}
-          src={img}
-          alt={`Thumbnail ${index}`}
-          className='w-24 h-20 cursor-pointer border-1 hover:border-gray-500 rounded-lg object-fill'
-          onClick={() => setSelectedImage(img)}
-        />
-      ))}
-    </div>
-    <img src={selectedImage} alt={product.title} className="rounded-lg w-full h-[30vw] object-fill" />    
-  </div>
 
-  <div>
-    <h1 className="text-3xl font-bold mt-2">{product.title}</h1>
-    <div className="flex items-center mt-4 gap-2">
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-orange-500"></div>
+      </div>
+    );
+  }
+
+  if (!product) return <div>Failed to load product data.</div>;
+  
+  return (
+    <>
+    <div className="flex flex-col md:flex-row p-6 max-w-7xl mx-auto gap-6">
+      <div className="grid gap-2 h-60">
+        {product.images.map((img, index) => (
+          <img
+            key={index}
+            src={img}
+            alt="Thumbnail"
+            className={`w-16 h-16 cursor-pointer rounded-lg border-2 ${
+              selectedImage === img ? "border-gray-500" : "border-transparent"
+            }`}
+            onClick={() => setSelectedImage(img)}
+          />
+        ))}
+      </div>
+    <div className="flex-1">
+      <img
+        src={selectedImage}
+        alt={product.title}
+        className="w-full rounded-lg shadow-lg"
+      />      
+    </div>
+    <div className="flex-1">
+      <h2 className="text-3xl font-bold mt-2">{product.title}</h2>
+      <div className="flex items-center mt-4 gap-2">
           {Array.from({ length: 5 }).map((_, index) => (
             <span key={index} className={
               index < Math.round(product.rating?.rate || 0)
@@ -51,15 +72,13 @@ const Productdetails = () => {
         </span>
         </div>
         <div className="flex items-center mt-4">
-          <span className="text-3xl font-bold">${product.price}</span>
+          <span className="text-3xl font-bold">₹{product.price}</span>
           {/* <span className="ml-2 bg-orange-100 text-orange-500 px-2 py-1 rounded-lg text-sm">50%</span> */}
         </div>
-        <p className="text-gray-400 line-through text-lg mt-1">${(product.price * 2).toFixed(2)}</p>
+        <p className="text-gray-400 line-through text-lg mt-1">₹{(product.price * 2).toFixed(2)}</p>
         <p className="text-gray-600 mt-2">{product.description}</p>
          <hr className='my-6 border-black border-1'/>
-        
-    
-    <div className="flex items-center gap-4 mt-6">
+         <div className="flex items-center gap-4 mt-6">
       <div className="flex items-center border rounded-lg">
         <button
           className="px-3 py-2 text-lg font-bold"
@@ -84,9 +103,13 @@ const Productdetails = () => {
             🔄 <span className='text-black font-semibold'>Free Returns</span>
           </div>
         </div>
+       </div>
   </div>
-</div>
-    
+  <div className='max-w-7xl mx-auto my-10 bg-white rounded-[1vw] shadow-[0_2px_10px_rgba(0,0,0,0.25)]'>
+  <h2 className='text-3xl font-bold pt-6 text-center'>Specification</h2>
+  <p className="text-gray-600 p-10">{product.description}</p>
+  </div>  
+  </>    
   )
 }
 
