@@ -9,7 +9,7 @@
     transform: translateX(-50%);
   }
   .awssld__timer {
-    background-color: none !important;
+    background-color:rgb(0 0 0 / 0%);
   }
   .awssld__wrapper {
     border-radius: 1vw;
@@ -31,7 +31,7 @@
     height: 132px;
     z-index: 999;
     border-radius: 30px 0 0 30px;
-    padding: 30px 11px;
+    padding: 14px 11px;
     position: absolute !important; 
   }
   .awssld__bullets button{
@@ -44,7 +44,7 @@
     height: 12px;
   }
   .awssld__bullets .awssld__bullets--active{
-    background: #ff9900 !important; 
+    background: oklch(0.424 0.199 265.638) !important; 
   }
   .awssld__bullets::before {
     right: 1px;
@@ -77,7 +77,7 @@
     bottom: -30px;
   }
   .awssld__container {
-    padding-bottom: 33% !important;
+    padding-bottom: 29% !important;
   }
   
   @media (max-width:426px) and (min-width:320px) {

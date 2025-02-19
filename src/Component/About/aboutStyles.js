@@ -11,7 +11,7 @@ export const aboutStyles={
     wtweoffer:"text-4xl font-semibold text-center mt-10",
     grid1:"grid md:grid-cols-4 gap-6 mt-15",
     item:"p-4 flex flex-col items-center bg-white shadow-lg rounded-lg",
-    icons:"text-orange-400 text-4xl",
+    icons:"text-blue-800 text-4xl",
     text:"text-center mt-4",
     title:"text-lg font-semibold",
     whychoose:"text-4xl font-semibold text-center mt-10",
@@ -20,7 +20,7 @@ export const aboutStyles={
     industrytitle:"text-lg text-black font-bold mb-4",
     industrydesc:"text-gray-600",
     commintment:"text-3xl font-bold mb-8 mt-9",
-    commit:"text-center mt-12 p-6 bg-orange-500 text-white rounded-lg shadow-lg",
+    commit:"text-center mt-12 p-6 bg-blue-800 text-white rounded-lg shadow-lg",
     getintouch:"text-xl font-semibold mb-3",
     
 

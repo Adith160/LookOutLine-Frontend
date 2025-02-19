@@ -37,7 +37,7 @@ const Navbar = () => {
                <div className="flex pr-4 space-x-2">
                 <div className="hidden lg:block shopping">
                <Link to={"/"} className="flex">
-                     <PhoneCall className="w-8 h-8 py-2 mr-2 bg-[#f90] rounded-full text-white"/>
+                     <PhoneCall className="w-8 h-8 py-2 mr-2 bg-blue-800 rounded-full text-white"/>
                      <span className="flex justify-center items-center text-sm font-semibold">+91 8088001088</span>
                   </Link>
                   </div>
@@ -46,15 +46,15 @@ const Navbar = () => {
                   </Link>
                   <Link to={"/cart"} className="shopping">
                      <ShoppingCart  className="w-8 h-9 py-2"/>
-                     <span className="w-5 h-5 py-2 bg-[#f90] rounded-full text-white absolute top-[1.6vh]
-                     ml-4 flex items-center justify-center text-[1.4vh]">0</span>
+                     <span className="w-5 h-5 py-2 bg-blue-800 rounded-full text-white absolute top-[1.4vh]
+                     ml-4 flex items-center justify-center text-[1.2vh]">0</span>
                   </Link>
                </div>         
                <div className="mr-2">
                   <Link to='/login'>
                      <button
                         type="button"
-                        className="w-full px-3 py-2 text-sm font-semibold text-white rounded-md shadow-sm bg-[#0a2540] hover:bg-[#f90]/80 hover:text-white ">
+                        className="cursor-pointer w-full px-3 py-2 text-sm font-semibold text-white rounded-md shadow-sm bg-blue-800 hover:bg-blue-600 hover:text-white ">
                         login
                      </button>
                   </Link>

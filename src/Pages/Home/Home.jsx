@@ -2,7 +2,7 @@ import React from 'react'
 import Herosession from '../../Component/Herosession/Herosession'
 import Cards from '../../Component/Cards/Cards'
 import Multislider from '../../Component/Multislider/Multislider'
-import Comming from '../../Component/Comming/Comming'
+import Service from '../../Component/Service/Service'
 
 const Home = () => {
   return (
@@ -10,7 +10,7 @@ const Home = () => {
         <Herosession/>
         <Cards/>
         <Multislider/>
-        <Comming/>
+        <Service/>
     </div>
   )
 }

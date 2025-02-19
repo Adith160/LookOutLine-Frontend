@@ -1,8 +1,8 @@
 export const cancelStyles ={
     main:"px-2 py-12 max-w-7xl m-auto",
     main1:"max-w-8xl mx-auto bg-white p-15 shadow-md rounded-lg",
-    cancel:"text-4xl font-bold text-center mb-4",
-    desc:"text-lg text-center text-gray-700 mb-8",
+    cancel:"text-2xl text-center font-bold sm:text-4xl  mb-4",
+    desc:"text-base text-left sm:text-lg text-gray-700 mb-8",
     cancelmain:"mb-6",
     orderpolicy:"text-2xl font-semibold mb-3",
     cctvproducts:"text-lg font-medium mt-4",
@@ -13,4 +13,6 @@ export const cancelStyles ={
     installation2:"text-lg font-medium mt-4",
     cancelmain3:"mb-6",
     refund:"text-2xl font-semibold mb-3",
+    icon:"flex items-start space-x-2",
+    icon1:"w-4 sm:w-5 h-4 sm:h-5 text-green-500 flex-shrink-0",
 }
