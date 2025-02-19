@@ -60,7 +60,7 @@ const Footer = () => {
               <h3 className={FooterStyles.UsefullLinksText}>Useful Links</h3>
               <div className={FooterStyles.Usefulllinkgrid}>
                 <ul className="space-y-2">
-                  <li><Link to ="/home" className={FooterStyles.Home}> Home </Link></li>
+                  <li><Link to ="/" className={FooterStyles.Home}> Home </Link></li>
                   <li><Link to ="/about" className={FooterStyles.About}> About </Link></li>
                   <li><Link to ="/service" className={FooterStyles.Service}>Services</Link></li>
                 </ul>
@@ -95,7 +95,7 @@ const Footer = () => {
         className={FooterStyles.Scrollup}
         aria-label="Scroll to top"
       >
-        <ArrowUp size={24} className="text-black" />
+        <ArrowUp size={24} className="text-white" />
       </button>
     </footer>
   );

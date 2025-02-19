@@ -1,6 +1,6 @@
 import React from 'react'
 import { LoginStyle } from '../Login/LoginStyle';
-import admin from "../../assets/images/admin.jpg";
+import admin from "../../assets/images/login.png";
 import google from "../../assets/images/google.png";
 import { Link } from 'react-router-dom';
 

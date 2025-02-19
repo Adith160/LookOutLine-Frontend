@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import signup from "../../assets/images/signup.jpg";
+import signup from "../../assets/images/signup.png";
 import google from "../../assets/images/google.png";
 import { SignupStyles } from "../Signup/SignupStyles";
 
