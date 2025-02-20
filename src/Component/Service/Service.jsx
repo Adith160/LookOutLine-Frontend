@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Settings ,ChevronLeft, ChevronRight, Wrench, X, AlertCircle as CircleAlert, CheckCircle as CircleCheck, ShieldCheck } from 'lucide-react';
+import { Settings, Wrench, ChevronRight, X, AlertCircle as CircleAlert, CheckCircle as CircleCheck, ShieldCheck } from 'lucide-react';
 import { Servicestyles } from './Servicestyles';
 import { StarIcon } from 'lucide-react';
 import analog from "../../assets/images/Analog.png";
@@ -15,7 +15,7 @@ const services = [
     rating: 4.9,
     reviews: 892,
     price: 650,
-    serviceImage: analog,
+    serviceImage: analog, 
     icon: Wrench,
     details: {
       services: [
@@ -100,7 +100,7 @@ const services = [
     id: 4,
     title: "Analog & IP CCTV Camera Refixing Services",
     description: "Professional refixing services for Analog & IP CCTV cameras to ensure optimal positioning and stability.",
-    image: "https://mfs.ezvizlife.com/f93bed5efa8f1c828452599b470365dc.jpg",
+    image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_3.2283d295.webp",
     rating: 4.6,
     reviews: 543,
     price: 650,
@@ -130,7 +130,7 @@ const services = [
     id: 5,
     title: "DVR / NVR / IP Camera Password Reset Services",
     description: "Expert password reset services for DVRs, NVRs, and IP cameras to restore access and ensure system security.",
-    image: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=1000",
+    image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
     rating: 4.5,
     reviews: 432,
     price: 650,
@@ -157,11 +157,11 @@ const services = [
     id: 6,
     title: "Trusted Security Solutions",
     description: "Reliable systems ensuring complete peace of mind.",
-    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1000",
+    image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_2.289886a1.webp",
     rating: 4.85,
     reviews: 678,
     price: 650,
-    serviceImage: "https://images.unsplash.com/photo-1557862921-37829c790f19?w=500&auto=format",
+    serviceImage: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
     icon: Wrench,
     details: {
       services: [
@@ -418,26 +418,9 @@ const ServiceModal = ({ isOpen, onClose, service, serviceQuantities, setServiceQ
 };
 
 const Service = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [servicesPerSlide, setServicesPerSlide] = useState(3);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [serviceQuantities, setServiceQuantities] = useState({});
-
-  useEffect(() => {
-    const updateServicesPerSlide = () => {
-      if (window.innerWidth < 640) {
-        setServicesPerSlide(1);
-      } else if (window.innerWidth < 1024) {
-        setServicesPerSlide(2);
-      } else {
-        setServicesPerSlide(3);
-      }
-    };
-    updateServicesPerSlide();
-    window.addEventListener("resize", updateServicesPerSlide);
-    return () => window.removeEventListener("resize", updateServicesPerSlide);
-  }, []);
 
   useEffect(() => {
     if (isModalOpen) {
@@ -449,12 +432,7 @@ const Service = () => {
     }
   }, [isModalOpen]);
 
-  const totalSlides = Math.ceil(services.length / servicesPerSlide);
-
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % totalSlides);
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-
-  const handleCardClick = (service) => {
+  const handleServiceClick = (service) => {
     setSelectedService(service);
     setIsModalOpen(true);
   };
@@ -465,20 +443,25 @@ const Service = () => {
   };
 
   const ServiceCard = ({ service }) => (
-    <div className={Servicestyles.servicecardmain} onClick={() => handleCardClick(service)}>
-      <div className={Servicestyles.card}>
-        <img src={service.image} alt={service.title} className={Servicestyles.img} />
-        <button className={Servicestyles.button}>
-          <ChevronRight className={Servicestyles.arrow} />
-        </button>
-      </div>
-      <h3 className={Servicestyles.title}>{service.title}</h3>
-      <p className={Servicestyles.desc}>{service.description}</p>
-
-      <div className={Servicestyles.divmain}>
-        <div className={Servicestyles.div1}>
-          {React.createElement(service.icon, { className: "w-7 h-7 text-gray-600" })}
+    <div className={Servicestyles.servicecardmain}>
+      <div className="relative">
+        <div className={Servicestyles.imageContainer}>
+          <img src={service.image} alt={service.title} className={Servicestyles.img} />
+          <button 
+            onClick={() => handleServiceClick(service)}
+            className={Servicestyles.viewButton}>
+            <ChevronRight className="w-5 h-5 text-white" />
+          </button>
         </div>
+      </div>
+      <div className={Servicestyles.contentContainer}>
+        <h3 className={Servicestyles.title}>{service.title}</h3>
+        <p className={Servicestyles.desc}>
+          We provide you the best service quality with best master you're looking for residential or commercial...
+        </p>
+        {/* <div className={Servicestyles.iconContainer}>
+          <Wrench className="w-6 h-6 text-gray-600" />
+        </div> */}
       </div>
     </div>
   );
@@ -497,31 +480,12 @@ const Service = () => {
               Security Solutions
             </h2>
           </div>
-          <div className="flex gap-2">
-            <button onClick={prevSlide} className={Servicestyles.button1}>
-              <ChevronLeft className={Servicestyles.icon} />
-            </button>
-            <button onClick={nextSlide} className={Servicestyles.button1}>
-              <ChevronRight className={Servicestyles.icon} />
-            </button>
-          </div>
         </div>
 
-        <div className={Servicestyles.div4}>
-          <div className={Servicestyles.slide} style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-            {[...Array(totalSlides)].map((_, index) => (
-              <div key={index} className={Servicestyles.Slides}>
-                {services
-                  .slice(index * servicesPerSlide, (index + 1) * servicesPerSlide)
-                  .map(service => (
-                    <ServiceCard
-                      key={service.id}
-                      service={service}
-                    />
-                  ))}
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          {services.map(service => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
         </div>
       </div>
 
