@@ -4,6 +4,7 @@ import AwesomeSlider from 'react-awesome-slider';
 import withAutoplay from 'react-awesome-slider/dist/autoplay';
 import 'react-awesome-slider/dist/styles.css';
 import '../Herosession/Herosession.css';
+import { Link } from "react-router-dom";
 
 const AutoplaySlider = withAutoplay(AwesomeSlider);
 
@@ -20,8 +21,12 @@ const Herosession = () => {
     {slides.map((slides, index) => 
   <div key={index}>
     <img src={slides.image} alt={`Slide ${index + 1}`} className="" />
-    <div className="absolute inset-0 flex items-center justify-center rounded-[1vw]">
-        <h2 className="font-bold text-white p-4 md:text-4xl sm:text-2xl">{slides.title}</h2>
+    <div className="absolute inset-0 grid rounded-[1vw] px-20 py-26">
+        <h2 className="font-bold text-[#838786] md:text-2xl sm:text-1xl">{slides.description}</h2>
+        <Link to={slides.link} className="font-bold md:text-1xl sm:text-1xl">
+        <button class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 rounded-full cursor-pointer">
+        Buy Now
+        </button></Link>
     </div>
 					</div>
 				)}
@@ -32,4 +37,4 @@ const Herosession = () => {
   )
 }
 
-export default Herosession
+export default Herosession
