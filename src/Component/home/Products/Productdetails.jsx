@@ -143,6 +143,127 @@ const Productdetails = () => {
                 <th className="p-3 border-b border-gray-300 bg-gray-200">Brand</th>
                 <td className="p-3 font-semibold text-gray-700">{product.brand}</td>
               </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Cost price</th>
+                <td className="p-3 font-semibold text-gray-700">{product.price.cost_price}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Selling Price</th>
+                <td className="p-3 font-semibold text-gray-700">{product.price.selling_price}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Quantity</th>
+                <td className="p-3 font-semibold text-gray-700">{product.stock.quantity}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Status</th>
+                <td className="p-3 font-semibold text-gray-700">{product.stock.status}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Phone</th>
+                <td className="p-3 font-semibold text-gray-700">{product.supplier.contact.phone}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Email</th>
+                <td className="p-3 font-semibold text-gray-700">{product.supplier.contact.email}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Address</th>
+                <td className="p-3 font-semibold text-gray-700">{product.supplier.contact.address}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Address</th>
+                <td className="p-3 font-semibold text-gray-700">{product.supplier.contact.address}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Weight</th>
+                <td className="p-3 font-semibold text-gray-700">{product.dimensions.weight.value}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Unit</th>
+                <td className="p-3 font-semibold text-gray-700">{product.dimensions.weight.unit}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">color</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.min_illumination.color}</td>
+              </tr>
+              
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Type</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.lens.type}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">options</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.lens.options}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Distance</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.infrared.distance}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">Resolution</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.resolution}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">video compression</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.video_compression}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">shutter time</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.shutter_time}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">day night</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.day_night}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">wdr</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.wdr}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">dnr</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.dnr}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">backlight compensation</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.backlight_compensation}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">highlight compensation</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.highlight_compensation}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">image stabilization</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.image_stabilization}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">regional focus</th>
+                <td className="p-3 font-semibold text-gray-700">{product.technical_specifications.regional_focus}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">connectivity</th>
+                <td className="p-3 font-semibold text-gray-700">{product.connectivity.video_outputs}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">power supply</th>
+                <td className="p-3 font-semibold text-gray-700">{product.connectivity.power_supply}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">waterproof</th>
+                <td className="p-3 font-semibold text-gray-700">{product.connectivity.waterproof}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">temperature</th>
+                <td className="p-3 font-semibold text-gray-700">{product.general.operating_conditions.temperature}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">humidity</th>
+                <td className="p-3 font-semibold text-gray-700">{product.general.operating_conditions.humidity}</td>
+              </tr>
+              <tr className="border-b border-gray-300">
+                <th className="p-3 border-b border-gray-300 bg-gray-200">waterproof</th>
+                <td className="p-3 font-semibold text-gray-700">{product.connectivity.waterproof}</td>
+              </tr>
           </tbody>
         </table>
     </div>
