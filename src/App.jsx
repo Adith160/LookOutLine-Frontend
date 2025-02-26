@@ -11,6 +11,13 @@ import Cancel from './Component/Cancellation/Cancel';
 import Login from './Component/Login/Login';
 import Signup from './Component/Signup/Signup';
 import Admincomponet from './AdminComponent/Admincomponet';
+import { AuthProvider, useAuth } from "./Component/Login/AuthContext";
+
+
+const PrivateRoute = ({ children }) => {
+  const { token } = useAuth();
+  return token ? children : <Navigate to="/login" />;
+};
 
 
 const Layout = ({ children }) => {
@@ -31,6 +38,7 @@ function App() {
 
   return (
     <div>
+      <AuthProvider>
       {/* ------Links------------ */}
       <Layout>
       <Routes>
@@ -42,10 +50,11 @@ function App() {
       <Route path="/cancel" element={<Cancel />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
-      <Route path="/dashboard" element={<Admincomponet />} />
+      <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
       </Routes>  
       </Layout>
          {/*---------------------  */} 
+         </AuthProvider>
     </div>
   )
 }
