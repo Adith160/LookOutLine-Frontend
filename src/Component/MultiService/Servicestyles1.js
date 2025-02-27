@@ -1,0 +1,16 @@
+export const Servicestyles1 = {
+    div2: "py-16",
+    heading: "inline-flex items-center gap-2 text-blue-800 px-3 py-1 text-sm font-medium",
+    ourservices: "w-4 h-4",
+    manyfields: "text-3xl font-bold mt-4 text-gray-900",
+    servicecardmain: "rounded-xl shadow-md overflow-hidden",
+    card: "relative overflow-hidden",
+    img: "w-full h-auto object-cover transition-transform duration-300",
+    button: "absolute bottom-4 right-4 w-12 h-12 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-800 transition-colors cursor-pointer",
+    arrow: "w-4 h-4 text-white",
+    title: "text-xl font-semibold px-4 pt-4",
+    desc: "text-gray-600 px-4 py-2 text-sm",
+    divmain: "px-4 pb-4",
+    div1: "flex items-center gap-2",
+    icon: "w-6 h-6",
+  };

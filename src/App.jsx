@@ -1,5 +1,5 @@
 import './App.css';
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route , useLocation } from "react-router-dom";
 import Header from './Component/home/Header/Header';
 import Home from './Pages/Home/Home';
 import Productpage from './Pages/ProductPage/Productpage';
@@ -10,14 +10,37 @@ import About from './Component/About/About';
 import Cancel from './Component/Cancellation/Cancel';
 import Login from './Component/Login/Login';
 import Signup from './Component/Signup/Signup';
-import Cart from './Component/Cart/Cart';
+import Admincomponet from './AdminComponent/Admincomponet';
+import { AuthProvider, useAuth } from "./Component/Login/AuthContext";
+
+
+const PrivateRoute = ({ children }) => {
+  const { token } = useAuth();
+  return token ? children : <Navigate to="/login" />;
+};
+
+
+const Layout = ({ children }) => {
+  const location = useLocation();
+  const isAdminPage = location.pathname.startsWith("/dashboard");
+
+  return (
+    <div>
+      {!isAdminPage && <Header />}
+      <main>{children}</main>
+      {!isAdminPage && <Footer />}
+    </div>
+  );
+};
+
 
 function App() {
 
   return (
     <div>
-      <Header/>
+      <AuthProvider>
       {/* ------Links------------ */}
+      <Layout>
       <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/product" element={<Productpage />} />
@@ -27,9 +50,11 @@ function App() {
       <Route path="/cancel" element={<Cancel />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
       </Routes>  
-         {/*---------------------  */}         
-      <Footer/>
+      </Layout>
+         {/*---------------------  */} 
+         </AuthProvider>
     </div>
   )
 }

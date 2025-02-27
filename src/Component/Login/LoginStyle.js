@@ -15,7 +15,7 @@ export const LoginStyle ={
     checkboxInput: "rounded text-blue-800 focus:ring-blue-800",
     rememberme: "text-sm text-gray-600",
     forgotLink: "text-sm text-blue-800 hover:text-blue-800 hover:underline",
-    submit: "w-full bg-blue-800 hover:bg-blue-600 text-white py-2.5 px-4 rounded-lg font-semibold transition-colors",
+    submit: "w-full bg-blue-800 hover:bg-blue-600 text-white py-2.5 px-4 rounded-lg font-semibold transition-colors cursor-pointer",
     google: "w-full flex items-center justify-center gap-2 border border-gray-300 text-gray-700 rounded-lg p-3 hover:bg-gray-50 transition-colors",
     googleIcon: "w-5 h-5 ",
     signup: "mt-4 md:mt-6 text-sm text-gray-600 text-center",
