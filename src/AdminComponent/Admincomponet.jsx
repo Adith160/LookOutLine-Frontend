@@ -8,7 +8,9 @@ import Customers from './Dashboard/Customers';
 import Reports from './Dashboard/Reports';
 import Settings from './Dashboard/Settings';
 import { useAuth } from "../Component/Login/AuthContext";
-import { Bell , User ,ChevronDown, RefreshCcw } from "lucide-react";
+import { Bell , User ,EllipsisVertical, RefreshCcw } from "lucide-react";
+import Vendor from "./Dashboard/Vendor";
+import Services from "./Dashboard/Services";
 
 
 const AdminComponent = () => {
@@ -46,10 +48,14 @@ const AdminComponent = () => {
         return <DashboardOverview />;
       case 'products':
         return <Products />;
+        case 'services':
+        return <Services />;
       case 'orders':
         return <Orders />;
       case 'customers':
         return <Customers />;
+        case 'vendor':
+        return <Vendor />;
       case 'reports':
         return <Reports />;
       case 'settings':
@@ -61,21 +67,24 @@ const AdminComponent = () => {
 
   return (
     <>
-      <div className="flex min-h-screen bg-gray-100"> 
+      <div className="flex min-h-screen bg-gray-100 "> 
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
       <main className="flex-1 p-6">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6 ">
           <h1 className="text-2xl font-normal">Overview</h1>
-          <div className="flex items-center space-x-4">          
-          <Bell className="text-gray-600"/>
+          <div className="flex items-center space-x-8">          
+          <Bell className="text-gray-600" size={28}/>
             <div className="w-8 h-8 bg-gray-300 rounded-full flex 
             justify-items-center justify-center">
-            <User />
+            <User  />
             </div>
+            <span>
+            {role ? `${role}` : "No Role"}
+            </span>
             <span className="flex justify-center justify-items-center m-0 cursor-pointer"
               onClick={() => setIsOpen(!isOpen)}>
-              {role ? `${role}` : "No Role"}
-              <ChevronDown />
+             
+              <EllipsisVertical size={18} />
             </span>
                {isOpen && (
                  <div className="absolute top-15 right-6 bg-white border border-gray-200 rounded-lg shadow-lg">
@@ -92,16 +101,6 @@ const AdminComponent = () => {
         <RefreshCcw className="w-4"/>Last updated: {timeAgo}</span>
         <hr className="text-gray-300"/>
         <div className="flex-1 flex flex-col">
-        {/* <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-normal">Overview</h1>
-          <div className="flex items-center space-x-4">          
-          <Bell className="text-gray-600"/>
-            <div className="w-8 h-8 bg-gray-300 rounded-full flex 
-            justify-items-center justify-center">
-            <User />
-            </div>
-          </div>
-        </div> */}
           <div className="overflow-auto">{renderContent()}</div>
         </div>
         </main>
