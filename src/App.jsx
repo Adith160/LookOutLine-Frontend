@@ -1,5 +1,5 @@
 import './App.css';
-import { Routes, Route , useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import Header from './Component/home/Header/Header';
 import Home from './Pages/Home/Home';
 import Productpage from './Pages/ProductPage/Productpage';
@@ -12,13 +12,13 @@ import Login from './Component/Login/Login';
 import Signup from './Component/Signup/Signup';
 import Admincomponet from './AdminComponent/Admincomponet';
 import { AuthProvider, useAuth } from "./Component/Login/AuthContext";
-
+import { CartProvider } from './Component/Cart/cartcontext';
+import Cart from './Component/Cart/Cart';
 
 const PrivateRoute = ({ children }) => {
   const { token } = useAuth();
   return token ? children : <Navigate to="/login" />;
 };
-
 
 const Layout = ({ children }) => {
   const location = useLocation();
@@ -33,30 +33,29 @@ const Layout = ({ children }) => {
   );
 };
 
-
 function App() {
-
   return (
     <div>
       <AuthProvider>
-      {/* ------Links------------ */}
-      <Layout>
-      <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/product" element={<Productpage />} />
-      <Route path="/product/:id" element={<Productdetails />} />
-      <Route path="/service" element={<Service />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/cancel" element={<Cancel />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
-      </Routes>  
-      </Layout>
-         {/*---------------------  */} 
-         </AuthProvider>
+        <CartProvider>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/product" element={<Productpage />} />
+              <Route path="/product/:id" element={<Productdetails />} />
+              <Route path="/service" element={<Service />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/cancel" element={<Cancel />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
+            </Routes>
+          </Layout>
+        </CartProvider>
+      </AuthProvider>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

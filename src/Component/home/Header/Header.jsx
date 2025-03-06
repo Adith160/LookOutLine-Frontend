@@ -2,11 +2,12 @@ import React from "react";
 import logo from '../../../assets/images/logo.png';
 import { Link } from "react-router-dom";
 import { menuItems } from '../../../MockData/data';
-import { ShoppingCart, Search, PhoneCall, Menu , X} from "lucide-react";
-
+import { ShoppingCart, Search, PhoneCall, Menu, X } from "lucide-react";
+import { useCart } from '../../Cart/cartcontext';
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+    const { cartItems } = useCart();
 
     const toggleMenu = () => {
        setIsMenuOpen(!isMenuOpen);
@@ -42,12 +43,15 @@ const Navbar = () => {
                   </Link>
                   </div>
                   <Link to={"/cart"} className="shopping">
-                     <Search  className="w-8 h-8 py-2"/>
+                     <Search className="w-8 h-8 py-2"/>
                   </Link>
-                  <Link to={"/cart"} className="shopping">
-                     <ShoppingCart  className="w-8 h-9 py-2"/>
-                     <span className="w-5 h-5 py-2 bg-blue-800 rounded-full text-white absolute top-[1.4vh]
-                     ml-4 flex items-center justify-center text-[1.2vh]">0</span>
+                  <Link to={"/cart"} className="shopping relative">
+                     <ShoppingCart className="w-8 h-9 py-2"/>
+                     <span className="w-5 h-5 py-2 bg-blue-800 rounded-full text-white absolute top-0
+                     ml-4 flex items-center justify-center text-[1.5vh] ">
+  {cartItems.length}
+</span>
+
                   </Link>
                </div>         
                <div className="mr-2">

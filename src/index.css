@@ -24,4 +24,22 @@ body{
   ::-webkit-scrollbar-thumb:window-inactive {
     background: #2740a4;
   }
+
+  .table-header {
+  padding: 0.75rem 1.5rem; 
+  text-align: left;       
+  font-size: 0.75rem;     
+  font-weight: 500;       
+  color: #6B7280;        
+  text-transform: uppercase; 
+  letter-spacing: 0.05em; 
+}
+
+.table-cell {
+  padding: 1rem 1.5rem; 
+  white-space: nowrap;  
+  font-size: 0.875rem;  
+  color: #111827;       
+}
+
   
