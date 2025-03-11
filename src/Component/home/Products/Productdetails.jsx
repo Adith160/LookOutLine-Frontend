@@ -27,6 +27,7 @@ const Productdetails = () => {
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
+    alert('Item added to cart!');
     navigate('/cart');
   };
 
@@ -121,6 +122,12 @@ const Productdetails = () => {
               onClick={handleAddToCart}
             >
               🛒 Add to cart
+            </button>
+            <button 
+              className="bg-orange-500 text-white px-6 py-3 rounded-lg flex items-center gap-2"
+              onClick={handleAddToCart}
+            >
+            🛒 Buy now
             </button>
           </div>
           <div className="mt-6 grid items-center gap-4 text-gray-700 border-2 border-black rounded-lg p-4">

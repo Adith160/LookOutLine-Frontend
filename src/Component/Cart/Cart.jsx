@@ -29,9 +29,9 @@ const Cart = () => {
       <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-4">
         <div className="bg-white p-8 rounded-lg shadow-md text-center">
           <h2 className="text-2xl font-bold mb-4">Your cart is empty</h2>
-          <p className="text-gray-600 mb-4">Add some products to your cart to continue shopping</p>
+          <p className="text-gray-600 mb-4">Add some services to your cart to continue</p>
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/product')}
             className="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600"
           >
             Continue Shopping
