@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Settings, Wrench, ChevronRight, X, AlertCircle as CircleAlert, CheckCircle as CircleCheck, ShieldCheck } from 'lucide-react';
+import { Settings, Wrench, ChevronRight, X, AlertCircle as CircleAlert, CheckCircle as CircleCheck, ShieldCheck, StarIcon } from 'lucide-react';
 import { Servicestyles } from './Servicestyles';
-import { StarIcon } from 'lucide-react';
+import { useCart } from '../Cart/cartcontext';
 import analog from "../../assets/images/Analog.png";
 import wifi from '../../assets/images/wifi.jpg';
 
@@ -39,7 +39,7 @@ const services = [
   },
   {
     id: 2,
-    title: "WIFI Camera Installation ",
+    title: "WIFI Camera Installation",
     description: "Quick and easy installation of a WiFi camera for seamless security and remote monitoring.",
     image: "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_2.289886a1.webp",
     rating: 4.7,
@@ -60,7 +60,7 @@ const services = [
       ],
       issues: [
         { issue: "Camera Wi-Fi Connection Issue", cause: "Incorrect Wi-Fi password, weak signal", solution: "Verify Wi-Fi password, reposition the camera closer to the router or use a Wi-Fi extender" },
-        { issue: "Camera image is pixelated or blurry", cause: " Weak signal, dirty lens, camera resolution setting", solution: "Check Wi-Fi signal strength, clean the lens, adjust camera resolution settings" },
+        { issue: "Camera image is pixelated or blurry", cause: "Weak signal, dirty lens, camera resolution setting", solution: "Check Wi-Fi signal strength, clean the lens, adjust camera resolution settings" },
         { issue: "Motion detection not working", cause: "Incorrect app settings, camera sensitivity too low", solution: "Adjust motion detection settings in the app, increase sensitivity." }
       ],
       reviewStats: [88, 7, 3, 1, 1]
@@ -183,6 +183,7 @@ const services = [
 
 const ServiceModal = ({ isOpen, onClose, service, serviceQuantities, setServiceQuantities }) => {
   const navigate = useNavigate();
+  const { addToCart } = useCart();
   
   if (!isOpen || !service) return null;
 
@@ -224,6 +225,18 @@ const ServiceModal = ({ isOpen, onClose, service, serviceQuantities, setServiceQ
   };
 
   const handleDone = () => {
+    const cartItem = {
+      id: service.id,
+      name: service.title,
+      price: {
+        cost_price: service.price
+      },
+      images: [service.serviceImage],
+      quantity: quantity
+    };
+    
+    addToCart(cartItem, quantity);
+    alert('Item added to cart');
     navigate('/cart');
     onClose();
   };
@@ -362,7 +375,7 @@ const ServiceModal = ({ isOpen, onClose, service, serviceQuantities, setServiceQ
                   <div className="mt-2 space-y-1">
                     {[5, 4, 3, 2, 1].map((star, index) => (
                       <div key={index} className="flex items-center space-x-2">
-                        <span className="text-sm sm:text-base">{`★ ${star}`}</span>
+                        <span className="text-sm sm:text-base">{star}★</span>
                         <div className="w-32 sm:w-48 bg-gray-200 h-2 rounded overflow-hidden">
                           <div
                             className="bg-black h-2 rounded"
@@ -459,9 +472,6 @@ const Service = () => {
         <p className={Servicestyles.desc}>
           We provide you the best service quality with best master you're looking for residential or commercial...
         </p>
-        {/* <div className={Servicestyles.iconContainer}>
-          <Wrench className="w-6 h-6 text-gray-600" />
-        </div> */}
       </div>
     </div>
   );

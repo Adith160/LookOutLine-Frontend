@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Settings, ChevronLeft, ChevronRight, Wrench, X, AlertCircle as CircleAlert, CheckCircle as CircleCheck, ShieldCheck } from 'lucide-react';
 import { Servicestyles1 } from './Servicestyles1';
 import { StarIcon } from 'lucide-react';
+import { useCart } from '../Cart/cartcontext';
 import analog from "../../assets/images/Analog.png";
 import wifi from '../../assets/images/wifi.jpg';
 
@@ -183,6 +184,7 @@ const services = [
 
 const ServiceModal = ({ isOpen, onClose, service, serviceQuantities, setServiceQuantities }) => {
   const navigate = useNavigate();
+  const { addToCart } = useCart();
   
   if (!isOpen || !service) return null;
 
@@ -224,6 +226,17 @@ const ServiceModal = ({ isOpen, onClose, service, serviceQuantities, setServiceQ
   };
 
   const handleDone = () => {
+    const cartItem = {
+      id: service.id,
+      name: service.title,
+      price: {
+        cost_price: service.price
+      },
+      images: [service.serviceImage],
+      quantity: quantity
+    };
+    
+    addToCart(cartItem, quantity);
     navigate('/cart');
     onClose();
   };
