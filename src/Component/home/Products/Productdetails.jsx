@@ -30,6 +30,11 @@ const Productdetails = () => {
     alert('Item added to cart!');
     navigate('/cart');
   };
+  const handleAddToCheckout = () => {
+    addToCart(product, quantity);
+    navigate('/checkout');
+  };
+
 
   if (loading) {
     return (
@@ -125,7 +130,7 @@ const Productdetails = () => {
             </button>
             <button 
               className="bg-orange-500 text-white px-6 py-3 rounded-lg flex items-center gap-2"
-              onClick={handleAddToCart}
+              onClick={handleAddToCheckout}
             >
             🛒 Buy now
             </button>

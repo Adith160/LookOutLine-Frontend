@@ -14,6 +14,7 @@ import Admincomponet from './AdminComponent/Admincomponet';
 import { AuthProvider, useAuth } from "./Component/Login/AuthContext";
 import { CartProvider } from './Component/Cart/cartcontext';
 import Cart from './Component/Cart/Cart';
+import Checkout from './Component/Checkout/Checkout';
 
 const PrivateRoute = ({ children }) => {
   const { token } = useAuth();
@@ -49,6 +50,7 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Checkout/>}/>
               <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
             </Routes>
           </Layout>
