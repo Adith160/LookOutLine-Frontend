@@ -100,13 +100,17 @@ const Product = () => {
                 className="bg-white shadow-md rounded-lg p-4"
               >
                 <img
-                  src={product.images[0]}
-                  alt={product.name}
+                  src={product.imageUrls[0]}
+                  alt={product.productName}
                   className="w-full h-48 object-cover rounded"
                 />
-                <h2 className="text-md/6 font-bold text-amber-500 mt-2">{product.model}</h2>
-                <h3 className="text-sm font-normal mt-2 truncate">{product.name}</h3>
-                <p className="text-gray-600">₹{product.price.cost_price}</p>
+                <h2 className="text-md/6 font-bold text-amber-500 mt-2">
+                  {product.model}
+                </h2>
+                <h3 className="text-sm font-normal mt-2 truncate">
+                  {product.productName}
+                </h3>
+                <p className="text-gray-600">₹{product.price}</p>
               </div>
             </Link>
           ))}

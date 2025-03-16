@@ -1,28 +1,29 @@
-import { useState } from 'react';
-import Services from './Services';
+import { useState } from "react";
+import Services from "./Services";
+import axios from "axios";
 
 export default function Products() {
   const [showForm, setShowForm] = useState(false);
   const [showServices, setShowServices] = useState(false);
   const [productData, setProductData] = useState({
-    productName: '',
-    sku: '',
-    category: '',
-    brand: '',
-    shortDescription: '',
-    price: '',
-    stockQuantity: '',
-    productCategory: '',
-    channels: '',
-    cameraType: '',
-    megapixel: '',
-    audio: '',
-    smpsChannels: '',
-    poeChannels: '',
-    storageType: '',
-    storageCapacity: '',
-    imageUrls: ['', '', '', ''],
-    keySpecs: ''
+    productName: "",
+    sku: "",
+    category: "",
+    brand: "",
+    shortDescription: "",
+    price: "",
+    stockQuantity: "",
+    productCategory: "",
+    channels: "",
+    cameraType: "",
+    megapixel: "",
+    audio: "",
+    smpsChannels: "",
+    poeChannels: "",
+    storageType: "",
+    storageCapacity: "",
+    imageUrls: ["", "", "", ""],
+    keySpecs: "",
   });
 
   const handleAddProduct = () => {
@@ -44,8 +45,41 @@ export default function Products() {
     setProductData({ ...productData, [name]: value });
   };
 
-  const handleSubmit = () => {
-    console.log('Product Data:', productData);
+  const handleSubmit = async () => {
+    try {
+      console.log(productData);
+      const response = await axios.post(
+        // "https://lookoutline-backend.onrender.com/api/products",
+        "http://localhost:4000/api/products",
+        productData
+      );
+      console.log("Product saved successfully:", response.data);
+      alert("Product added successfully!");
+      setShowForm(false);
+      setProductData({
+        productName: "",
+        sku: "",
+        category: "",
+        brand: "",
+        shortDescription: "",
+        price: "",
+        stockQuantity: "",
+        productCategory: "",
+        channels: "",
+        cameraType: "",
+        megapixel: "",
+        audio: "",
+        smpsChannels: "",
+        poeChannels: "",
+        storageType: "",
+        storageCapacity: "",
+        imageUrls: ["", "", "", ""],
+        keySpecs: "",
+      });
+    } catch (error) {
+      console.error("Error saving product:", error);
+      alert("Failed to add product. Please try again.");
+    }
   };
 
   return (
@@ -55,14 +89,16 @@ export default function Products() {
           <h2 className="text-lg font-bold mb-4">Products Management</h2>
           <p className="mb-4">Manage and view all your products here.</p>
           <div className="flex space-x-4 mb-6">
-            <button 
-              onClick={handleAddProduct} 
-              className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600">
+            <button
+              onClick={handleAddProduct}
+              className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
+            >
               Add Product
             </button>
-            <button 
-              onClick={handleAddServices} 
-              className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600">
+            <button
+              onClick={handleAddServices}
+              className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
+            >
               Add Services
             </button>
           </div>
@@ -71,17 +107,46 @@ export default function Products() {
             <div className="mt-6 bg-gray-50 p-6 rounded-2xl shadow-md">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-xl font-bold">Add Product</h3>
-                <button onClick={handleCloseForm} className="text-blue-500 hover:underline">Close</button>
+                <button
+                  onClick={handleCloseForm}
+                  className="text-blue-500 hover:underline"
+                >
+                  Close
+                </button>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <input type="text" name="productName" value={productData.productName} onChange={handleChange} placeholder="* Product Name" className="p-2 border rounded-lg" />
-                <input type="text" name="sku" value={productData.sku} onChange={handleChange} placeholder="SKU / Model Number" className="p-2 border rounded-lg" />
-                <select name="category" value={productData.category} onChange={handleChange} className="p-2 border rounded-lg">
+                <input
+                  type="text"
+                  name="productName"
+                  value={productData.productName}
+                  onChange={handleChange}
+                  placeholder="* Product Name"
+                  className="p-2 border rounded-lg"
+                />
+                <input
+                  type="text"
+                  name="sku"
+                  value={productData.sku}
+                  onChange={handleChange}
+                  placeholder="SKU / Model Number"
+                  className="p-2 border rounded-lg"
+                />
+                <select
+                  name="category"
+                  value={productData.category}
+                  onChange={handleChange}
+                  className="p-2 border rounded-lg"
+                >
                   <option value="">Select Category</option>
                   <option>Network Cameras</option>
                   <option>NVRs</option>
                 </select>
-                <select name="brand" value={productData.brand} onChange={handleChange} className="p-2 border rounded-lg">
+                <select
+                  name="brand"
+                  value={productData.brand}
+                  onChange={handleChange}
+                  className="p-2 border rounded-lg"
+                >
                   <option value="">Select Brand</option>
                   <option>HIKVISION</option>
                   <option>CP PLUS</option>
@@ -99,11 +164,37 @@ export default function Products() {
                   <option>Tenda</option>
                   <option>Others</option>
                 </select>
-                <textarea name="shortDescription" value={productData.shortDescription} onChange={handleChange} placeholder="Short Description" className="p-2 border rounded-lg w-full" rows="2"></textarea>
-                <input type="number" name="price" value={productData.price} onChange={handleChange} placeholder="Price" className="p-2 border rounded-lg" />
+                <textarea
+                  name="shortDescription"
+                  value={productData.shortDescription}
+                  onChange={handleChange}
+                  placeholder="Short Description"
+                  className="p-2 border rounded-lg w-full"
+                  rows="2"
+                ></textarea>
+                <input
+                  type="number"
+                  name="price"
+                  value={productData.price}
+                  onChange={handleChange}
+                  placeholder="Price"
+                  className="p-2 border rounded-lg"
+                />
                 <div className="flex space-x-4">
-                  <input type="number" name="stockQuantity" value={productData.stockQuantity} onChange={handleChange} placeholder="Stock Quantity" className="p-2 border rounded-lg" />
-                  <select name="productCategory" value={productData.productCategory} onChange={handleChange} className="p-2 border rounded-lg">
+                  <input
+                    type="number"
+                    name="stockQuantity"
+                    value={productData.stockQuantity}
+                    onChange={handleChange}
+                    placeholder="Stock Quantity"
+                    className="p-2 border rounded-lg"
+                  />
+                  <select
+                    name="productCategory"
+                    value={productData.productCategory}
+                    onChange={handleChange}
+                    className="p-2 border rounded-lg"
+                  >
                     <option value="">Select Product Category</option>
                     <option>Camera</option>
                     <option>NVR</option>
@@ -113,8 +204,14 @@ export default function Products() {
                     <option>Accessories</option>
                     <option>Poe Switch</option>
                   </select>
-                  {(productData.productCategory === 'NVR' || productData.productCategory === 'DVR') && (
-                    <select name="channels" value={productData.channels} onChange={handleChange} className="p-2 border rounded-lg">
+                  {(productData.productCategory === "NVR" ||
+                    productData.productCategory === "DVR") && (
+                    <select
+                      name="channels"
+                      value={productData.channels}
+                      onChange={handleChange}
+                      className="p-2 border rounded-lg"
+                    >
                       <option value="">Select Channels</option>
                       <option>4</option>
                       <option>8</option>
@@ -122,36 +219,61 @@ export default function Products() {
                       <option>32</option>
                     </select>
                   )}
-                  {(productData.productCategory === 'Camera') && (
+                  {productData.productCategory === "Camera" && (
                     <>
-                      <select name="cameraType" value={productData.cameraType} onChange={handleChange} className="p-2 border rounded-lg">
+                      <select
+                        name="cameraType"
+                        value={productData.cameraType}
+                        onChange={handleChange}
+                        className="p-2 border rounded-lg"
+                      >
                         <option value="">Select Camera Type</option>
                         <option>IP</option>
                         <option>Analog</option>
                       </select>
-                      <select name="megapixel" value={productData.megapixel} onChange={handleChange} className="p-2 border rounded-lg">
+                      <select
+                        name="megapixel"
+                        value={productData.megapixel}
+                        onChange={handleChange}
+                        className="p-2 border rounded-lg"
+                      >
                         <option value="">Select Megapixel</option>
                         <option>2</option>
                         <option>5</option>
                         <option>8</option>
                       </select>
-                      <select name="audio" value={productData.audio} onChange={handleChange} className="p-2 border rounded-lg">
+                      <select
+                        name="audio"
+                        value={productData.audio}
+                        onChange={handleChange}
+                        className="p-2 border rounded-lg"
+                      >
                         <option value="">Audio</option>
                         <option>Yes</option>
                         <option>No</option>
                       </select>
                     </>
                   )}
-                  {(productData.productCategory === 'SMPS') && (
-                    <select name="smpsChannels" value={productData.smpsChannels} onChange={handleChange} className="p-2 border rounded-lg">
+                  {productData.productCategory === "SMPS" && (
+                    <select
+                      name="smpsChannels"
+                      value={productData.smpsChannels}
+                      onChange={handleChange}
+                      className="p-2 border rounded-lg"
+                    >
                       <option value="">Select Channels</option>
                       <option>4</option>
                       <option>8</option>
                       <option>16</option>
                     </select>
                   )}
-                  {(productData.productCategory === 'Poe Switch') && (
-                    <select name="poeChannels" value={productData.poeChannels} onChange={handleChange} className="p-2 border rounded-lg">
+                  {productData.productCategory === "Poe Switch" && (
+                    <select
+                      name="poeChannels"
+                      value={productData.poeChannels}
+                      onChange={handleChange}
+                      className="p-2 border rounded-lg"
+                    >
                       <option value="">Select Ports</option>
                       <option>4</option>
                       <option>8</option>
@@ -166,21 +288,46 @@ export default function Products() {
                 <div className="col-span-2">
                   <label className="block mb-2">Product Images (URLs)</label>
                   {productData.imageUrls.map((url, index) => (
-                    <input key={index} type="url" name={`imageUrl${index}`} value={url} onChange={(e) => {
-                      const newUrls = [...productData.imageUrls];
-                      newUrls[index] = e.target.value;
-                      setProductData({ ...productData, imageUrls: newUrls });
-                    }} placeholder={`Image URL ${index + 1}`} className="p-2 border rounded-lg w-full mb-2" />
+                    <input
+                      key={index}
+                      type="url"
+                      name={`imageUrl${index}`}
+                      value={url}
+                      onChange={(e) => {
+                        const newUrls = [...productData.imageUrls];
+                        newUrls[index] = e.target.value;
+                        setProductData({ ...productData, imageUrls: newUrls });
+                      }}
+                      placeholder={`Image URL ${index + 1}`}
+                      className="p-2 border rounded-lg w-full mb-2"
+                    />
                   ))}
                 </div>
                 <div className="col-span-2">
                   <label className="block mb-2">Key Specifications</label>
-                  <textarea name="keySpecs" value={productData.keySpecs} onChange={handleChange} placeholder="Add key specifications here..." className="p-2 border rounded-lg w-full" rows="4"></textarea>
+                  <textarea
+                    name="keySpecs"
+                    value={productData.keySpecs}
+                    onChange={handleChange}
+                    placeholder="Add key specifications here..."
+                    className="p-2 border rounded-lg w-full"
+                    rows="4"
+                  ></textarea>
                 </div>
               </div>
               <div className="mt-4 flex gap-4">
-                <button onClick={handleSubmit} className="bg-blue-500 text-white px-4 py-2 rounded-lg">Submit Product</button>
-                <button onClick={handleCloseForm} className="bg-gray-200 px-4 py-2 rounded-lg">Cancel</button>
+                <button
+                  onClick={handleSubmit}
+                  className="bg-blue-500 text-white px-4 py-2 rounded-lg"
+                >
+                  Submit Product
+                </button>
+                <button
+                  onClick={handleCloseForm}
+                  className="bg-gray-200 px-4 py-2 rounded-lg"
+                >
+                  Cancel
+                </button>
               </div>
             </div>
           )}
@@ -188,12 +335,21 @@ export default function Products() {
       ) : (
         <div>
           <div className="mb-4">
-            <button 
-              onClick={() => setShowServices(false)} 
+            <button
+              onClick={() => setShowServices(false)}
               className="flex items-center text-blue-500 hover:underline"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clipRule="evenodd" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5 mr-1"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                  clipRule="evenodd"
+                />
               </svg>
               Back to Products
             </button>

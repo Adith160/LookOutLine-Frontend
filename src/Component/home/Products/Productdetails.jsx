@@ -16,7 +16,7 @@ const Productdetails = () => {
       .then((res) => res.json())
       .then((data) => {
         setProduct(data);
-        setSelectedImage(data.images[0]);
+        setSelectedImage(data.imageUrls[0]);
         setLoading(false);
       })
       .catch((err) => {
@@ -27,14 +27,13 @@ const Productdetails = () => {
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
-    alert('Item added to cart!');
-    navigate('/cart');
+    alert("Item added to cart!");
+    navigate("/cart");
   };
   const handleAddToCheckout = () => {
     addToCart(product, quantity);
-    navigate('/checkout');
+    navigate("/checkout");
   };
-
 
   if (loading) {
     return (
@@ -50,7 +49,7 @@ const Productdetails = () => {
     <>
       <div className="flex flex-col md:flex-row p-6 max-w-7xl mx-auto gap-6">
         <div className="grid gap-2 h-60">
-          {product.images.map((img, index) => (
+          {product.imageUrls.map((img, index) => (
             <img
               key={index}
               src={img}
@@ -65,12 +64,12 @@ const Productdetails = () => {
         <div className="flex-1">
           <img
             src={selectedImage}
-            alt={product.name}
+            alt={product.productName}
             className="w-full rounded-lg shadow-lg"
           />
         </div>
         <div className="flex-1">
-          <h2 className="text-3xl font-bold mt-2">{product.name}</h2>
+          <h2 className="text-3xl font-bold mt-2">{product.productName}</h2>
           <div className="flex items-center mt-4 gap-2">
             {Array.from({ length: 5 }).map((_, index) => (
               <span
@@ -97,14 +96,12 @@ const Productdetails = () => {
             </span>
           </div>
           <div className="flex items-center mt-4">
-            <span className="text-3xl font-bold">
-              ₹{product.price.cost_price}
-            </span>
+            <span className="text-3xl font-bold">₹{product.price}</span>
           </div>
           <p className="text-gray-400 line-through text-lg mt-1">
-            ₹{(product.price.cost_price * 2).toFixed(2)}
+            ₹{(product.price * 2).toFixed(2)}
           </p>
-          <p className="text-gray-600 mt-2">{product.description}</p>
+          <p className="text-gray-600 mt-2">{product.shortDescription}</p>
           <hr className="my-6 border-black border-1" />
           <div className="flex items-center gap-4 mt-6">
             <div className="flex items-center border rounded-lg">
@@ -122,17 +119,17 @@ const Productdetails = () => {
                 +
               </button>
             </div>
-            <button 
+            <button
               className="bg-orange-500 text-white px-6 py-3 rounded-lg flex items-center gap-2"
               onClick={handleAddToCart}
             >
               🛒 Add to cart
             </button>
-            <button 
+            <button
               className="bg-orange-500 text-white px-6 py-3 rounded-lg flex items-center gap-2"
               onClick={handleAddToCheckout}
             >
-            🛒 Buy now
+              🛒 Buy now
             </button>
           </div>
           <div className="mt-6 grid items-center gap-4 text-gray-700 border-2 border-black rounded-lg p-4">
