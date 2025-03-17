@@ -14,8 +14,6 @@ const Product = () => {
     fetch("https://lookoutline-backend.onrender.com/api/products")
       .then((response) => response.json())
       .then((data) => {
-        console.log("API Response:", data);
-
         if (!data.products || !Array.isArray(data.products)) {
           throw new Error("Expected `products` array but got something else");
         }
@@ -96,9 +94,9 @@ const Product = () => {
       <div className="w-1/1 lg:w-3/4 md:w-1/1 sm:w-1/1 p-4">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2">
           {paginatedProducts.map((product, key) => (
-            <Link to={`/product/${product._id}`} key={key}>
+            <Link to={`/product/${product.id}`} key={key}>
               <div
-                key={product._id}
+                key={product.id}
                 className="bg-white shadow-md rounded-lg p-4"
               >
                 <img

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useCart } from './cartcontext';
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "./cartcontext";
 
 const Cart = () => {
   const { cartItems, removeFromCart, updateQuantity } = useCart();
@@ -9,7 +9,7 @@ const Cart = () => {
 
   useEffect(() => {
     const newTotal = cartItems.reduce(
-      (sum, item) => sum + item.price.cost_price * item.quantity,
+      (sum, item) => sum + item.price * item.stockQuantity,
       0
     );
     setTotal(newTotal);
@@ -21,7 +21,7 @@ const Cart = () => {
   };
 
   const handleCheckout = () => {
-    navigate('/Checkout');
+    navigate("/Checkout");
   };
 
   if (cartItems.length === 0) {
@@ -29,9 +29,11 @@ const Cart = () => {
       <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-4">
         <div className="bg-white p-8 rounded-lg shadow-md text-center">
           <h2 className="text-2xl font-bold mb-4">Your cart is empty</h2>
-          <p className="text-gray-600 mb-4">Add some Products to your cart to continue</p>
+          <p className="text-gray-600 mb-4">
+            Add some Products to your cart to continue
+          </p>
           <button
-            onClick={() => navigate('/product')}
+            onClick={() => navigate("/product")}
             className="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600"
           >
             Continue Shopping
@@ -48,27 +50,36 @@ const Cart = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             {cartItems.map((item) => (
-              <div key={item.id} className="bg-white rounded-lg shadow-md p-6 mb-4">
+              <div
+                key={item.id}
+                className="bg-white rounded-lg shadow-md p-6 mb-4"
+              >
                 <div className="flex items-center">
                   <img
-                    src={item.images[0]}
-                    alt={item.name}
+                    src={item.imageUrls[0]}
+                    alt={item.productName}
                     className="w-24 h-24 object-cover rounded-lg"
                   />
                   <div className="ml-6 flex-1">
-                    <h3 className="text-lg font-semibold">{item.name}</h3>
-                    <p className="text-gray-600">₹{item.price.cost_price}</p>
+                    <h3 className="text-lg font-semibold">
+                      {item.productName}
+                    </h3>
+                    <p className="text-gray-600">₹{item.price}</p>
                     <div className="flex items-center mt-2">
                       <button
                         className="px-2 py-1 border rounded"
-                        onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                        onClick={() =>
+                          handleQuantityChange(item.id, item.stockQuantity - 1)
+                        }
                       >
                         -
                       </button>
-                      <span className="mx-4">{item.quantity}</span>
+                      <span className="mx-4">{item.stockQuantity}</span>
                       <button
                         className="px-2 py-1 border rounded"
-                        onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                        onClick={() =>
+                          handleQuantityChange(item.id, item.stockQuantity + 1)
+                        }
                       >
                         +
                       </button>
