@@ -12,22 +12,24 @@ const Product = () => {
 
   useEffect(() => {
     fetch("https://lookoutline-backend.onrender.com/api/products")
-      // fetch("https://api.escuelajs.co/api/v1/products")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        return response.json();
-      })
+      .then((response) => response.json())
       .then((data) => {
-        setProducts(data);
+        console.log("API Response:", data);
+
+        if (!data.products || !Array.isArray(data.products)) {
+          throw new Error("Expected `products` array but got something else");
+        }
+
+        setProducts(data.products);
+
         const uniqueCategories = [
-          ...new Set(data.map((product) => product.category)),
+          ...new Set(data.products.map((product) => product.category)),
         ];
         setCategories(uniqueCategories);
         setLoading(false);
       })
       .catch((error) => {
+        console.error("Fetch Error:", error);
         setError(error.message);
         setLoading(false);
       });

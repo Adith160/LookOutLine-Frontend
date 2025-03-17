@@ -49,8 +49,8 @@ export default function Products() {
     try {
       console.log(productData);
       const response = await axios.post(
-        "https://lookoutline-backend.onrender.com/api/products",
-        // "http://localhost:4000/api/products",
+        // "https://lookoutline-backend.onrender.com/api/products",
+        "http://localhost:4000/api/products",
         productData
       );
       console.log("Product saved successfully:", response.data);
