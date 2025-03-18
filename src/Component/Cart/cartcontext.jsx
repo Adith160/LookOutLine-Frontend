@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const CartContext = createContext();
 
@@ -9,19 +9,33 @@ export const useCart = () => {
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
+  // ✅ Load cart items from localStorage when the app loads
+  useEffect(() => {
+    const savedCart = JSON.parse(localStorage.getItem("cartItems")) || [];
+    setCartItems(savedCart);
+  }, []);
+
+  // ✅ Save cart items to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }, [cartItems]);
+
   const addToCart = (product, stockQuantity) => {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find((item) => item.id === product.id);
 
+      let updatedCart;
       if (existingItem) {
-        return prevItems.map((item) =>
+        updatedCart = prevItems.map((item) =>
           item.id === product.id
-            ? { ...item, stockQuantity: item.stockQuantity + stockQuantity } // ✅ Updating quantity, not stockQuantity
+            ? { ...item, stockQuantity: item.stockQuantity + stockQuantity }
             : item
         );
+      } else {
+        updatedCart = [...prevItems, { ...product, stockQuantity }];
       }
 
-      return [...prevItems, { ...product, stockQuantity }]; // ✅ Ensure quantity is set correctly
+      return updatedCart;
     });
   };
 
