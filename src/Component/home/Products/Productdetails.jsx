@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../../Cart/cartcontext";
+import { toast } from "react-toastify";
 
 const Productdetails = () => {
   const { id } = useParams();
@@ -27,7 +28,7 @@ const Productdetails = () => {
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
-    alert("Item added to cart!");
+    toast.success("Product added to cart")
     navigate("/cart");
   };
   const handleAddToCheckout = () => {

@@ -21,7 +21,7 @@ const Cart = () => {
   };
 
   const handleCheckout = () => {
-    navigate("/Checkout");
+    navigate("/login");
   };
 
   if (cartItems.length === 0) {

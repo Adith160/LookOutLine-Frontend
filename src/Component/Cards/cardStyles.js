@@ -5,7 +5,7 @@ export const cardStyles = {
     Firstimg: "absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500",
     divmain:"absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent",
     div1:"h-full flex flex-col justify-between py-5",
-    freeservices:"text-white px-3 py-1.5 text-sm font-semibold  flex items-center gap-2 ml-2",
+    freeservices:"text-gray-800 px-3 py-1.5 text-4xl font-bold  flex items-center gap-2 ml-2",
     cleaningneeds:"text-white text-lg sm:text-2xl lg:text-3xl font-semibold ml-4 mb-2",
     midmain:"w-full lg:w-[30%] h-[200px] sm:h-[250px] bg-blue-800 rounded-[1vw] shadow-xl p-5 flex flex-col justify-center text-center transform hover:-translate-y-2 transition-transform duration-300",
     square:"relative mb-16 mr-20 items-left sm:items-left",
