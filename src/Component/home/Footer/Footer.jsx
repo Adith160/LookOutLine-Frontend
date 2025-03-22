@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Twitter, Instagram, Linkedin, ArrowUp } from 'lucide-react';
+import { Facebook, AtSign , Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import logo from "../../../assets/images/logo.png";
 import { Link } from "react-router-dom";
 import { FooterStyles } from '../Footer/FooterStyles';
@@ -21,7 +21,7 @@ const Footer = () => {
         <Facebook size={24} />
       </a>
       <a href="#" className={FooterStyles.twitter}>
-        <Twitter size={24} />
+      <AtSign  size={24} />
       </a>
       <a href="https://www.instagram.com/look_out_line?igsh=MWtyZDc5enZtMXhkcA" className={FooterStyles.instagram}>
         <Instagram size={24} />
@@ -38,7 +38,7 @@ const Footer = () => {
           {/* Newsletter Subscription */}
           <div className={FooterStyles.Newsletter}>
             <h4 className={FooterStyles.Subscribe}>
-              Subscribe to our<br/> Newsletter
+              Get in Touch<br/>With Us
             </h4>
             <div className={FooterStyles.emailbox}>
   <input
@@ -80,9 +80,22 @@ const Footer = () => {
                 <p>info@lookoutline.com</p>
               </div>
             </div>
+              <div className={FooterStyles.mapSection}>
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.671927613375!2d77.71295137405093!3d12.992823114414714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x298e6ada58d0d08b%3A0x546911f64d2af7f4!2sLook%20Out%20Line%20Tech%20Solutions%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1742278626682!5m2!1sen!2sin"
+    width="100%"
+    height="200"
+    style={{ border: 0 }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+    title="Ardente Office One Location"
+  />
+</div>
+
+            </div>
           </div>
         </div>
-      </div>
 
       {/* Copyright */}
       <div className={FooterStyles.copyright}>

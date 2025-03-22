@@ -15,6 +15,8 @@ import { AuthProvider, useAuth } from "./Component/Login/AuthContext";
 import { CartProvider } from './Component/Cart/cartcontext';
 import Cart from './Component/Cart/Cart';
 import Checkout from './Component/Checkout/Checkout';
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const PrivateRoute = ({ children }) => {
   const { token } = useAuth();
@@ -40,6 +42,7 @@ function App() {
       <AuthProvider>
         <CartProvider>
           <Layout>
+            <ToastContainer/>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/product" element={<Productpage />} />

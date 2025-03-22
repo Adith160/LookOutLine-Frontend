@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import {
   Settings,
   Wrench,
@@ -375,7 +376,7 @@ const ServiceModal = ({
     };
 
     addToCart(cartItem, quantity);
-    alert("Item added to cart");
+    toast.success("Service added to cart")
     navigate("/cart");
     onClose();
   };
