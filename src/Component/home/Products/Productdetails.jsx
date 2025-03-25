@@ -133,7 +133,7 @@ const Productdetails = () => {
               🛒 Buy now
             </button>
           </div>
-          <div className="mt-6 grid items-center gap-4 text-gray-700 border-2 border-black rounded-lg p-4">
+          {/* <div className="mt-6 grid items-center gap-4 text-gray-700 border-2 border-black rounded-lg p-4">
             <div className="flex items-center gap-2">
               🚚 <span className="text-black font-semibold">Free Delivery</span>
             </div>
@@ -141,10 +141,11 @@ const Productdetails = () => {
             <div className="flex items-center gap-2">
               🔄 <span className="text-black font-semibold">Free Returns</span>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
       {/* Specification table remains unchanged */}
+      
     </>
   );
 };

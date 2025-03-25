@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "./cartcontext";
+import { Trash2 } from 'lucide-react';
 
 const Cart = () => {
   const { cartItems, removeFromCart, updateQuantity } = useCart();
@@ -26,7 +27,7 @@ const Cart = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-4">
+      <div className="min-h-[60vh] bg-gray-100 flex flex-col items-center justify-center p-4">
         <div className="bg-white p-8 rounded-lg shadow-md text-center">
           <h2 className="text-2xl font-bold mb-4">Your cart is empty</h2>
           <p className="text-gray-600 mb-4">
@@ -34,7 +35,7 @@ const Cart = () => {
           </p>
           <button
             onClick={() => navigate("/product")}
-            className="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600"
+            className="bg-blue-800 text-white px-6 py-2 rounded-lg hover:bg-blue-800"
           >
             Continue Shopping
           </button>
@@ -52,13 +53,13 @@ const Cart = () => {
             {cartItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-lg shadow-md p-6 mb-4"
+                className="rounded-lg shadow-md p-6 mb-4"
               >
                 <div className="flex items-center">
                   <img
                     src={item.imageUrls[0]}
                     alt={item.productName}
-                    className="w-24 h-24 object-cover rounded-lg"
+                    className="w-24 h-24 object-cover rounded-lg border border-black"
                   />
                   <div className="ml-6 flex-1">
                     <h3 className="text-lg font-semibold">
@@ -89,7 +90,7 @@ const Cart = () => {
                     onClick={() => removeFromCart(item.id)}
                     className="text-red-500 hover:text-red-700"
                   >
-                    Remove
+                    <Trash2 />
                   </button>
                 </div>
               </div>
@@ -112,7 +113,7 @@ const Cart = () => {
             </div>
             <button
               onClick={handleCheckout}
-              className="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600"
+              className="w-full bg-blue-800 text-white py-2 rounded-lg hover:bg-blue-800"
             >
               Proceed to Checkout
             </button>

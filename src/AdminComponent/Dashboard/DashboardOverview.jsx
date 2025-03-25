@@ -4,7 +4,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 const stats = [
-  { label: "Subscribers", value: "12k", change: "100", up: true, color: "from-purple-500 to-purple-300" },
+  { label: "Customers", value: "12k", change: "100", up: true, color: "from-purple-500 to-purple-300" },
   { label: "Orders", value: "50k", change: "10k", up: true, color: "from-blue-500 to-blue-300" },
   { label: "Inquiries", value: "10", change: "5", up: false, color: "from-red-500 to-red-300" },
   { label: "Revenue", value: "108k", change: "50k", up: true, color: "from-pink-500 to-pink-300" },
@@ -52,10 +52,6 @@ export default function DashboardOverview() {
 
   const handleRefresh = () => {
     window.location.reload();
-  };
-
-  const handleEdit = () => {
-    alert("Edit Summary Clicked");
   };
 
   const handleSearch = (e) => {
@@ -134,9 +130,6 @@ export default function DashboardOverview() {
         <div className="flex gap-4">
           <button onClick={handleRefresh} className="flex items-center gap-2 p-2 border border-gray-300 rounded-lg bg-white">
             <RefreshCw className="w-5 h-5 text-blue-500" /> Refresh
-          </button>
-          <button onClick={handleEdit} className="flex items-center gap-2 p-2 border border-gray-300 rounded-lg bg-white">
-            <Pencil className="w-5 h-5 text-blue-500" /> Edit Summary
           </button>
         </div>
       </div>

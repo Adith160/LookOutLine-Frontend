@@ -2,15 +2,15 @@ import React from "react";
 import logo from "../../../assets/images/logo.png";
 import { Link, useNavigate } from "react-router-dom";
 import { menuItems } from "../../../MockData/data";
-import { ShoppingCart, Search, PhoneCall, Menu, X, User } from "lucide-react"; // ✅ Added User icon
+import { ShoppingCart, PhoneCall, Menu, X, User, CircleUserRound ,Package, Gift,  Power} from "lucide-react"; 
 import { useCart } from "../../Cart/cartcontext";
 import { useAuth } from "../../Login/AuthContext";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-  const [isProfileOpen, setIsProfileOpen] = React.useState(false); // ✅ Profile menu state
+  const [isProfileOpen, setIsProfileOpen] = React.useState(false); 
   const { cartItems } = useCart();
-  const { token, logout } = useAuth();
+  const { token, role, logout } = useAuth();
   const navigate = useNavigate();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -18,13 +18,14 @@ const Navbar = () => {
 
   const handleLogout = () => {
     logout();
-    navigate("/"); // Optional: redirect to home after logout
+    navigate("/"); 
   };
 
   return (
     <div className="w-full sticky top-0 z-50 bg-white">
       <nav className="h-full px-1 mx-auto relative max-w-container">
         <div className="h-full bg-white flex items-center mx-auto max-w-7xl sm:px-4 lg:px-10 rounded-[1vw] shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
+          
           {/* Logo */}
           <Link to="/" className="w-full lg:w-auto">
             <img src={logo} alt="Logo" className="w-32" />
@@ -47,8 +48,9 @@ const Navbar = () => {
           </div>
 
           {/* Right-side Actions */}
-          <div className="flex pr-4 space-x-2 items-center">
-            {/* Contact */}
+          <div className="flex pr-4 space-x-4 items-center">
+            
+            {/* Contact (common for everyone) */}
             <div className="hidden lg:block">
               <Link to="/" className="flex items-center">
                 <PhoneCall className="w-8 h-8 py-2 mr-2 bg-blue-800 rounded-full text-white" />
@@ -56,7 +58,7 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Cart */}
+            {/* Cart (ALWAYS visible) */}
             <Link to="/cart" className="relative">
               <ShoppingCart className="w-8 h-9 py-2" />
               <span className="w-5 h-5 bg-blue-800 rounded-full text-white absolute top-0 ml-4 flex items-center justify-center text-xs">
@@ -64,48 +66,85 @@ const Navbar = () => {
               </span>
             </Link>
 
-            {/* ✅ Profile / Login */}
+            {/* Role-specific elements */}
             {token ? (
-              <div className="relative">
-                {/* Profile Button */}
-                <button
-                  onClick={toggleProfile}
-                  className="flex items-center px-3 py-2 text-sm font-semibold text-white rounded-md bg-blue-800 hover:bg-blue-600"
-                >
-                  <User className="w-5 h-5 mr-2" />
-                  Profile
-                </button>
-
-                {/* Profile Dropdown */}
-                {isProfileOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50 py-1 border border-gray-200">
-                    <Link
-                      to="/my-orders"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      onClick={() => setIsProfileOpen(false)}
-                    >
-                      My Orders
-                    </Link>
-                    <Link
-                      to="/gift-cards"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      onClick={() => setIsProfileOpen(false)}
-                    >
-                      Gift Cards
-                    </Link>
+              <>
+                {role === "user" && (
+                  <div className="relative">
+                    {/* Profile Button */}
                     <button
-                      onClick={() => {
-                        handleLogout();
-                        setIsProfileOpen(false);
-                      }}
-                      className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                      onClick={toggleProfile}
+                      className="flex items-center px-2 py-2 text-sm"
+                    >
+                      <CircleUserRound className="w-7 h-7 mr-2" />
+                    </button>
+
+                    {/* Profile Dropdown */}
+                    {isProfileOpen && (
+                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50 py-1 border border-gray-200">
+                     {/* Profile */}
+                     <Link
+                       to="/profile"
+                       className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                       onClick={() => setIsProfileOpen(false)}
+                     >
+                       <User className="w-4 h-4 mr-2 text-gray-500" />
+                       Profile
+                     </Link>
+                   
+                     {/* My Orders */}
+                     <Link
+                       to="/my-orders"
+                       className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                       onClick={() => setIsProfileOpen(false)}
+                     >
+                       <Package className="w-4 h-4 mr-2 text-gray-500" />
+                       My Orders
+                     </Link>
+                   
+                     {/* Gift Cards */}
+                     <Link
+                       to="/gift-cards"
+                       className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                       onClick={() => setIsProfileOpen(false)}
+                     >
+                       <Gift className="w-4 h-4 mr-2 text-gray-500" />
+                       Gift Cards
+                     </Link>
+                   
+                     {/* Divider */}
+                     <div className="border-t border-gray-200 my-1"></div>
+                   
+                     {/* Logout */}
+                     <button
+                       onClick={() => {
+                         handleLogout();
+                         setIsProfileOpen(false);
+                       }}
+                       className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+                     >
+                       < Power className="w-4 h-4 mr-2 text-gray-500" />
+                       Logout
+                     </button>
+                   </div>
+                   
+                    )}
+                  </div>
+                )}
+
+                {(role === "admin" || role === "vendor") && (
+                  <div className="flex gap-4 items-center">
+                    <button
+                      onClick={handleLogout}
+                      className="px-3 py-2 text-sm font-semibold text-white rounded-md bg-blue-800 hover:bg-blue-600"
                     >
                       Logout
                     </button>
                   </div>
                 )}
-              </div>
+              </>
             ) : (
+              // No token - show Login button
               <Link to="/login">
                 <button className="px-3 py-2 text-sm font-semibold text-white rounded-md bg-blue-800 hover:bg-blue-600">
                   Login
@@ -146,6 +185,7 @@ const Navbar = () => {
               </div>
             </div>
           )}
+
         </div>
       </nav>
     </div>

@@ -121,7 +121,7 @@ const services = [
   },
   {
     id: 3,
-    title: "IP CCTV Repair Services",
+    title: "IP CCTV Repair ",
     description:
       "Reliable IP CCTV repair services for quick fixes, maintenance, and system restoration.",
     image:
@@ -178,7 +178,7 @@ const services = [
   },
   {
     id: 4,
-    title: "Analog & IP CCTV Camera Refixing Services",
+    title: "Analog & IP CCTV Camera Refixing ",
     description:
       "Professional refixing services for Analog & IP CCTV cameras to ensure optimal positioning and stability.",
     image:
@@ -235,7 +235,7 @@ const services = [
   },
   {
     id: 5,
-    title: "DVR / NVR / IP Camera Password Reset Services",
+    title: "DVR / NVR / IP Camera Password Reset",
     description:
       "Expert password reset services for DVRs, NVRs, and IP cameras to restore access and ensure system security.",
     image:
@@ -276,45 +276,85 @@ const services = [
     },
   },
   {
-    id: 6,
-    title: "Trusted Security Solutions",
-    description: "Reliable systems ensuring complete peace of mind.",
-    image:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_2.289886a1.webp",
-    rating: 4.85,
-    reviews: 678,
-    price: 650,
-    serviceImage:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-    icon: Wrench,
-    details: {
-      services: [
-        "Professional Installation",
-        "Quality Assurance",
-        "Warranty Coverage",
-        "Regular System Audits",
-        "Security Consulting",
+    "id": 6,
+    "title": "Biometric Repair & Reinstallation Services",
+    "description": "Professional repair and reinstallation services for biometric systems to restore functionality and enhance security.",
+    "image":       "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
+    "rating": 4.7,
+    "reviews": 389,
+    "price": 650,
+    "serviceImage":       "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
+    "icon": "Wrench",
+    "details": {
+      "services": [
+        "Diagnosis of Biometric Scanner Issues",
+        "Verification of System Compatibility",
+        "Reinstallation & Calibration of Biometric Sensors",
+        "Firmware Update & Security Patch Installation",
+        "Testing & Ensuring System Accuracy",
+        "User Training on Proper Usage & Maintenance"
       ],
-      issues: [
+      "issues": [
         {
-          issue: "System reliability",
-          cause: "Component quality",
-          solution: "Premium component replacement",
+          "issue": "Fingerprint scanner not working",
+          "cause": "Hardware malfunction or software glitch",
+          "solution": "Clean sensor, update drivers, or replace hardware"
         },
         {
-          issue: "Security gaps",
-          cause: "Outdated systems",
-          solution: "Regular security audits",
+          "issue": "System not recognizing enrolled users",
+          "cause": "Corrupt data or outdated software",
+          "solution": "Re-enroll users and update software"
         },
         {
-          issue: "Warranty claims",
-          cause: "Component failure",
-          solution: "Expedited warranty service",
-        },
+          "issue": "Biometric authentication failure",
+          "cause": "Sensor damage or incorrect settings",
+          "solution": "Calibrate sensor and configure settings properly"
+        }
       ],
-      reviewStats: [91, 5, 2, 1, 1],
-    },
-  },
+      "reviewStats": [85, 8, 4, 2, 0]
+    }
+  },  
+  {
+    "id": 7,
+    "title": "EM Lock Repair & Reinstallation Services",
+    "description": "Expert repair and reinstallation services for electromagnetic locks to ensure secure and reliable access control.",
+    "image":      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
+
+    "rating": 4.6,
+    "reviews": 275,
+    "price": 650,
+    "serviceImage":       "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
+
+    "icon": "Wrench",
+    "details": {
+      "services": [
+        "Diagnosis of EM Lock Malfunctions",
+        "Verification of Power Supply & Wiring",
+        "Reinstallation & Alignment of Lock Components",
+        "Testing of Holding Force & Magnetic Strength",
+        "Firmware Update & Access Control Integration",
+        "User Guidance on Maintenance & Troubleshooting"
+      ],
+      "issues": [
+        {
+          "issue": "EM lock not engaging",
+          "cause": "Power supply issue or wiring fault",
+          "solution": "Check power source and repair wiring connections"
+        },
+        {
+          "issue": "Lock remains engaged even when deactivated",
+          "cause": "Relay malfunction or control board failure",
+          "solution": "Inspect and replace faulty components"
+        },
+        {
+          "issue": "Weak holding force",
+          "cause": "Dust buildup or improper installation",
+          "solution": "Clean lock surface and ensure proper alignment"
+        }
+      ],
+      "reviewStats": [78, 12, 6, 3, 1]
+    }
+  }  
 ];
 
 const ServiceModal = ({

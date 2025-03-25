@@ -17,6 +17,8 @@ import Cart from './Component/Cart/Cart';
 import Checkout from './Component/Checkout/Checkout';
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Profile from './Component/Profile/profile'
+
 
 const PrivateRoute = ({ children }) => {
   const { token } = useAuth();
@@ -54,6 +56,7 @@ function App() {
               <Route path="/signup" element={<Signup />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/checkout" element={<Checkout/>}/>
+              <Route path="/profile" element={<Profile/>}/>
               <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
             </Routes>
           </Layout>
