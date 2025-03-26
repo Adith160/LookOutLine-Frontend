@@ -13,7 +13,7 @@ const Productdetails = () => {
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
-    fetch(`https://lookoutline-backend.onrender.com/api/products/${id}`)
+    fetch(`https://lookoutline-backend-pv4l.onrender.com/api/products/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setProduct(data);
@@ -28,7 +28,7 @@ const Productdetails = () => {
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
-    toast.success("Product added to cart")
+    toast.success("Product added to cart");
     navigate("/cart");
   };
   const handleAddToCheckout = () => {
@@ -145,7 +145,6 @@ const Productdetails = () => {
         </div>
       </div>
       {/* Specification table remains unchanged */}
-      
     </>
   );
 };

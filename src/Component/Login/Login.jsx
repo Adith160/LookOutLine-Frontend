@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "./AuthContext";
-import { LoginStyle } from '../Login/LoginStyle';
+import { LoginStyle } from "../Login/LoginStyle";
 import admin from "../../assets/images/login.png";
 import google from "../../assets/images/google.png";
 
@@ -19,17 +19,20 @@ const Login = () => {
     setSuccess("");
 
     try {
-      const response = await fetch("https://lookoutline-backend.onrender.com/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+      const response = await fetch(
+        "https://lookoutline-backend-pv4l.onrender.com/api/auth/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        }
+      );
 
       const data = await response.json();
 
       if (response.ok) {
         const token = data.token;
-        login(token); 
+        login(token);
         setSuccess("Login successful! Redirecting...");
       } else {
         setError(data.message || "Invalid credentials");
@@ -95,10 +98,7 @@ const Login = () => {
 
               <div className={LoginStyle.forgot}>
                 <label className={LoginStyle.checkbox}>
-                  <input
-                    type="checkbox"
-                    className={LoginStyle.checkboxInput}
-                  />
+                  <input type="checkbox" className={LoginStyle.checkboxInput} />
                   <span className={LoginStyle.rememberme}>Remember me</span>
                 </label>
                 <a href="#" className={LoginStyle.forgotLink}>

@@ -11,7 +11,7 @@ const Product = () => {
   const itemsPerPage = 8;
 
   useEffect(() => {
-    fetch("https://lookoutline-backend.onrender.com/api/products")
+    fetch("https://lookoutline-backend-pv4l.onrender.com/api/products")
       .then((response) => response.json())
       .then((data) => {
         if (!data.products || !Array.isArray(data.products)) {

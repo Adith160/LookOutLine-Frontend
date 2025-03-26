@@ -48,7 +48,7 @@ export default function Products() {
   const handleSubmit = async () => {
     try {
       const response = await axios.post(
-        "https://lookoutline-backend.onrender.com/api/products",
+        "https://lookoutline-backend-pv4l.onrender.com/api/products",
         productData
       );
       alert("Product added successfully!");
