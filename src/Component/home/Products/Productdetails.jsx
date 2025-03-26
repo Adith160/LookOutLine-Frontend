@@ -66,7 +66,7 @@ const Productdetails = () => {
           <img
             src={selectedImage}
             alt={product.productName}
-            className="w-full rounded-lg shadow-lg"
+            className="w-full h-90 rounded-lg shadow-lg"
           />
         </div>
         <div className="flex-1">
