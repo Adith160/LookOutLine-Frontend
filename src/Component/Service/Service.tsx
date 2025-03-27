@@ -358,17 +358,18 @@ const Service = () => {
     const fetchServices = async () => {
       try {
         const response = await fetch('https://lookoutline-backend-pv4l.onrender.com/api/services');
+        // const response = await fetch('http://localhost:4000/api/services');
         if (!response.ok) {
           throw new Error('Failed to fetch services');
         }
         const data = await response.json();
-        
+        // console.log(data)
         // Ensure data is an array
-        if (!Array.isArray(data)) {
-          setServices(Array.isArray(data.services) ? data.services : []);
-        } else {
-          setServices(data);
-        }
+        // if (!Array.isArray(data)) {
+        //   setServices(Array.isArray(data.services) ? data.services : []);
+        // } else {
+          setServices(data.services);
+        // }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An error occurred');
       } finally {

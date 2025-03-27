@@ -8,17 +8,23 @@ export default function CustomerTable() {
 
   useEffect(() => {
     fetch("https://lookoutline-backend-pv4l.onrender.com/api/users/user")
+      // fetch("http://localhost:4000/api/users/user")
       .then((response) => response.json())
-      .then((data) => setCustomers(data.users))
+      .then((data) => setCustomers(data))
       .catch((error) => console.error("Error fetching customers:", error));
   }, []);
 
-  const filteredCustomers = customers.filter((customer) =>
-    customer.id.toString().includes(search) || customer.firstName.toLowerCase().includes(search.toLowerCase())
+  const filteredCustomers = customers.filter(
+    (customer) =>
+      customer.uid.toString().includes(search) ||
+      customer.name.toLowerCase().includes(search.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredCustomers.length / itemsPerPage);
-  const visibleCustomers = filteredCustomers.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  const visibleCustomers = filteredCustomers.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
@@ -28,7 +34,9 @@ export default function CustomerTable() {
       </div>
       <div className="max-w-5xl mx-auto bg-white shadow-md rounded-lg p-4">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">Customers ({filteredCustomers.length})</h2>
+          <h2 className="text-xl font-semibold">
+            Customers ({filteredCustomers.length})
+          </h2>
           <input
             type="text"
             placeholder="Search customers..."
@@ -51,8 +59,10 @@ export default function CustomerTable() {
             <tbody>
               {visibleCustomers.map((customer) => (
                 <tr key={customer.id} className="border-b hover:bg-gray-50">
-                  <td className="p-3">#{customer.id}</td>
-                  <td className="p-3">{customer.firstName} {customer.lastName}</td>
+                  <td className="p-3">#{customer.uid}</td>
+                  <td className="p-3">
+                    {customer.name} {customer.lastName?.lastName || ""}
+                  </td>
                   <td className="p-3">{customer.address?.address || "N/A"}</td>
                   <td className="p-3">{customer.phone}</td>
                   <td className="p-3">{customer.orders?.length || 0}</td>
@@ -69,10 +79,14 @@ export default function CustomerTable() {
           >
             Previous
           </button>
-          <span>Page {currentPage} of {totalPages}</span>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
           <button
             disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+            onClick={() =>
+              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+            }
             className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
           >
             Next
