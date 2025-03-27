@@ -7,7 +7,7 @@ export default function CustomerTable() {
   const itemsPerPage = 25;
 
   useEffect(() => {
-    fetch("https://dummyjson.com/users")
+    fetch("https://lookoutline-backend-pv4l.onrender.com/api/users/user")
       .then((response) => response.json())
       .then((data) => setCustomers(data.users))
       .catch((error) => console.error("Error fetching customers:", error));

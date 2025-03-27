@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function Services() {
-  const [showForm, setShowForm] = useState(true); // Default to true to show form immediately
+  const [showForm, setShowForm] = useState(true);
   const [serviceData, setServiceData] = useState({
     serviceName: '',
     category: '',
     price: '',
     description: '',
-    imageUrls: ['', '', ''],
+    images: [null, null, null],
   });
 
   const handleAddService = () => {
@@ -23,11 +23,32 @@ export default function Services() {
     setServiceData({ ...serviceData, [name]: value });
   };
 
-  const handleSubmit = () => {
-    console.log('Service Data:', serviceData);
+  const handleImageChange = (e, index) => {
+    const file = e.target.files[0];
+    const newImages = [...serviceData.images];
+    newImages[index] = file;
+    setServiceData({ ...serviceData, images: newImages });
   };
 
- 
+  const handleSubmit = () => {
+    const formData = new FormData();
+    formData.append('serviceName', serviceData.serviceName);
+    formData.append('category', serviceData.category);
+    formData.append('price', serviceData.price);
+    formData.append('description', serviceData.description);
+    serviceData.images.forEach((image, index) => {
+      if (image) formData.append(`image${index + 1}`, image);
+    });
+
+    fetch('https://lookoutline-backend-pv4l.onrender.com/api/services', {
+      method: 'POST',
+      body: formData,
+    })
+    .then(response => response.json())
+    .then(data => console.log('Service submitted:', data))
+    .catch(error => console.error('Error submitting service:', error));
+  };
+
   return (
     <div className="bg-white rounded-2xl">
       <h2 className="text-lg font-bold mb-4">Services Management</h2>
@@ -83,19 +104,13 @@ export default function Services() {
               rows="3">
             </textarea>
             <div className="col-span-2">
-              <label className="block mb-2">Service Images (URLs)</label>
-              {serviceData.imageUrls.map((url, index) => (
+              <label className="block mb-2">Upload Service Images</label>
+              {serviceData.images.map((image, index) => (
                 <input 
                   key={index} 
-                  type="url" 
-                  name={`imageUrl${index}`} 
-                  value={url} 
-                  onChange={(e) => {
-                    const newUrls = [...serviceData.imageUrls];
-                    newUrls[index] = e.target.value;
-                    setServiceData({ ...serviceData, imageUrls: newUrls });
-                  }} 
-                  placeholder={`Image URL ${index + 1}`} 
+                  type="file" 
+                  accept="image/*" 
+                  onChange={(e) => handleImageChange(e, index)} 
                   className="p-2 border rounded-lg w-full mb-2" 
                 />
               ))}

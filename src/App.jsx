@@ -5,7 +5,7 @@ import Home from './Pages/Home/Home';
 import Productpage from './Pages/ProductPage/Productpage';
 import Productdetails from './Component/home/Products/Productdetails';
 import Footer from './Component/home/Footer/Footer';
-import Service from './Component/Service/Service';
+import Service from './Component/Service/Service.tsx'
 import About from './Component/About/About';
 import Cancel from './Component/Cancellation/Cancel';
 import Login from './Component/Login/Login';
