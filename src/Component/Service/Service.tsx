@@ -9,353 +9,31 @@ import {
   AlertCircle as CircleAlert,
   CheckCircle as CircleCheck,
   ShieldCheck,
-  StarIcon,
+  Star as StarIcon,
 } from "lucide-react";
 import { Servicestyles } from "./Servicestyles";
 import { useCart } from "../Cart/cartcontext";
-import analog from "../../assets/images/Analog.png";
-import wifi from "../../assets/images/wifi.jpg";
 
-const services = [
-  {
-    id: 1,
-    title: "Analog CCTV Repair",
-    description:
-      "Quick and reliable repair services to restore your analog CCTV systems to full functionality.",
-    image:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-    rating: 4.9,
-    reviews: 892,
-    price: 650,
-    serviceImage: analog,
-    icon: Wrench,
-    details: {
-      services: [
-        "CCTV System Troubleshooting & Diagnosis",
-        "Camera Repair & Replacement",
-        "DVR Maintenance & Repair",
-        "Power Supply & Voltage Checking",
-        "Remote Viewing Setup & Networking Support",
-        "Common Repair Conditions & Solutions",
-      ],
-      issues: [
-        {
-          issue: "No video signal",
-          cause: "Power failure, loose BNC connection",
-          solution: "Check power supply, tighten/replace cables",
-        },
-        {
-          issue: "Blurry or distorted image",
-          cause: "Dirty lens, damaged sensor",
-          solution: "Clean lens, replace camera if needed",
-        },
-        {
-          issue: "DVR not recording",
-          cause: "HDD failure, firmware issue",
-          solution: "Check HDD status, update firmware",
-        },
-        {
-          issue: "Night vision not working",
-          cause: "Faulty IR LEDs, low power",
-          solution: "Replace camera or ensure proper power supply",
-        },
-        {
-          issue: "Rolling or flickering screen",
-          cause: "Ground loop issue, electrical interference",
-          solution: "Use a ground loop isolator, re-route cables",
-        },
-        {
-          issue: "No remote access",
-          cause: "Network configuration issue",
-          solution: "Check port forwarding, reset DVR network settings",
-        },
-      ],
-      reviewStats: [92, 5, 1, 0.5, 1.5],
-    },
-  },
-  {
-    id: 2,
-    title: "WIFI Camera Installation",
-    description:
-      "Quick and easy installation of a WiFi camera for seamless security and remote monitoring.",
-    image:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_2.289886a1.webp",
-    rating: 4.7,
-    reviews: 654,
-    price: 650,
-    serviceImage: wifi,
-    icon: Wrench,
-    details: {
-      services: [
-        "Mounting the Camera",
-        "Connecting the Camera to Power",
-        "Download the Camera's App",
-        "Set Up the Camera on the App",
-        "Connect to Wi-Fi",
-        "Test the Camera",
-        "Adjust Settings",
-        "Mount and Finalize",
-      ],
-      issues: [
-        {
-          issue: "Camera Wi-Fi Connection Issue",
-          cause: "Incorrect Wi-Fi password, weak signal",
-          solution:
-            "Verify Wi-Fi password, reposition the camera closer to the router or use a Wi-Fi extender",
-        },
-        {
-          issue: "Camera image is pixelated or blurry",
-          cause: "Weak signal, dirty lens, camera resolution setting",
-          solution:
-            "Check Wi-Fi signal strength, clean the lens, adjust camera resolution settings",
-        },
-        {
-          issue: "Motion detection not working",
-          cause: "Incorrect app settings, camera sensitivity too low",
-          solution:
-            "Adjust motion detection settings in the app, increase sensitivity.",
-        },
-      ],
-      reviewStats: [88, 7, 3, 1, 1],
-    },
-  },
-  {
-    id: 3,
-    title: "IP CCTV Repair ",
-    description:
-      "Reliable IP CCTV repair services for quick fixes, maintenance, and system restoration.",
-    image:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_3.2283d295.webp",
-    rating: 4.8,
-    reviews: 723,
-    price: 650,
-    serviceImage:
-      "https://images.unsplash.com/photo-1595079676339-1534801ad6c5?w=500&auto=format",
-    icon: Wrench,
-    details: {
-      services: [
-        "IP Camera Troubleshooting & Diagnosis",
-        "Camera Repair & Replacement",
-        "NVR Maintenance & Repair",
-        "Power Supply & Voltage Checking",
-        "Remote Viewing Setup & Networking Support",
-        "Common Repair Conditions & Solutions",
-      ],
-      issues: [
-        {
-          issue: "No video signal",
-          cause: "Power failure, loose network connection",
-          solution: "Check power supply, reconnect or replace cables",
-        },
-        {
-          issue: "Blurry or distorted image",
-          cause: "Dirty lens, damaged sensor",
-          solution: "Clean lens, replace camera if needed",
-        },
-        {
-          issue: "NVR not recording",
-          cause: "HDD failure, firmware issue",
-          solution: "Check HDD status, update firmware",
-        },
-        {
-          issue: "Night vision not working",
-          cause: "Faulty IR LEDs, low power",
-          solution: "Replace camera or ensure proper power supply",
-        },
-        {
-          issue: "Network disconnection",
-          cause: "IP conflict, weak Wi-Fi signal",
-          solution: "Check router settings, use wired connection",
-        },
-        {
-          issue: "No remote access",
-          cause: "Incorrect port forwarding, firewall",
-          solution: "Configure router, adjust firewall settings",
-        },
-      ],
-      reviewStats: [90, 6, 2, 1, 1],
-    },
-  },
-  {
-    id: 4,
-    title: "Analog & IP CCTV Camera Refixing ",
-    description:
-      "Professional refixing services for Analog & IP CCTV cameras to ensure optimal positioning and stability.",
-    image:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_3.2283d295.webp",
-    rating: 4.6,
-    reviews: 543,
-    price: 650,
-    serviceImage:
-      "https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=500&auto=format",
-    icon: Wrench,
-    details: {
-      services: [
-        "Inspection of Existing Camera Mount & Position",
-        "Assessment of Camera Alignment & Stability",
-        "Removal & Repositioning of Camera",
-        "Rewiring & Power Supply Adjustments",
-        "Network & Connectivity Check (for IP Cameras)",
-        "Testing & Final Optimization",
-      ],
-      issues: [
-        {
-          issue: "Camera misalignment",
-          cause: "Loose mounting, external impact",
-          solution: "Refix & securely tighten the camera mount",
-        },
-        {
-          issue: "Camera shaking/vibrating",
-          cause: "Weak mounting, strong wind impact",
-          solution: "Reinforce mounting with strong brackets",
-        },
-        {
-          issue: "Poor viewing angle",
-          cause: "Incorrect installation position",
-          solution: "Adjust & refix camera to the correct angle",
-        },
-        {
-          issue: "Loose cables",
-          cause: "Worn-out wiring, improper connections",
-          solution: "Secure cables & refix for a stable connection",
-        },
-        {
-          issue: "Camera obstruction",
-          cause: "Blocked view due to objects or walls",
-          solution: "Reposition to a clear line of sight",
-        },
-        {
-          issue: "Water leakage inside camera",
-          cause: "Improper sealing, loose casing",
-          solution: "Refix & ensure weatherproof sealing",
-        },
-      ],
-      reviewStats: [85, 8, 4, 2, 1],
-    },
-  },
-  {
-    id: 5,
-    title: "DVR / NVR / IP Camera Password Reset",
-    description:
-      "Expert password reset services for DVRs, NVRs, and IP cameras to restore access and ensure system security.",
-    image:
-      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-    rating: 4.5,
-    reviews: 432,
-    price: 650,
-    serviceImage:
-      "https://images.unsplash.com/photo-1557862921-37829c790f19?w=500&auto=format",
-    icon: Wrench,
-    details: {
-      services: [
-        "Assessment of Device Model & Firmware Version",
-        "Verification of Ownership & Authorization",
-        "Password Reset Procedure (Software/Hardware Reset)",
-        "System Configuration & New Password Setup",
-        "Testing & Ensuring Proper Functionality",
-        "User Guidance on Secure Password Management",
-      ],
-      issues: [
-        {
-          issue: "Forgot admin password",
-          cause: "Lost credentials, incorrect login attempts",
-          solution: "Perform system reset using default methods",
-        },
-        {
-          issue: "Device locked",
-          cause: "Security lockout",
-          solution: "Reset using manufacturer-recommended method",
-        },
-        {
-          issue: "No reset option",
-          cause: "Firmware restrictions",
-          solution: "Use master reset tools or contact manufacturer",
-        },
-      ],
-      reviewStats: [82, 10, 5, 2, 1],
-    },
-  },
-  {
-    "id": 6,
-    "title": "Biometric Repair & Reinstallation Services",
-    "description": "Professional repair and reinstallation services for biometric systems to restore functionality and enhance security.",
-    "image":       "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-    "rating": 4.7,
-    "reviews": 389,
-    "price": 650,
-    "serviceImage":       "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-    "icon": "Wrench",
-    "details": {
-      "services": [
-        "Diagnosis of Biometric Scanner Issues",
-        "Verification of System Compatibility",
-        "Reinstallation & Calibration of Biometric Sensors",
-        "Firmware Update & Security Patch Installation",
-        "Testing & Ensuring System Accuracy",
-        "User Training on Proper Usage & Maintenance"
-      ],
-      "issues": [
-        {
-          "issue": "Fingerprint scanner not working",
-          "cause": "Hardware malfunction or software glitch",
-          "solution": "Clean sensor, update drivers, or replace hardware"
-        },
-        {
-          "issue": "System not recognizing enrolled users",
-          "cause": "Corrupt data or outdated software",
-          "solution": "Re-enroll users and update software"
-        },
-        {
-          "issue": "Biometric authentication failure",
-          "cause": "Sensor damage or incorrect settings",
-          "solution": "Calibrate sensor and configure settings properly"
-        }
-      ],
-      "reviewStats": [85, 8, 4, 2, 0]
-    }
-  },  
-  {
-    "id": 7,
-    "title": "EM Lock Repair & Reinstallation Services",
-    "description": "Expert repair and reinstallation services for electromagnetic locks to ensure secure and reliable access control.",
-    "image":      "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-
-    "rating": 4.6,
-    "reviews": 275,
-    "price": 650,
-    "serviceImage":       "https://iindia.hik-connect.com/views/login/child/attendance/img/value_added_1.a8fc0bd6.webp",
-
-    "icon": "Wrench",
-    "details": {
-      "services": [
-        "Diagnosis of EM Lock Malfunctions",
-        "Verification of Power Supply & Wiring",
-        "Reinstallation & Alignment of Lock Components",
-        "Testing of Holding Force & Magnetic Strength",
-        "Firmware Update & Access Control Integration",
-        "User Guidance on Maintenance & Troubleshooting"
-      ],
-      "issues": [
-        {
-          "issue": "EM lock not engaging",
-          "cause": "Power supply issue or wiring fault",
-          "solution": "Check power source and repair wiring connections"
-        },
-        {
-          "issue": "Lock remains engaged even when deactivated",
-          "cause": "Relay malfunction or control board failure",
-          "solution": "Inspect and replace faulty components"
-        },
-        {
-          "issue": "Weak holding force",
-          "cause": "Dust buildup or improper installation",
-          "solution": "Clean lock surface and ensure proper alignment"
-        }
-      ],
-      "reviewStats": [78, 12, 6, 3, 1]
-    }
-  }  
-];
+interface Service {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  rating: number;
+  reviews: number;
+  price: number;
+  serviceImage: string;
+  icon: string;
+  details: {
+    services: string[];
+    issues: Array<{
+      issue: string;
+      cause: string;
+      solution: string;
+    }>;
+    reviewStats: number[];
+  };
+}
 
 const ServiceModal = ({
   isOpen,
@@ -363,6 +41,12 @@ const ServiceModal = ({
   service,
   serviceQuantities,
   setServiceQuantities,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  service: Service | null;
+  serviceQuantities: Record<number, { showQuantity: boolean; quantity: number }>;
+  setServiceQuantities: React.Dispatch<React.SetStateAction<Record<number, { showQuantity: boolean; quantity: number }>>>;
 }) => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -663,9 +347,38 @@ const ServiceModal = ({
 };
 
 const Service = () => {
+  const [services, setServices] = useState<Service[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState(null);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [serviceQuantities, setServiceQuantities] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const response = await fetch('https://lookoutline-backend-pv4l.onrender.com/api/services');
+        // const response = await fetch('http://localhost:4000/api/services');
+        if (!response.ok) {
+          throw new Error('Failed to fetch services');
+        }
+        const data = await response.json();
+        // console.log(data)
+        // Ensure data is an array
+        // if (!Array.isArray(data)) {
+        //   setServices(Array.isArray(data.services) ? data.services : []);
+        // } else {
+          setServices(data.services);
+        // }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'An error occurred');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchServices();
+  }, []);
 
   useEffect(() => {
     if (isModalOpen) {
@@ -680,7 +393,7 @@ const Service = () => {
     }
   }, [isModalOpen]);
 
-  const handleServiceClick = (service) => {
+  const handleServiceClick = (service: Service) => {
     setSelectedService(service);
     setIsModalOpen(true);
   };
@@ -690,7 +403,26 @@ const Service = () => {
     setSelectedService(null);
   };
 
-  const ServiceCard = ({ service }) => (
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="bg-white p-6 rounded-lg shadow-md">
+          <h2 className="text-xl font-semibold text-red-600 mb-2">Error</h2>
+          <p className="text-gray-600">{error}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const ServiceCard = ({ service }: { service: Service }) => (
     <div className={Servicestyles.servicecardmain}>
       <div className="relative">
         <div className={Servicestyles.imageContainer}>
