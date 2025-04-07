@@ -5,7 +5,7 @@ import Home from './Pages/Home/Home';
 import Productpage from './Pages/ProductPage/Productpage';
 import Productdetails from './Component/home/Products/Productdetails';
 import Footer from './Component/home/Footer/Footer';
-import Service from './Component/Service/Service.tsx'
+import Service from './Component/Service/Service.tsx';
 import About from './Component/About/About';
 import Cancel from './Component/Cancellation/Cancel';
 import Login from './Component/Login/Login';
@@ -17,8 +17,13 @@ import Cart from './Component/Cart/Cart';
 import Checkout from './Component/Checkout/Checkout';
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Profile from './Component/Profile/profile'
+import Profile from './Component/Profile/ProfileInformation.jsx';
+import AccountSettings from './Pages/Account/AccountSettings.jsx';
+import ReactGA from 'react-ga4';
+import { useEffect } from 'react';
 
+// Initialize GA once
+ReactGA.initialize('G-Q88EPNSGEF');
 
 const PrivateRoute = ({ children }) => {
   const { token } = useAuth();
@@ -28,6 +33,11 @@ const PrivateRoute = ({ children }) => {
 const Layout = ({ children }) => {
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith("/dashboard");
+
+  // Track page views
+  useEffect(() => {
+    ReactGA.send({ hitType: 'pageview', page: location.pathname });
+  }, [location]);
 
   return (
     <div>
@@ -44,7 +54,7 @@ function App() {
       <AuthProvider>
         <CartProvider>
           <Layout>
-            <ToastContainer/>
+            <ToastContainer />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/product" element={<Productpage />} />
@@ -55,8 +65,9 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/cart" element={<Cart />} />
-              <Route path="/checkout" element={<Checkout/>}/>
-              <Route path="/profile" element={<Profile/>}/>
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/account" element={<AccountSettings />} />
               <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
             </Routes>
           </Layout>
