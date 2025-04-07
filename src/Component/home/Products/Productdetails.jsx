@@ -33,7 +33,7 @@ const Productdetails = () => {
   };
   const handleAddToCheckout = () => {
     addToCart(product, quantity);
-    navigate("/login");
+    navigate("/checkout");
   };
 
   if (loading) {

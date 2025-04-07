@@ -27,23 +27,12 @@ export default function AccountSettings() {
   Profile Information
 </button>
 
-<button
-  className={`w-full flex items-center gap-2 text-left px-6 py-3 hover:bg-gray-100 ${
-    activeTab === "addresses" && "bg-gray-100 font-semibold"
-  }`}
-  onClick={() => setActiveTab("addresses")}
->
-  <MapPin className="w-5 h-5" />
-  Manage Addresses
-</button>
-
         </nav>
       </div>
 
       {/* Main Content */}
       <div className="flex-1 p-10">
         {activeTab === "profile" && <ProfileInformation />}
-        {activeTab === "addresses" && <ManageAddresses />}
       </div>
     </div>
   );
@@ -147,109 +136,6 @@ function ProfileInformation() {
           className="text-blue-600"
         >
           {editMobile ? "Save" : "Edit"}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function ManageAddresses() {
-  const [addresses, setAddresses] = useState([]);
-
-  const [newAddress, setNewAddress] = useState({
-    label: "",
-    name: "",
-    address: "",
-    phone: "",
-  });
-
-  const handleDelete = (id) => {
-    setAddresses(addresses.filter((addr) => addr.id !== id));
-  };
-
-  const handleEdit = (id) => {
-    const editAddr = addresses.find((addr) => addr.id === id);
-    setNewAddress(editAddr);
-  };
-
-  const handleSave = () => {
-    if (newAddress.id) {
-      // Update
-      setAddresses(
-        addresses.map((addr) =>
-          addr.id === newAddress.id ? newAddress : addr
-        )
-      );
-    } else {
-      // Add
-      setAddresses([
-        ...addresses,
-        { ...newAddress, id: Date.now() },
-      ]);
-    }
-    setNewAddress({ label: "", name: "", address: "", phone: "" });
-    toast.success("Address Saved");
-  };
-
-  return (
-    <div className="bg-white p-6 rounded shadow-md">
-      <h2 className="text-2xl font-semibold mb-4">Manage Addresses</h2>
-
-      {addresses.map((addr) => (
-        <div key={addr.id} className="border p-4 rounded mb-4">
-          <h3 className="font-semibold">{addr.label}</h3>
-          <p>{addr.name}, {addr.address}</p>
-          <p>Phone: {addr.phone}</p>
-          <div className="flex space-x-2 mt-2">
-            <button
-              onClick={() => handleEdit(addr.id)}
-              className="text-blue-600"
-            >
-              Edit
-            </button>
-            <button
-              onClick={() => handleDelete(addr.id)}
-              className="text-red-600"
-            >
-              Delete
-            </button>
-          </div>
-        </div>
-      ))}
-
-      <div className="border p-4 rounded mb-4">
-        <input
-          type="text"
-          placeholder="Label (e.g., Home)"
-          value={newAddress.label}
-          onChange={(e) => setNewAddress({ ...newAddress, label: e.target.value })}
-          className="border p-2 mb-2 w-full rounded"
-        />
-        <input
-          type="text"
-          placeholder="Full Name"
-          value={newAddress.name}
-          onChange={(e) => setNewAddress({ ...newAddress, name: e.target.value })}
-          className="border p-2 mb-2 w-full rounded"
-        />
-        <textarea
-          placeholder="Address"
-          value={newAddress.address}
-          onChange={(e) => setNewAddress({ ...newAddress, address: e.target.value })}
-          className="border p-2 mb-2 w-full rounded"
-        ></textarea>
-        <input
-          type="tel"
-          placeholder="Phone Number"
-          value={newAddress.phone}
-          onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })}
-          className="border p-2 mb-2 w-full rounded"
-        />
-        <button
-          onClick={handleSave}
-          className="bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          {newAddress.id ? "Update Address" : "Add New Address"}
         </button>
       </div>
     </div>

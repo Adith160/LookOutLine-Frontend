@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "./cartcontext";
+import { useAuth } from "../Login/AuthContext";
 import { Trash2 } from 'lucide-react';
 
 const Cart = () => {
   const { cartItems, removeFromCart, updateQuantity } = useCart();
+  const { isLoggedIn } = useAuth();
   const [total, setTotal] = useState(0);
   const navigate = useNavigate();
 
@@ -22,7 +24,11 @@ const Cart = () => {
   };
 
   const handleCheckout = () => {
-    navigate("/login");
+    if (!isLoggedIn) {
+      navigate("/login");
+    } else {
+      navigate("/checkout");
+    }
   };
 
   if (cartItems.length === 0) {

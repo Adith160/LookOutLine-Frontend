@@ -99,7 +99,7 @@ function Checkout() {
     setOrderPlaced(true);
     // Here you would typically make an API call to process the order
     setTimeout(() => {
-      navigate("/order-confirmation");
+      navigate("/my-orders");
     }, 2000);
   };
 
