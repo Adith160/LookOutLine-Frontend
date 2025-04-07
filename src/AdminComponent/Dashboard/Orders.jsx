@@ -14,7 +14,7 @@ export default function OrdersTable() {
   }, []);
 
   const filteredOrders = orders.filter((order) =>
-    order.id.toString().includes(search) || order.userId.toString().includes(search)
+    order.id.toString().includes(search) || order.userId.toString().includes(search) 
   );
 
   const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
