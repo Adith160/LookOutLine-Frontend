@@ -28,7 +28,7 @@ export default function DashboardOverview() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
-  const productsPerPage = 5;
+  const productsPerPage = 10;
 
   useEffect(() => {
     const fetchProducts = async () => {

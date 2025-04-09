@@ -48,7 +48,7 @@ const Cancel = () => {
         {/* Refund Policy */}
         <div className={cancelStyles.cancelmain3}>
           <h2 className={cancelStyles.refund}>3. Refund Policy</h2>
-          <CheckListItem>Refunds will be initiated within [X] business days after approval.</CheckListItem>
+          <CheckListItem>Refunds will be initiated within 7 business days after approval.</CheckListItem>
           <CheckListItem>The amount will be credited to your original payment method.</CheckListItem>
         </div>
       </div>

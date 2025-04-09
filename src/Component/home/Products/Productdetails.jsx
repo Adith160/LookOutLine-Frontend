@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../../Cart/cartcontext";
 import { toast } from "react-toastify";
+import { useAuth } from "../../Login/AuthContext";
 
 const Productdetails = () => {
   const { id } = useParams();
@@ -11,6 +12,7 @@ const Productdetails = () => {
   const [selectedImage, setSelectedImage] = useState("");
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
+  const { isLoggedIn } = useAuth();
 
   useEffect(() => {
     fetch(`https://lookoutline-backend-pv4l.onrender.com/api/products/${id}`)
@@ -32,9 +34,14 @@ const Productdetails = () => {
     navigate("/cart");
   };
   const handleAddToCheckout = () => {
-    addToCart(product, quantity);
-    navigate("/checkout");
+    if (!isLoggedIn) {
+      navigate("/login");
+    } else {
+      addToCart(product, quantity);
+      navigate("/checkout");
+    }
   };
+  
 
   if (loading) {
     return (
@@ -66,19 +73,20 @@ const Productdetails = () => {
           <img
             src={selectedImage}
             alt={product.productName}
-            className="w-full h-90 rounded-lg shadow-lg"
+            className="w-full h-auto rounded-lg shadow-lg"
           />
         </div>
         <div className="flex-1">
-          <h2 className="text-3xl font-bold mt-2">{product.productName}</h2>
+          <h2 className="text-2xl  mt-2">{product.productName}</h2>
+          <p className="text-gray-600 mt-2 text-3xl font-bold">{product.shortDescription}</p>
           <div className="flex items-center mt-4 gap-2">
             {Array.from({ length: 5 }).map((_, index) => (
               <span
                 key={index}
                 className={
                   index < Math.round(product.rating?.rate || 0)
-                    ? "text-yellow-500 text-2xl"
-                    : "text-gray-300 text-2xl"
+                    ? "text-yellow-500 text-3xl"
+                    : "text-gray-300 text-4xl"
                 }
               >
                 ★
@@ -96,13 +104,16 @@ const Productdetails = () => {
               {product.rating?.count > 0 ? "In Stock" : "Out of Stock"}
             </span>
           </div>
-          <div className="flex items-center mt-4">
-            <span className="text-3xl font-bold">₹{product.price}</span>
-          </div>
-          <p className="text-gray-400 line-through text-lg mt-1">
-            ₹{(product.price * 2).toFixed(2)}
-          </p>
-          <p className="text-gray-600 mt-2">{product.shortDescription}</p>
+          <div className="flex items-center gap-4 mt-4">
+             <span className="text-3xl font-bold text-black">₹{product.price}</span>
+              <p className="text-gray-400 line-through text-lg">
+    ₹{(product.price * 2).toFixed(2)}
+    </p>
+    </div>
+   
+      <p className="text-gray-600 mt-2 text-xl ">{product.keySpecs}</p>
+     
+
           <hr className="my-6 border-black border-1" />
           <div className="flex items-center gap-4 mt-6">
             <div className="flex items-center border rounded-lg">
@@ -142,9 +153,11 @@ const Productdetails = () => {
               🔄 <span className="text-black font-semibold">Free Returns</span>
             </div>
           </div> */}
+          
         </div>
       </div>
       {/* Specification table remains unchanged */}
+      
     </>
   );
 };

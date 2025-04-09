@@ -22,7 +22,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="w-full sticky top-0 z-50 bg-white">
+    <div className="w-full sticky top-0 z-50 ">
       <nav className="h-full px-1 mx-auto relative max-w-container">
         <div className="h-full bg-white flex items-center mx-auto max-w-7xl sm:px-4 lg:px-10 rounded-[1vw] shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
           

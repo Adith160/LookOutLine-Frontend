@@ -306,9 +306,10 @@ const Login = () => {
                   <input type="checkbox" className={LoginStyle.checkboxInput} />
                   <span className={LoginStyle.rememberme}>Remember me</span>
                 </label>
-                <a href="#" className={LoginStyle.forgotLink}>
-                  Forgot password?
-                </a>
+                <Link to="/forgot-password" className={LoginStyle.forgotLink}>
+  Forgot password?
+</Link>
+
               </div>
 
               <button type="submit" className={LoginStyle.submit}>

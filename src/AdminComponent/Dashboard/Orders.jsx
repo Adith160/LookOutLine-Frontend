@@ -7,11 +7,11 @@ export default function OrdersTable() {
   const itemsPerPage = 25;
 
   useEffect(() => {
-    fetch("https://dummyjson.com/carts")
+    fetch("https://run.mocky.io/v3/47d8399c-df10-4c68-9940-2b3fa6044a95")
       .then((response) => response.json())
       .then((data) => setOrders(data.carts))
       .catch((error) => console.error("Error fetching orders:", error));
-  }, []);
+  }, []);    
 
   const filteredOrders = orders.filter((order) =>
     order.id.toString().includes(search) || order.userId.toString().includes(search) 

@@ -21,6 +21,7 @@ import Profile from './Component/Profile/ProfileInformation.jsx';
 import AccountSettings from './Pages/Account/AccountSettings.jsx';
 import ReactGA from 'react-ga4';
 import { useEffect } from 'react';
+import ForgotPassword  from './Component/Login/forgotpassword.jsx'
 
 // Initialize GA once
 ReactGA.initialize('G-Q88EPNSGEF');
@@ -63,6 +64,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/cancel" element={<Cancel />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/signup" element={<Signup />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/checkout" element={<Checkout />} />
