@@ -41,9 +41,4 @@ body{
   font-size: 0.875rem;  
   color: #111827;       
 }
-
-.input {
-  @apply border rounded-md p-2 w-full;
-}
-
   
