@@ -4,16 +4,52 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 const stats = [
-  { label: "Customers", value: "12k", change: "100", up: true, color: "from-purple-500 to-purple-300" },
-  { label: "Orders", value: "50k", change: "10k", up: true, color: "from-blue-500 to-blue-300" },
-  { label: "Inquiries", value: "10", change: "5", up: false, color: "from-red-500 to-red-300" },
-  { label: "Revenue", value: "108k", change: "50k", up: true, color: "from-pink-500 to-pink-300" },
+  {
+    label: "Customers",
+    value: "12k",
+    change: "100",
+    up: true,
+    color: "from-purple-500 to-purple-300",
+  },
+  {
+    label: "Orders",
+    value: "50k",
+    change: "10k",
+    up: true,
+    color: "from-blue-500 to-blue-300",
+  },
+  {
+    label: "Inquiries",
+    value: "10",
+    change: "5",
+    up: false,
+    color: "from-red-500 to-red-300",
+  },
+  {
+    label: "Revenue",
+    value: "108k",
+    change: "50k",
+    up: true,
+    color: "from-pink-500 to-pink-300",
+  },
 ];
 
 const brands = [
-  "HIKVISION", "CP PLUS", "GODREJ", "DAHUA", "HONEYWELL", "Hi Focus", 
-  "EZVIZ", "ezyKam+", "Tapo", "Seagate", "Western Digital", "Toshiba", 
-  "TP-Link", "Tenda", "Others"
+  "HIKVISION",
+  "CP PLUS",
+  "GODREJ",
+  "DAHUA",
+  "HONEYWELL",
+  "Hi Focus",
+  "EZVIZ",
+  "ezyKam+",
+  "Tapo",
+  "Seagate",
+  "Western Digital",
+  "Toshiba",
+  "TP-Link",
+  "Tenda",
+  "Others",
 ];
 
 const categories = ["Network Cameras", "NVRs"];
@@ -21,9 +57,9 @@ const categories = ["Network Cameras", "NVRs"];
 export default function DashboardOverview() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const datePickerRef = useRef(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedBrand, setSelectedBrand] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedBrand, setSelectedBrand] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -33,8 +69,10 @@ export default function DashboardOverview() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch('https://lookoutline-backend-pv4l.onrender.com/api/products');
-        if (!response.ok) throw new Error('Failed to fetch products');
+        const response = await fetch(
+          "https://lookoutline-backend-pv4l.onrender.com/api/products"
+        );
+        if (!response.ok) throw new Error("Failed to fetch products");
 
         const data = await response.json();
         console.log("Fetched Data:", data); // Debugging
@@ -63,26 +101,33 @@ export default function DashboardOverview() {
     setCurrentPage(0);
   };
 
-  const filteredProducts = searchTerm || selectedBrand || selectedCategory
-    ? products.filter(product => {
-        if (!product) return false;
+  const filteredProducts =
+    searchTerm || selectedBrand || selectedCategory
+      ? products.filter((product) => {
+          if (!product) return false;
 
-        const matchesSearch = (
-          product.productName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.category?.toLowerCase().includes(searchTerm.toLowerCase()) 
-        );
+          const matchesSearch =
+            product.productName
+              ?.toLowerCase()
+              .includes(searchTerm.toLowerCase()) ||
+            product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.category?.toLowerCase().includes(searchTerm.toLowerCase());
 
-        const matchesBrand = !selectedBrand || product.brand === selectedBrand;
-        const matchesCategory = !selectedCategory || product.category === selectedCategory;
+          const matchesBrand =
+            !selectedBrand || product.brand === selectedBrand;
+          const matchesCategory =
+            !selectedCategory || product.category === selectedCategory;
 
-        return matchesSearch && matchesBrand && matchesCategory;
-      })
-    : products; 
+          return matchesSearch && matchesBrand && matchesCategory;
+        })
+      : products;
 
-  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
-  const paginatedProducts = filteredProducts.slice(currentPage * productsPerPage, (currentPage + 1) * productsPerPage);
+  //const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  const paginatedProducts = filteredProducts.slice(
+    currentPage * productsPerPage,
+    (currentPage + 1) * productsPerPage
+  );
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
@@ -97,7 +142,10 @@ export default function DashboardOverview() {
             ref={datePickerRef}
           />
         </div>
-        <button onClick={() => window.location.reload()} className="flex items-center gap-2 p-3 border border-gray-300 rounded-lg bg-white">
+        <button
+          onClick={() => window.location.reload()}
+          className="flex items-center gap-2 p-3 border border-gray-300 rounded-lg bg-white"
+        >
           <RefreshCw className="w-5 h-5 text-blue-500" /> Refresh
         </button>
       </div>
@@ -105,12 +153,19 @@ export default function DashboardOverview() {
       {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat, index) => (
-          <div key={index} className={`bg-gradient-to-r ${stat.color} text-white p-10 rounded-2xl shadow-lg flex flex-col justify-between relative`}>
+          <div
+            key={index}
+            className={`bg-gradient-to-r ${stat.color} text-white p-10 rounded-2xl shadow-lg flex flex-col justify-between relative`}
+          >
             <div className="text-3xl font-bold">{stat.value}</div>
             <div className="text-sm">{stat.label}</div>
             <div className="absolute top-2 right-2 bg-white text-gray-800 px-2 py-1 text-xs rounded-full flex items-center gap-1 shadow-sm">
               {stat.change}
-              {stat.up ? <ArrowUp className="w-4 h-4 text-green-500" /> : <ArrowDown className="w-4 h-4 text-red-500" />}
+              {stat.up ? (
+                <ArrowUp className="w-4 h-4 text-green-500" />
+              ) : (
+                <ArrowDown className="w-4 h-4 text-red-500" />
+              )}
             </div>
           </div>
         ))}
@@ -119,17 +174,39 @@ export default function DashboardOverview() {
       {/* Filters */}
       <div className="mt-6 bg-white p-4 rounded-lg shadow-md">
         <div className="flex flex-wrap gap-4">
-          <select value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)} className="p-3 border border-gray-300 rounded-lg">
+          <select
+            value={selectedBrand}
+            onChange={(e) => setSelectedBrand(e.target.value)}
+            className="p-3 border border-gray-300 rounded-lg"
+          >
             <option value="">All Brands</option>
-            {brands.map(brand => <option key={brand} value={brand}>{brand}</option>)}
+            {brands.map((brand) => (
+              <option key={brand} value={brand}>
+                {brand}
+              </option>
+            ))}
           </select>
 
-          <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="p-3 border border-gray-300 rounded-lg">
+          <select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+            className="p-3 border border-gray-300 rounded-lg"
+          >
             <option value="">All Categories</option>
-            {categories.map(category => <option key={category} value={category}>{category}</option>)}
+            {categories.map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
           </select>
 
-          <input type="text" placeholder="Search..." value={searchTerm} onChange={handleSearch} className="p-3 w-60 border border-gray-300 rounded-lg" />
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={handleSearch}
+            className="p-3 w-60 border border-gray-300 rounded-lg"
+          />
         </div>
       </div>
 
@@ -153,18 +230,29 @@ export default function DashboardOverview() {
             </thead>
             <tbody>
               {paginatedProducts.length > 0 ? (
-                paginatedProducts.map(product => (
+                paginatedProducts.map((product) => (
                   <tr key={product.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">{product?.productName || "N/A"}</td>
+                    <td className="px-6 py-4">
+                      {product?.productName || "N/A"}
+                    </td>
                     <td className="px-6 py-4">{product?.brand || "N/A"}</td>
                     <td className="px-6 py-4">{product?.category || "N/A"}</td>
                     <td className="px-6 py-4">{product?.sku || "N/A"}</td>
                     <td className="px-6 py-4">₹{product?.price ?? "N/A"}</td>
-                    <td className="px-6 py-4">{product?.stockQuantity ?? "N/A"}</td>
+                    <td className="px-6 py-4">
+                      {product?.stockQuantity ?? "N/A"}
+                    </td>
                   </tr>
                 ))
               ) : (
-                <tr><td colSpan="6" className="px-6 py-4 text-center text-gray-500">No products found</td></tr>
+                <tr>
+                  <td
+                    colSpan="6"
+                    className="px-6 py-4 text-center text-gray-500"
+                  >
+                    No products found
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>

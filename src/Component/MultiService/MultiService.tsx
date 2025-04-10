@@ -348,6 +348,7 @@ const ServiceModal = ({
 };
 
 const MultiService = () => {
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -360,7 +361,7 @@ const MultiService = () => {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch('https://lookoutline-backend-pv4l.onrender.com/api/services');
+        const response = await fetch(`${backendUrl}/api/services`);
         if (!response.ok) {
           throw new Error('Failed to fetch services');
         }

@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { useAuth } from "../../Login/AuthContext";
 
 const Productdetails = () => {
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -15,7 +16,7 @@ const Productdetails = () => {
   const { isLoggedIn } = useAuth();
 
   useEffect(() => {
-    fetch(`https://lookoutline-backend-pv4l.onrender.com/api/products/${id}`)
+    fetch(`${backendUrl}/api/products/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setProduct(data);
@@ -26,7 +27,7 @@ const Productdetails = () => {
         console.error("Error fetching product data:", err);
         setLoading(false);
       });
-  }, [id]);
+  }, [id, backendUrl]);
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
@@ -41,7 +42,6 @@ const Productdetails = () => {
       navigate("/checkout");
     }
   };
-  
 
   if (loading) {
     return (
@@ -78,7 +78,9 @@ const Productdetails = () => {
         </div>
         <div className="flex-1">
           <h2 className="text-2xl  mt-2">{product.productName}</h2>
-          <p className="text-gray-600 mt-2 text-3xl font-bold">{product.shortDescription}</p>
+          <p className="text-gray-600 mt-2 text-3xl font-bold">
+            {product.shortDescription}
+          </p>
           <div className="flex items-center mt-4 gap-2">
             {Array.from({ length: 5 }).map((_, index) => (
               <span
@@ -105,14 +107,15 @@ const Productdetails = () => {
             </span>
           </div>
           <div className="flex items-center gap-4 mt-4">
-             <span className="text-3xl font-bold text-black">₹{product.price}</span>
-              <p className="text-gray-400 line-through text-lg">
-    ₹{(product.price * 2).toFixed(2)}
-    </p>
-    </div>
-   
-      <p className="text-gray-600 mt-2 text-xl ">{product.keySpecs}</p>
-     
+            <span className="text-3xl font-bold text-black">
+              ₹{product.price}
+            </span>
+            <p className="text-gray-400 line-through text-lg">
+              ₹{(product.price * 2).toFixed(2)}
+            </p>
+          </div>
+
+          <p className="text-gray-600 mt-2 text-xl ">{product.keySpecs}</p>
 
           <hr className="my-6 border-black border-1" />
           <div className="flex items-center gap-4 mt-6">
@@ -153,11 +156,9 @@ const Productdetails = () => {
               🔄 <span className="text-black font-semibold">Free Returns</span>
             </div>
           </div> */}
-          
         </div>
       </div>
       {/* Specification table remains unchanged */}
-      
     </>
   );
 };
