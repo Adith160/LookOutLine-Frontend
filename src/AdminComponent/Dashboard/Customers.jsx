@@ -5,10 +5,10 @@ export default function CustomerTable() {
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 25;
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
-    fetch("https://lookoutline-backend-pv4l.onrender.com/api/users/user")
-      // fetch("http://localhost:4000/api/users/user")
+    fetch(`${backendUrl}/api/users/user`)
       .then((response) => response.json())
       .then((data) => setCustomers(data))
       .catch((error) => console.error("Error fetching customers:", error));

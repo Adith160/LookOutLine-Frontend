@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 
 export default function VendorTable() {
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [vendors, setVendors] = useState([]);
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 25;
 
   useEffect(() => {
-    fetch("https://lookoutline-backend-pv4l.onrender.com/api/users/vendor")
-      // fetch("http://localhost:4000/api/users/vendor")
+    fetch(`${backendUrl}/api/users/vendor`)
       .then((response) => response.json())
       .then((data) => setVendors(data))
       .catch((error) => console.error("Error fetching vendors:", error));
-  }, []);
+  }, [backendUrl]);
 
   const filteredVendors = vendors.filter(
     (vendor) =>

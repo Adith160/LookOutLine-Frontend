@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const Product = () => {
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -11,7 +12,7 @@ const Product = () => {
   const itemsPerPage = 8;
 
   useEffect(() => {
-    fetch("https://lookoutline-backend-pv4l.onrender.com/api/products")
+    fetch(`${backendUrl}/api/products`)
       .then((response) => response.json())
       .then((data) => {
         if (!data.products || !Array.isArray(data.products)) {

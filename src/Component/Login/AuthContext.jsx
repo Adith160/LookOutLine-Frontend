@@ -1,13 +1,14 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import PropTypes from "prop-types";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [role, setRole] = useState(null);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (token) {
@@ -29,7 +30,6 @@ export const AuthProvider = ({ children }) => {
       setRole(decoded.role);
       console.log("Decoded JWT:", decoded);
 
-  
       if (decoded.role === "user") {
         navigate("/cart");
       } else if (decoded.role === "admin") {
@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }) => {
       } else if (decoded.role === "vendor") {
         navigate("/");
       } else {
-        alert("Unknown role. Please contact support."); 
+        alert("Unknown role. Please contact support.");
       }
     } catch (error) {
       console.error("Invalid token:", error);
@@ -54,10 +54,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, role, login, logout, isLoggedIn: !!token }}>
+    <AuthContext.Provider
+      value={{ token, role, login, logout, isLoggedIn: !!token }}
+    >
       {children}
     </AuthContext.Provider>
   );
+};
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };
 
 export const useAuth = () => useContext(AuthContext);

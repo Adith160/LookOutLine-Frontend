@@ -5,6 +5,7 @@ import axios from "axios";
 export default function Products() {
   const [showForm, setShowForm] = useState(false);
   const [showServices, setShowServices] = useState(false);
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [productData, setProductData] = useState({
     productName: "",
     sku: "",
@@ -48,7 +49,7 @@ export default function Products() {
   const handleSubmit = async () => {
     try {
       const response = await axios.post(
-        "https://lookoutline-backend-pv4l.onrender.com/api/products",
+        `${backendUrl}/api/products`,
         productData
       );
       alert("Product added successfully!");

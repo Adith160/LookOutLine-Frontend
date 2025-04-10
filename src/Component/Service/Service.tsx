@@ -347,6 +347,7 @@ const ServiceModal = ({
 };
 
 const Service = () => {
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [services, setServices] = useState<Service[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -357,8 +358,7 @@ const Service = () => {
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await fetch('https://lookoutline-backend-pv4l.onrender.com/api/services');
-        // const response = await fetch('http://localhost:4000/api/services');
+        const response = await fetch(`${backendUrl}/api/services`);
         if (!response.ok) {
           throw new Error('Failed to fetch services');
         }

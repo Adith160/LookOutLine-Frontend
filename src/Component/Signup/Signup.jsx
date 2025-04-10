@@ -1,19 +1,86 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import signup from "../../assets/images/signup.png";
 import google from "../../assets/images/google.png";
 import { SignupStyles } from "../Signup/SignupStyles";
 
+const backendUrl = import.meta.env.VITE_BACKEND_URL;
+
 function Signup() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    role: "user",
+    termsAccepted: false,
+  });
+
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleGoogleLogin = () => {
+    window.open(`${backendUrl}/api/google`, "_self");
+  };
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    const { name, email, password, confirmPassword, role, termsAccepted } =
+      formData;
+
+    if (!name || !email || !password || !confirmPassword) {
+      return setError("Please fill in all fields.");
+    }
+
+    if (password !== confirmPassword) {
+      return setError("Passwords do not match.");
+    }
+
+    if (!termsAccepted) {
+      return setError("You must accept the Terms & Conditions.");
+    }
+
+    try {
+      setLoading(true);
+      const response = await fetch(`${backendUrl}/api/auth/signup`, {
+        method: "POST",
+        credentials: "include", // 🔐 Important to allow cookies
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, password, role }),
+      });
+
+      const data = await response.json();
+      setLoading(false);
+
+      if (!response.ok) {
+        return setError(data.message || "Signup failed.");
+      }
+
+      navigate("/");
+    } catch (err) {
+      setLoading(false);
+      setError("Something went wrong. Please try again.", err);
+    }
+  };
+
   return (
     <div className={SignupStyles.main}>
       <div className={SignupStyles.container}>
         <div className={SignupStyles.leftmain}>
-          <img
-            src={signup}
-            alt="Workspace"
-            className={SignupStyles.leftimg}
-          />
+          <img src={signup} alt="Workspace" className={SignupStyles.leftimg} />
         </div>
 
         <div className={SignupStyles.rightmain}>
@@ -25,11 +92,14 @@ function Signup() {
             </Link>
           </p>
 
-          <form className={SignupStyles.form}>
+          <form className={SignupStyles.form} onSubmit={handleSubmit}>
             <div className={SignupStyles.formGroup}>
               <input
                 type="text"
+                name="name"
                 placeholder="Full Name"
+                value={formData.name}
+                onChange={handleChange}
                 className={SignupStyles.input}
               />
             </div>
@@ -37,7 +107,10 @@ function Signup() {
             <div className={SignupStyles.formGroup}>
               <input
                 type="email"
+                name="email"
                 placeholder="Email"
+                value={formData.email}
+                onChange={handleChange}
                 className={SignupStyles.input}
               />
             </div>
@@ -45,7 +118,10 @@ function Signup() {
             <div className={SignupStyles.formGroup}>
               <input
                 type="password"
+                name="password"
                 placeholder="Password"
+                value={formData.password}
+                onChange={handleChange}
                 className={SignupStyles.input}
               />
             </div>
@@ -53,7 +129,10 @@ function Signup() {
             <div className={SignupStyles.formGroup}>
               <input
                 type="password"
+                name="confirmPassword"
                 placeholder="Re-enter Password"
+                value={formData.confirmPassword}
+                onChange={handleChange}
                 className={SignupStyles.input}
               />
             </div>
@@ -62,7 +141,10 @@ function Signup() {
               <div className={SignupStyles.checkbox}>
                 <input
                   type="checkbox"
+                  name="termsAccepted"
                   id="terms"
+                  checked={formData.termsAccepted}
+                  onChange={handleChange}
                   className={SignupStyles.checkbox1}
                 />
                 <label htmlFor="terms" className={SignupStyles.iagree}>
@@ -74,8 +156,14 @@ function Signup() {
               </div>
             </div>
 
-            <button type="submit" className={SignupStyles.submit}>
-              Create account
+            {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
+
+            <button
+              type="submit"
+              className={SignupStyles.submit}
+              disabled={loading}
+            >
+              {loading ? "Creating..." : "Create account"}
             </button>
 
             <div className={SignupStyles.divider}>
@@ -84,15 +172,19 @@ function Signup() {
               <div className={SignupStyles.dividerLine}></div>
             </div>
 
-            <button type="button" className={SignupStyles.google}>
+            <button
+              type="button"
+              onClick={handleGoogleLogin}
+              className={SignupStyles.google}
+            >
               <img src={google} alt="Google logo" className="w-5 mr-2" />
-              Log in with Google
+              Sign up with Google
             </button>
           </form>
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default Signup;
