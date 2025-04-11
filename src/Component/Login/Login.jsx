@@ -61,7 +61,7 @@ const Login = () => {
       const data = await response.json();
 
       if (response.ok) {
-        const token = data.token;
+        const token = data;
         login(token);
         setSuccess("Login successful! Redirecting...");
       } else {

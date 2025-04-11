@@ -65,13 +65,12 @@ export default function DashboardOverview() {
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
   const productsPerPage = 10;
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch(
-          "https://lookoutline-backend-pv4l.onrender.com/api/products"
-        );
+        const response = await fetch(`${backendUrl}/api/products`);
         if (!response.ok) throw new Error("Failed to fetch products");
 
         const data = await response.json();

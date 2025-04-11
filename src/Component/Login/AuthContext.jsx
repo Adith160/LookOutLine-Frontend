@@ -1,61 +1,84 @@
 import { createContext, useContext, useState, useEffect } from "react";
-import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(localStorage.getItem("token"));
   const [role, setRole] = useState(null);
+  const [user, setUser] = useState(null); // to store name, email, etc.
+  const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (token) {
-      localStorage.setItem("token", token);
-      const decoded = jwtDecode(token);
-      setRole(decoded.role);
-    } else {
-      localStorage.removeItem("token");
-      setRole(null);
-    }
-  }, [token]);
-
-  const login = (jwtToken) => {
-    setToken(jwtToken);
-    localStorage.setItem("token", jwtToken);
-
+  const fetchUser = async () => {
     try {
-      const decoded = jwtDecode(jwtToken);
-      setRole(decoded.role);
-      console.log("Decoded JWT:", decoded);
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_URL}/api/auth/me`,
+        {
+          credentials: "include", // Required to send HTTP-only cookie
+        }
+      );
 
-      if (decoded.role === "user") {
-        navigate("/cart");
-      } else if (decoded.role === "admin") {
+      if (!response.ok) throw new Error("Not authenticated");
+
+      const data = await response.json();
+      console.log(data);
+      setRole(data.role);
+      setUser({ name: data.name, email: data.email });
+      setIsLoading(false);
+
+      // Redirect based on role (optional on initial load)
+      if (data.role === "admin") {
         navigate("/dashboard");
-      } else if (decoded.role === "vendor") {
+      } else if (data.role === "user") {
+        navigate("/cart");
+      } else if (data.role === "vendor") {
         navigate("/");
       } else {
         alert("Unknown role. Please contact support.");
       }
     } catch (error) {
-      console.error("Invalid token:", error);
-      logout();
-      navigate("/login");
+      console.log("User not authenticated:", error.message);
+      setRole(null);
+      setUser(null);
+      setIsLoading(false);
     }
   };
 
-  const logout = () => {
-    setToken(null);
-    setRole(null);
-    localStorage.removeItem("token");
-    navigate("/login");
+  useEffect(() => {
+    fetchUser();
+  }, []);
+
+  const login = () => {
+    // Call this after successful login to re-fetch user info
+    fetchUser();
+  };
+
+  const logout = async () => {
+    try {
+      await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      setRole(null);
+      setUser(null);
+      navigate("/login");
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
 
   return (
     <AuthContext.Provider
-      value={{ token, role, login, logout, isLoggedIn: !!token }}
+      value={{
+        role,
+        user,
+        login,
+        logout,
+        isLoggedIn: !!role,
+        isLoading,
+      }}
     >
       {children}
     </AuthContext.Provider>
