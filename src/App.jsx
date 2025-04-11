@@ -71,8 +71,7 @@ function App() {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/account" element={<AccountSettings />} />
-              {/* <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} /> */}
-              <Route path="/dashboard" element={<Admincomponet />} />
+              <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
                </Routes>
                
           </Layout>
