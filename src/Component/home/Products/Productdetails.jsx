@@ -115,7 +115,14 @@ const Productdetails = () => {
             </p>
           </div>
 
-          <p className="text-gray-600 mt-2 text-xl ">{product.keySpecs}</p>
+          {product.keySpecs && (
+  <ul className="text-gray-600 mt-2 text-xl list-disc pl-6 space-y-1">
+    {product.keySpecs.split('\n').map((spec, index) => (
+      <li key={index}>{spec.trim()}</li>
+    ))}
+  </ul>
+)}
+
 
           <hr className="my-6 border-black border-1" />
           <div className="flex items-center gap-4 mt-6">

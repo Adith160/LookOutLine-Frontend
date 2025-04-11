@@ -22,6 +22,7 @@ import AccountSettings from './Pages/Account/AccountSettings.jsx';
 import ReactGA from 'react-ga4';
 import { useEffect } from 'react';
 import ForgotPassword  from './Component/Login/forgotpassword.jsx'
+import ChatWidget from './Component/Chatbot/Chatbot.jsx';
 
 // Initialize GA once
 ReactGA.initialize('G-Q88EPNSGEF');
@@ -70,11 +71,14 @@ function App() {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/account" element={<AccountSettings />} />
-              <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} />
-            </Routes>
+              {/* <Route path="/dashboard" element={<PrivateRoute><Admincomponet /></PrivateRoute>} /> */}
+              <Route path="/dashboard" element={<Admincomponet />} />
+               </Routes>
+               
           </Layout>
         </CartProvider>
       </AuthProvider>
+      <ChatWidget/>
     </div>
   );
 }

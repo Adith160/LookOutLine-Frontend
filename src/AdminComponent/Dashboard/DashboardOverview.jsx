@@ -2,7 +2,17 @@ import { ArrowUp, ArrowDown, RefreshCw } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 
+// Stats Cards
 const stats = [
   {
     label: "Customers",
@@ -34,26 +44,57 @@ const stats = [
   },
 ];
 
+// Growth Chart Data
+const growthData = [
+  { year: 2020, growth: 15 },
+  { year: 2021, growth: 22 },
+  { year: 2022, growth: 18 },
+  { year: 2023, growth: 25 },
+  { year: 2024, growth: 30 },
+];
+
 const brands = [
-  "HIKVISION",
-  "CP PLUS",
-  "GODREJ",
-  "DAHUA",
-  "HONEYWELL",
-  "Hi Focus",
-  "EZVIZ",
-  "ezyKam+",
-  "Tapo",
-  "Seagate",
-  "Western Digital",
-  "Toshiba",
-  "TP-Link",
-  "Tenda",
-  "Others",
+  "HIKVISION", "CP PLUS", "GODREJ", "DAHUA", "HONEYWELL",
+  "Hi Focus", "EZVIZ", "ezyKam+", "Tapo", "Seagate",
+  "Western Digital", "Toshiba", "TP-Link", "Tenda", "Others",
 ];
 
 const categories = ["Network Cameras", "NVRs"];
 
+// --------------------------
+// Report Chart Component
+// --------------------------
+const Reports = () => {
+  return (
+    <div className="card mt-8">
+      <h2 className="text-lg font-semibold text-secondary-900 mb-4">Growth Trend</h2>
+      <div className="h-64">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart
+            data={growthData}
+            margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+          >
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="year" />
+            <YAxis />
+            <Tooltip formatter={(value) => `${value}%`} />
+            <Area
+              type="monotone"
+              dataKey="growth"
+              name="Growth Rate"
+              stroke="#8884d8"
+              fill="#8884d8"
+            />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+};
+
+// --------------------------
+// Main Dashboard Component
+// --------------------------
 export default function DashboardOverview() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const datePickerRef = useRef(null);
@@ -64,7 +105,7 @@ export default function DashboardOverview() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
-  const productsPerPage = 10;
+  const productsPerPage = 20;
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
@@ -74,8 +115,6 @@ export default function DashboardOverview() {
         if (!response.ok) throw new Error("Failed to fetch products");
 
         const data = await response.json();
-        console.log("Fetched Data:", data); // Debugging
-
         if (Array.isArray(data)) {
           setProducts(data);
         } else if (data.products && Array.isArray(data.products)) {
@@ -100,29 +139,22 @@ export default function DashboardOverview() {
     setCurrentPage(0);
   };
 
-  const filteredProducts =
-    searchTerm || selectedBrand || selectedCategory
-      ? products.filter((product) => {
-          if (!product) return false;
+  const filteredProducts = products.filter((product) => {
+    if (!product) return false;
 
-          const matchesSearch =
-            product.productName
-              ?.toLowerCase()
-              .includes(searchTerm.toLowerCase()) ||
-            product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            product.category?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch =
+      product.productName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.category?.toLowerCase().includes(searchTerm.toLowerCase());
 
-          const matchesBrand =
-            !selectedBrand || product.brand === selectedBrand;
-          const matchesCategory =
-            !selectedCategory || product.category === selectedCategory;
+    const matchesBrand = !selectedBrand || product.brand === selectedBrand;
+    const matchesCategory = !selectedCategory || product.category === selectedCategory;
 
-          return matchesSearch && matchesBrand && matchesCategory;
-        })
-      : products;
+    return matchesSearch && matchesBrand && matchesCategory;
+  });
 
-  //const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
   const paginatedProducts = filteredProducts.slice(
     currentPage * productsPerPage,
     (currentPage + 1) * productsPerPage
@@ -169,6 +201,8 @@ export default function DashboardOverview() {
           </div>
         ))}
       </div>
+      {/* Reports Chart */}
+      <Reports />
 
       {/* Filters */}
       <div className="mt-6 bg-white p-4 rounded-lg shadow-md">
@@ -209,6 +243,8 @@ export default function DashboardOverview() {
         </div>
       </div>
 
+      
+
       {/* Products Table */}
       <div className="mt-6 bg-white p-4 rounded-lg shadow-md overflow-x-auto">
         {loading ? (
@@ -216,45 +252,61 @@ export default function DashboardOverview() {
         ) : error ? (
           <p className="text-center text-red-500">{error}</p>
         ) : (
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="text-gray-500 text-sm">
-                <th className="px-6 py-3">Product Name</th>
-                <th className="px-6 py-3">Brand</th>
-                <th className="px-6 py-3">Category</th>
-                <th className="px-6 py-3">SKU</th>
-                <th className="px-6 py-3">Price</th>
-                <th className="px-6 py-3">Stock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {paginatedProducts.length > 0 ? (
-                paginatedProducts.map((product) => (
-                  <tr key={product.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      {product?.productName || "N/A"}
-                    </td>
-                    <td className="px-6 py-4">{product?.brand || "N/A"}</td>
-                    <td className="px-6 py-4">{product?.category || "N/A"}</td>
-                    <td className="px-6 py-4">{product?.sku || "N/A"}</td>
-                    <td className="px-6 py-4">₹{product?.price ?? "N/A"}</td>
-                    <td className="px-6 py-4">
-                      {product?.stockQuantity ?? "N/A"}
+          <>
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="text-gray-500 text-sm">
+                  <th className="px-6 py-3">Product Name</th>
+                  <th className="px-6 py-3">Brand</th>
+                  <th className="px-6 py-3">Category</th>
+                  <th className="px-6 py-3">SKU</th>
+                  <th className="px-6 py-3">Price</th>
+                  <th className="px-6 py-3">Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedProducts.length > 0 ? (
+                  paginatedProducts.map((product) => (
+                    <tr key={product.id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4">{product?.productName || "N/A"}</td>
+                      <td className="px-6 py-4">{product?.brand || "N/A"}</td>
+                      <td className="px-6 py-4">{product?.category || "N/A"}</td>
+                      <td className="px-6 py-4">{product?.sku || "N/A"}</td>
+                      <td className="px-6 py-4">₹{product?.price ?? "N/A"}</td>
+                      <td className="px-6 py-4">{product?.stockQuantity ?? "N/A"}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="6" className="px-6 py-4 text-center text-gray-500">
+                      No products found
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td
-                    colSpan="6"
-                    className="px-6 py-4 text-center text-gray-500"
-                  >
-                    No products found
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                )}
+              </tbody>
+            </table>
+
+            {/* Pagination */}
+            <div className="flex justify-between items-center mt-4">
+              <button
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
+                disabled={currentPage === 0}
+                className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <span className="text-sm text-gray-600">
+                Page {currentPage + 1} of {totalPages}
+              </span>
+              <button
+                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages - 1))}
+                disabled={currentPage === totalPages - 1}
+                className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
+          </>
         )}
       </div>
     </div>
