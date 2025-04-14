@@ -55,14 +55,14 @@ const Login = () => {
       const response = await fetch(`${backendUrl}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        const token = data;
-        login(token);
+        login({ data });
         setSuccess("Login successful! Redirecting...");
       } else {
         setError(data.message || "Invalid credentials");
@@ -71,6 +71,10 @@ const Login = () => {
       console.error("Login error:", error);
       setError("Network error. Please try again.");
     }
+  };
+
+  const handleGoogleLogin = () => {
+    window.open(`${backendUrl}/api/google`, "_self");
   };
 
   return (
@@ -172,7 +176,11 @@ const Login = () => {
                 Login
               </button>
 
-              <button type="button" className={LoginStyle.google}>
+              <button
+                type="button"
+                className={LoginStyle.google}
+                onClick={handleGoogleLogin}
+              >
                 <img
                   src={google}
                   alt="Google"

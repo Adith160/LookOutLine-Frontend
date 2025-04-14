@@ -3,11 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import signup from "../../assets/images/signup.png";
 import google from "../../assets/images/google.png";
 import { SignupStyles } from "../Signup/SignupStyles";
+import { useAuth } from "../Login/AuthContext"; // <- import AuthContext
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
 function Signup() {
   const navigate = useNavigate();
+  const { login } = useAuth(); // <- get login function from context
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -53,9 +55,9 @@ function Signup() {
 
     try {
       setLoading(true);
+
       const response = await fetch(`${backendUrl}/api/auth/signup`, {
         method: "POST",
-        credentials: "include", // 🔐 Important to allow cookies
         headers: {
           "Content-Type": "application/json",
         },
@@ -69,10 +71,15 @@ function Signup() {
         return setError(data.message || "Signup failed.");
       }
 
-      navigate("/");
+      // Save token and call login from context
+      localStorage.setItem("accessToken", data.token);
+      login(); // <- call login to fetch user data
+
+      navigate("/"); // or navigate to role-based dashboard if handled inside login()
     } catch (err) {
       setLoading(false);
-      setError("Something went wrong. Please try again.", err);
+      setError("Something went wrong. Please try again.");
+      console.error("Signup error:", err);
     }
   };
 

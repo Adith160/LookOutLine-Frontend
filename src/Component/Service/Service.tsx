@@ -363,7 +363,6 @@ const Service = () => {
           throw new Error('Failed to fetch services');
         }
         const data = await response.json();
-        // console.log(data)
         // Ensure data is an array
         // if (!Array.isArray(data)) {
         //   setServices(Array.isArray(data.services) ? data.services : []);

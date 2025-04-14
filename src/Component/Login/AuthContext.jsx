@@ -6,41 +6,55 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [role, setRole] = useState(null);
-  const [user, setUser] = useState(null); // to store name, email, etc.
+  const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
+  const redirectUser = (role) => {
+    switch (role) {
+      case "admin":
+        navigate("/dashboard");
+        break;
+      case "user":
+        navigate("/cart");
+        break;
+      case "vendor":
+        navigate("/");
+        break;
+      default:
+        alert("Unknown role. Please contact support.");
+        break;
+    }
+  };
+
   const fetchUser = async () => {
+    setIsLoading(true);
     try {
+      const token = localStorage.getItem("accessToken");
+      if (!token) throw new Error("No token found");
+
       const response = await fetch(
         `${import.meta.env.VITE_BACKEND_URL}/api/auth/me`,
         {
-          credentials: "include", // Required to send HTTP-only cookie
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
       if (!response.ok) throw new Error("Not authenticated");
 
       const data = await response.json();
-      console.log(data);
       setRole(data.role);
       setUser({ name: data.name, email: data.email });
-      setIsLoading(false);
-
-      // Redirect based on role (optional on initial load)
-      if (data.role === "admin") {
-        navigate("/dashboard");
-      } else if (data.role === "user") {
-        navigate("/cart");
-      } else if (data.role === "vendor") {
-        navigate("/");
-      } else {
-        alert("Unknown role. Please contact support.");
-      }
+      //redirectUser(data.role);
     } catch (error) {
       console.log("User not authenticated:", error.message);
       setRole(null);
       setUser(null);
+    } finally {
       setIsLoading(false);
     }
   };
@@ -49,18 +63,16 @@ export const AuthProvider = ({ children }) => {
     fetchUser();
   }, []);
 
-  const login = () => {
-    // Call this after successful login to re-fetch user info
-    fetchUser();
+  const login = ({ data }) => {
+    setUser({ name: data.name, email: data.email });
+    localStorage.setItem("accessToken", data.token);
+    setRole(data.role);
+    redirectUser(data.role); // use role for redirection
   };
 
   const logout = async () => {
     try {
-      await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/auth/logout`, {
-        method: "POST",
-        credentials: "include",
-      });
-
+      localStorage.removeItem("accessToken");
       setRole(null);
       setUser(null);
       navigate("/login");
@@ -76,11 +88,11 @@ export const AuthProvider = ({ children }) => {
         user,
         login,
         logout,
-        isLoggedIn: true, // Always true for now
-        isLoading: false, // No loading
+        isLoggedIn: !!role && !!user,
+        isLoading,
       }}
     >
-      {children}
+      {isLoading ? <div>Loading...</div> : children}
     </AuthContext.Provider>
   );
 };

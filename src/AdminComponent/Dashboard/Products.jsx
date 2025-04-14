@@ -6,11 +6,11 @@ export default function Products() {
   const [showForm, setShowForm] = useState(false);
   const [showServices, setShowServices] = useState(false);
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedBrand] = useState('');
-  const [selectedCategory] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedBrand] = useState("");
+  const [selectedCategory] = useState("");
   const [products, setProducts] = useState([]);
-   const [productData, setProductData] = useState({
+  const [productData, setProductData] = useState({
     productName: "",
     sku: "",
     category: "",
@@ -49,20 +49,24 @@ export default function Products() {
     setSearchTerm(e.target.value);
   };
 
-  const filteredProducts = searchTerm || selectedBrand || selectedCategory
-    ? products.filter(product => {
-        if (!product) return false;
-        const matchesSearch = (
-          product.productName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.category?.toLowerCase().includes(searchTerm.toLowerCase())
-        );
-        const matchesBrand = !selectedBrand || product.brand === selectedBrand;
-        const matchesCategory = !selectedCategory || product.category === selectedCategory;
-        return matchesSearch && matchesBrand && matchesCategory;
-      })
-    : products;
+  const filteredProducts =
+    searchTerm || selectedBrand || selectedCategory
+      ? products.filter((product) => {
+          if (!product) return false;
+          const matchesSearch =
+            product.productName
+              ?.toLowerCase()
+              .includes(searchTerm.toLowerCase()) ||
+            product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.category?.toLowerCase().includes(searchTerm.toLowerCase());
+          const matchesBrand =
+            !selectedBrand || product.brand === selectedBrand;
+          const matchesCategory =
+            !selectedCategory || product.category === selectedCategory;
+          return matchesSearch && matchesBrand && matchesCategory;
+        })
+      : products;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -76,9 +80,12 @@ export default function Products() {
   };
 
   const handleDelete = async (productId) => {
-    if (!window.confirm("Are you sure you want to delete this product?")) return;
+    if (!window.confirm("Are you sure you want to delete this product?"))
+      return;
     try {
-      await axios.delete(`https://lookoutline-backend-pv4l.onrender.com/api/products/${productId}`);
+      await axios.delete(
+        `https://lookoutline-backend-pv4l.onrender.com/api/products/${productId}`
+      );
       alert("Product deleted successfully!");
       fetchProducts();
     } catch (error) {
@@ -92,13 +99,10 @@ export default function Products() {
         await axios.put(
           `${backendUrl}/api/products/${productData._id}`, // ✅ corrected URL
           productData
-        );        
+        );
         alert("Product updated successfully!");
       } else {
-        await axios.post(
-            `${backendUrl}/api/products`,
-          productData
-        );
+        await axios.post(`${backendUrl}/api/products`, productData);
         alert("Product added successfully!");
       }
 
@@ -124,7 +128,6 @@ export default function Products() {
         keySpecs: "",
       });
       fetchProducts();
-
     } catch (error) {
       console.error("Error saving product:", error);
       if (productData._id) {
@@ -137,10 +140,7 @@ export default function Products() {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get(
-         `${backendUrl}/api/products`
-      );
-      console.log("Fetched data:", response.data);
+      const response = await axios.get(`${backendUrl}/api/products`);
       const data = Array.isArray(response.data)
         ? response.data
         : response.data.products || [];
@@ -154,7 +154,6 @@ export default function Products() {
   useEffect(() => {
     fetchProducts();
   }, []);
-
 
   return (
     <div className="bg-white p-6 rounded-2xl shadow-lg">
@@ -390,12 +389,12 @@ export default function Products() {
                 </div>
               </div>
               <div className="mt-4 flex gap-4">
-              <button
-  onClick={handleSubmit}
-  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
->
-  {productData._id ? "Update Product" : "Submit Product"}
-</button>
+                <button
+                  onClick={handleSubmit}
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
+                >
+                  {productData._id ? "Update Product" : "Submit Product"}
+                </button>
 
                 <button
                   onClick={handleCloseForm}
@@ -446,12 +445,18 @@ export default function Products() {
                               className="w-20 h-16 object-cover rounded"
                             />
                           ) : (
-                            <span className="text-gray-400 italic">No Image</span>
+                            <span className="text-gray-400 italic">
+                              No Image
+                            </span>
                           )}
                         </td>
-                        <td className="px-4 py-2 border-b">{product.productName}</td>
+                        <td className="px-4 py-2 border-b">
+                          {product.productName}
+                        </td>
                         <td className="px-4 py-2 border-b">{product.brand}</td>
-                        <td className="px-4 py-2 border-b">{product.category}</td>
+                        <td className="px-4 py-2 border-b">
+                          {product.category}
+                        </td>
                         <td className="px-4 py-2 border-b">₹{product.price}</td>
                         <td className="px-4 py-2 border-b space-x-2">
                           <button

@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { ShoppingCart, ChevronRight } from 'lucide-react';
-import ShippingAddress from '../Checkout/shipping';
-import Payment from '../Checkout/payment';
-import OrderReview from './ordereview';
-import { useCart } from '../Cart/cartcontext';
+import React, { useState, useEffect } from "react";
+import { ShoppingCart, ChevronRight } from "lucide-react";
+import ShippingAddress from "../Checkout/shipping";
+import Payment from "../Checkout/payment";
+import OrderReview from "./ordereview";
+import { useCart } from "../Cart/cartcontext";
 
 function App() {
   const { cartItems } = useCart();
@@ -11,34 +11,29 @@ function App() {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [total, setTotal] = useState(0);
   const [hasAddress, setHasAddress] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState('credit-card');
+  const [paymentMethod, setPaymentMethod] = useState("credit-card");
 
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    company: '',
-    address: '',
-    apartment: '',
-    city: '',
-    zipCode: '',
-    email: '',
-    phone: '',
+    firstName: "",
+    lastName: "",
+    company: "",
+    address: "",
+    apartment: "",
+    city: "",
+    zipCode: "",
+    email: "",
+    phone: "",
     useAsBilling: true,
     getAlerts: false,
-    cardNumber: '',
-    cardName: '',
-    expiryDate: '',
-    cvv: '',
-    upiId: '',
-    couponCode: '',
+    cardNumber: "",
+    cardName: "",
+    expiryDate: "",
+    cvv: "",
+    upiId: "",
+    couponCode: "",
   });
 
   useEffect(() => {
-    console.log('Cart Items:', cartItems);
-    cartItems.forEach((item) =>
-      console.log('Item:', item.name, 'Price:', item.price, 'Qty:', item.stockQuantity)
-    );
-
     const newTotal = cartItems.reduce((sum, item) => {
       const price = parseFloat(item.price) || 0;
       const quantity = parseFloat(item.stockQuantity) || 0;
@@ -51,7 +46,7 @@ function App() {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -69,13 +64,13 @@ function App() {
   const handleAddNewAddress = () => {
     setFormData({
       ...formData,
-      firstName: '',
-      lastName: '',
-      company: '',
-      address: '',
-      apartment: '',
-      city: '',
-      zipCode: '',
+      firstName: "",
+      lastName: "",
+      company: "",
+      address: "",
+      apartment: "",
+      city: "",
+      zipCode: "",
       useAsBilling: false,
     });
     setHasAddress(false);
@@ -84,7 +79,28 @@ function App() {
   const handlePlaceOrder = () => {
     setOrderPlaced(true);
     setTimeout(() => {
-      console.log('Order placed successfully!');
+      alert("Order placed successfully!");
+      setOrderPlaced(false);
+      setCurrentStep(1);
+      setFormData({
+        firstName: "",
+        lastName: "",
+        company: "",
+        address: "",
+        apartment: "",
+        city: "",
+        zipCode: "",
+        email: "",
+        phone: "",
+        useAsBilling: true,
+        getAlerts: false,
+        cardNumber: "",
+        cardName: "",
+        expiryDate: "",
+        cvv: "",
+        upiId: "",
+        couponCode: "",
+      });
     }, 2000);
   };
 
@@ -93,23 +109,25 @@ function App() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Progress Steps */}
         <div className="flex justify-center items-center mb-12">
-          {['Shipping Details', 'Savings & Payment', 'Order Review'].map((step, i) => (
-            <React.Fragment key={i}>
-              {i > 0 && <div className="w-24 h-[2px] mx-4 bg-gray-300"></div>}
-              <div className="flex items-center">
-                <div
-                  className={`${
-                    currentStep === i + 1
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-200 text-gray-700'
-                  } w-8 h-8 rounded-full flex items-center justify-center`}
-                >
-                  {i + 1}
+          {["Shipping Details", "Savings & Payment", "Order Review"].map(
+            (step, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <div className="w-24 h-[2px] mx-4 bg-gray-300"></div>}
+                <div className="flex items-center">
+                  <div
+                    className={`${
+                      currentStep === i + 1
+                        ? "bg-blue-600 text-white"
+                        : "bg-gray-200 text-gray-700"
+                    } w-8 h-8 rounded-full flex items-center justify-center`}
+                  >
+                    {i + 1}
+                  </div>
+                  <div className="text-sm ml-2 text-center">{step}</div>
                 </div>
-                <div className="text-sm ml-2 text-center">{step}</div>
-              </div>
-            </React.Fragment>
-          ))}
+              </React.Fragment>
+            )
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -147,8 +165,8 @@ function App() {
                 className="w-full bg-blue-600 text-white py-4 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center mt-6"
               >
                 {currentStep === 1
-                  ? 'Proceed to Savings & Payments'
-                  : 'Proceed to Order Review'}
+                  ? "Proceed to Savings & Payments"
+                  : "Proceed to Order Review"}
                 <ChevronRight className="w-5 h-5 ml-2" />
               </button>
             )}

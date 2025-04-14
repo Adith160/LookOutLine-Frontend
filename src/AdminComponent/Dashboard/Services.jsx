@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export default function Services() {
   const [showForm, setShowForm] = useState(false);
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [serviceData, setServiceData] = useState({
-    id: '',
-    title: '',
-    description: '',
-    image: '',
-    price: '',
+    id: "",
+    title: "",
+    description: "",
+    image: "",
+    price: "",
     serviceImage: null,
   });
   const [services, setServices] = useState([]);
@@ -23,7 +23,6 @@ export default function Services() {
     fetch(`${backendUrl}/api/services?t=${Date.now()}`)
       .then((res) => res.json())
       .then((data) => {
-        console.log("Fetched services:", data);
         if (Array.isArray(data)) {
           setServices(data);
         } else if (Array.isArray(data.services)) {
@@ -33,20 +32,20 @@ export default function Services() {
         }
       })
       .catch((err) => {
-        console.error('Error fetching services:', err);
+        console.error("Error fetching services:", err);
         setServices([]);
       });
   };
-  
+
   const handleAddService = () => {
     setIsEditing(false);
     setEditId(null);
     setServiceData({
-      id: '',
-      title: '',
-      description: '',
-      image: '',
-      price: '',
+      id: "",
+      title: "",
+      description: "",
+      image: "",
+      price: "",
       serviceImage: null,
     });
     setShowForm(true);
@@ -69,41 +68,39 @@ export default function Services() {
 
   const handleSubmit = () => {
     const formData = new FormData();
-    formData.append('id', serviceData.id);
-    formData.append('title', serviceData.title);
-    formData.append('description', serviceData.description);
-    formData.append('image', serviceData.image);
-    formData.append('price', serviceData.price);
+    formData.append("id", serviceData.id);
+    formData.append("title", serviceData.title);
+    formData.append("description", serviceData.description);
+    formData.append("image", serviceData.image);
+    formData.append("price", serviceData.price);
 
     // Only add the file if it exists
     if (serviceData.serviceImage) {
-      formData.append('serviceImage', serviceData.serviceImage);
+      formData.append("serviceImage", serviceData.serviceImage);
     }
 
     const url = isEditing
       ? `${backendUrl}/api/services/${editId}`
       : `${backendUrl}/api/services`;
 
-    const method = isEditing ? 'PUT' : 'POST';
-
-    console.log(`[${method}] ${url}`, { ...serviceData });
+    const method = isEditing ? "PUT" : "POST";
 
     fetch(url, {
       method,
       body: formData,
     })
       .then((res) => {
-        if (!res.ok) throw new Error('Failed to submit service');
+        if (!res.ok) throw new Error("Failed to submit service");
         return res.json();
       })
       .then(() => {
-        alert(isEditing ? 'Service updated successfully!' : 'Service added!');
+        alert(isEditing ? "Service updated successfully!" : "Service added!");
         fetchServices();
         handleCloseForm();
       })
       .catch((err) => {
-        console.error('Error submitting service:', err);
-        alert('Something went wrong. Please try again.');
+        console.error("Error submitting service:", err);
+        alert("Something went wrong. Please try again.");
       });
   };
 
@@ -122,17 +119,17 @@ export default function Services() {
   };
 
   const handleDelete = (id) => {
-    if (window.confirm('Are you sure you want to delete this service?')) {
+    if (window.confirm("Are you sure you want to delete this service?")) {
       fetch(`${backendUrl}/api/services/${id}`, {
-        method: 'DELETE',
+        method: "DELETE",
       })
         .then(() => {
-          alert('Service deleted.');
+          alert("Service deleted.");
           fetchServices();
         })
         .catch((err) => {
-          console.error('Error deleting service:', err);
-          alert('Error deleting service');
+          console.error("Error deleting service:", err);
+          alert("Error deleting service");
         });
     }
   };
@@ -154,8 +151,15 @@ export default function Services() {
       {showForm && (
         <div className="mb-8 bg-gray-50 p-6 rounded-2xl shadow-md">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xl font-bold">{isEditing ? 'Edit Service' : 'Add Service'}</h3>
-            <button onClick={handleCloseForm} className="text-blue-500 hover:underline">Close</button>
+            <h3 className="text-xl font-bold">
+              {isEditing ? "Edit Service" : "Add Service"}
+            </h3>
+            <button
+              onClick={handleCloseForm}
+              className="text-blue-500 hover:underline"
+            >
+              Close
+            </button>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <input
@@ -209,10 +213,16 @@ export default function Services() {
             </div>
           </div>
           <div className="mt-4 flex gap-4">
-            <button onClick={handleSubmit} className="bg-blue-500 text-white px-4 py-2 rounded-lg">
-              {isEditing ? 'Update Service' : 'Submit Service'}
+            <button
+              onClick={handleSubmit}
+              className="bg-blue-500 text-white px-4 py-2 rounded-lg"
+            >
+              {isEditing ? "Update Service" : "Submit Service"}
             </button>
-            <button onClick={handleCloseForm} className="bg-gray-200 px-4 py-2 rounded-lg">
+            <button
+              onClick={handleCloseForm}
+              className="bg-gray-200 px-4 py-2 rounded-lg"
+            >
               Cancel
             </button>
           </div>
