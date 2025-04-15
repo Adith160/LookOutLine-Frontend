@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MoveRight } from "lucide-react";
 import { cardStyles } from "../Cards/cardStyles";
+import { Link } from 'react-router-dom';
+
 
 const Cards = () => {
   const [count, setCount] = useState(0);
@@ -94,10 +96,10 @@ const Cards = () => {
                 <br />
                 Instant Communication
               </h2>
-              <button className={cardStyles.btn}>
-                Book Now
-                <MoveRight className={cardStyles.icon} />
-              </button>
+              <Link to="/service" className={cardStyles.btn}>
+  Book Now
+  <MoveRight className={cardStyles.icon} />
+</Link>
             </div>
           </div>
         </div>

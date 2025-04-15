@@ -34,6 +34,21 @@ interface Service {
     reviewStats: number[];
   };
 }
+const SkeletonCard = () => (
+  <div className={Servicestyles.servicecardmain}>
+    <div className="relative">
+      <div className={`${Servicestyles.imageContainer} animate-pulse`}>
+        <div className="w-full h-48 bg-gray-200 rounded-lg"></div>
+        <div className={`${Servicestyles.viewButton} bg-gray-300`}></div>
+      </div>
+    </div>
+    <div className={Servicestyles.contentContainer}>
+      <div className="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
+      <div className="h-4 bg-gray-200 rounded w-full"></div>
+    </div>
+  </div>
+);
+
 
 const ServiceModal = ({
   isOpen,
@@ -363,17 +378,10 @@ const Service = () => {
           throw new Error('Failed to fetch services');
         }
         const data = await response.json();
-        // console.log(data)
-        // Ensure data is an array
-        // if (!Array.isArray(data)) {
-        //   setServices(Array.isArray(data.services) ? data.services : []);
-        // } else {
-          setServices(data.services);
-        // }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
+        setServices(data.services);
         setLoading(false);
+      } catch (err) {
+        console.error('Error fetching services:', err);
       }
     };
 
@@ -393,6 +401,8 @@ const Service = () => {
     }
   }, [isModalOpen]);
 
+
+
   const handleServiceClick = (service: Service) => {
     setSelectedService(service);
     setIsModalOpen(true);
@@ -403,14 +413,14 @@ const Service = () => {
     setSelectedService(null);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-      </div>
-    );
-  }
-
+  // if (loading) {
+  //   return (
+  //     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+  //       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+  //     </div>
+  //   );
+  // }
+  
   if (error) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
@@ -441,13 +451,38 @@ const Service = () => {
       </div>
       <div className={Servicestyles.contentContainer}>
         <h3 className={Servicestyles.title}>{service.title}</h3>
-        <p className={Servicestyles.desc}>
-          We provide you the best service quality with best master you're
-          looking for residential or commercial...
+        <p className={Servicestyles.description}>
+          {service.description}
         </p>
+
       </div>
     </div>
   );
+
+  const LoadingView = () => (
+    <div className={Servicestyles.div2}>
+      <div className={Servicestyles.div3}>
+        <div className={Servicestyles.mainbox}>
+          <div>
+            <div className="h-6 bg-gray-200 rounded w-32 animate-pulse"></div>
+            <div className="h-12 bg-gray-200 rounded w-full mt-4 animate-pulse"></div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          {[...Array(6)].map((_, index) => (
+            <SkeletonCard key={index} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (loading) {
+    return <LoadingView />;
+  }
+
+
 
   return (
     <div className={Servicestyles.div2}>

@@ -1,7 +1,18 @@
-import React, { useState } from "react";
-import logo from '../../assets/images/logo.png';
+import { useState } from "react";
+import logo from "../../assets/images/logo.png";
 import { Link } from "react-router-dom";
-import { Search,  PanelsTopLeft, LayoutGrid, BarChart2, FileText, Box, Tag, Users, Mail, ExternalLink, Settings, ShoppingBag, Users as UsersIcon, ClipboardList, BarChart } from 'lucide-react';
+import {
+  Search,
+  PanelsTopLeft,
+  LayoutGrid,
+  Users,
+  ExternalLink,
+  Settings,
+  ShoppingBag,
+  Users as UsersIcon,
+  ClipboardList,
+  BarChart,
+} from "lucide-react";
 
 const tabIcons = {
   dashboard: LayoutGrid,
@@ -14,10 +25,18 @@ const tabIcons = {
 };
 
 export default function Sidebar({ setActiveTab, activeTab }) {
-  const tabs = ['dashboard', 'products', 'orders', 'customers', 'vendor', 'reports', 'settings'];
+  const tabs = [
+    "dashboard",
+    "products",
+    "orders",
+    "customers",
+    "vendor",
+    "reports",
+    "settings",
+  ];
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredTabs = tabs.filter(tab => 
+  const filteredTabs = tabs.filter((tab) =>
     tab.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -42,14 +61,18 @@ export default function Sidebar({ setActiveTab, activeTab }) {
       </div>
       <nav className="p-4">
         <ul>
-          <li className="flex items-center p-2 mb-2 w-full rounded-lg cursor-pointer capitalize transition 
-                duration-300 text-left gap-4">
-            < PanelsTopLeft size={18} /> View Live Site
-            <Link to="/" target="_blank">  <ExternalLink size={18}/>
+          <li
+            className="flex items-center p-2 mb-2 w-full rounded-lg cursor-pointer capitalize transition 
+                duration-300 text-left gap-4"
+          >
+            <PanelsTopLeft size={18} /> View Live Site
+            <Link to="/" target="_blank">
+              {" "}
+              <ExternalLink size={18} />
             </Link>
           </li>
           <hr className="mb-2 text-gray-300" />
-          {filteredTabs.map(tab => {
+          {filteredTabs.map((tab) => {
             const Icon = tabIcons[tab];
             return (
               <li
@@ -57,10 +80,12 @@ export default function Sidebar({ setActiveTab, activeTab }) {
                 onClick={() => setActiveTab(tab)}
                 className={`flex items-center p-2 mb-2 w-full rounded-lg cursor-pointer capitalize transition 
                 duration-300 text-left ${
-                  activeTab === tab ? "bg-blue-500 text-white" : "hover:bg-gray-200"
+                  activeTab === tab
+                    ? "bg-blue-500 text-white"
+                    : "hover:bg-gray-200"
                 }`}
               >
-                {Icon && <Icon size={18} className="mr-2" />} 
+                {Icon && <Icon size={18} className="mr-2" />}
                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
               </li>
             );

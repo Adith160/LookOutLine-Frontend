@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Services from "./Services";
 import axios from "axios";
 
@@ -6,6 +6,10 @@ export default function Products() {
   const [showForm, setShowForm] = useState(false);
   const [showServices, setShowServices] = useState(false);
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedBrand] = useState("");
+  const [selectedCategory] = useState("");
+  const [products, setProducts] = useState([]);
   const [productData, setProductData] = useState({
     productName: "",
     sku: "",
@@ -41,18 +45,67 @@ export default function Products() {
     setShowForm(false);
   };
 
+  const handleSearch = (e) => {
+    setSearchTerm(e.target.value);
+  };
+
+  const filteredProducts =
+    searchTerm || selectedBrand || selectedCategory
+      ? products.filter((product) => {
+          if (!product) return false;
+          const matchesSearch =
+            product.productName
+              ?.toLowerCase()
+              .includes(searchTerm.toLowerCase()) ||
+            product.sku?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.category?.toLowerCase().includes(searchTerm.toLowerCase());
+          const matchesBrand =
+            !selectedBrand || product.brand === selectedBrand;
+          const matchesCategory =
+            !selectedCategory || product.category === selectedCategory;
+          return matchesSearch && matchesBrand && matchesCategory;
+        })
+      : products;
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setProductData({ ...productData, [name]: value });
   };
 
+  const handleEdit = (product) => {
+    setProductData(product);
+    setShowForm(true);
+    setShowServices(false);
+  };
+
+  const handleDelete = async (productId) => {
+    if (!window.confirm("Are you sure you want to delete this product?"))
+      return;
+    try {
+      await axios.delete(
+        `https://lookoutline-backend-pv4l.onrender.com/api/products/${productId}`
+      );
+      alert("Product deleted successfully!");
+      fetchProducts();
+    } catch (error) {
+      console.error("Error deleting product:", error);
+      alert("Failed to delete product.");
+    }
+  };
   const handleSubmit = async () => {
     try {
-      const response = await axios.post(
-        `${backendUrl}/api/products`,
-        productData
-      );
-      alert("Product added successfully!");
+      if (productData._id) {
+        await axios.put(
+          `${backendUrl}/api/products/${productData._id}`, // ✅ corrected URL
+          productData
+        );
+        alert("Product updated successfully!");
+      } else {
+        await axios.post(`${backendUrl}/api/products`, productData);
+        alert("Product added successfully!");
+      }
+
       setShowForm(false);
       setProductData({
         productName: "",
@@ -74,11 +127,33 @@ export default function Products() {
         imageUrls: ["", "", "", ""],
         keySpecs: "",
       });
+      fetchProducts();
     } catch (error) {
       console.error("Error saving product:", error);
-      alert("Failed to add product. Please try again.");
+      if (productData._id) {
+        alert("Failed to update product. Please try again.");
+      } else {
+        alert("Failed to add product. Please try again.");
+      }
     }
   };
+
+  const fetchProducts = async () => {
+    try {
+      const response = await axios.get(`${backendUrl}/api/products`);
+      const data = Array.isArray(response.data)
+        ? response.data
+        : response.data.products || [];
+      setProducts(data);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      setProducts([]);
+    }
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
 
   return (
     <div className="bg-white p-6 rounded-2xl shadow-lg">
@@ -87,12 +162,34 @@ export default function Products() {
           <h2 className="text-lg font-bold mb-4">Products Management</h2>
           <p className="mb-4">Manage and view all your products here.</p>
           <div className="flex space-x-4 mb-6">
-            <button
-              onClick={handleAddProduct}
-              className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
-            >
-              Add Product
-            </button>
+          <button
+  onClick={() => {
+    setProductData({
+      productName: "",
+      sku: "",
+      category: "",
+      brand: "",
+      shortDescription: "",
+      price: "",
+      stockQuantity: "",
+      productCategory: "",
+      channels: "",
+      cameraType: "",
+      megapixel: "",
+      audio: "",
+      smpsChannels: "",
+      poeChannels: "",
+      storageType: "",
+      storageCapacity: "",
+      imageUrls: ["", "", "", ""],
+      keySpecs: "",
+    });
+    setShowForm(true);
+  }}
+  className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
+>
+  Add Product
+</button>
             <button
               onClick={handleAddServices}
               className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
@@ -316,10 +413,11 @@ export default function Products() {
               <div className="mt-4 flex gap-4">
                 <button
                   onClick={handleSubmit}
-                  className="bg-blue-500 text-white px-4 py-2 rounded-lg"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
                 >
-                  Submit Product
+                  {productData._id ? "Update Product" : "Submit Product"}
                 </button>
+
                 <button
                   onClick={handleCloseForm}
                   className="bg-gray-200 px-4 py-2 rounded-lg"
@@ -329,6 +427,80 @@ export default function Products() {
               </div>
             </div>
           )}
+
+          {/* Product List */}
+          <div className="mt-10">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold">All Products</h3>
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchTerm}
+                onChange={handleSearch}
+                className="p-3 w-60 border border-gray-300 rounded-lg"
+              />
+            </div>
+
+            {products.length === 0 ? (
+              <p className="text-gray-500">No products available.</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="min-w-full border border-gray-300 rounded-xl shadow-md">
+                  <thead className="bg-gray-100">
+                    <tr>
+                      <th className="text-left px-4 py-2 border-b">Image</th>
+                      <th className="text-left px-4 py-2 border-b">Name</th>
+                      <th className="text-left px-4 py-2 border-b">Brand</th>
+                      <th className="text-left px-4 py-2 border-b">Category</th>
+                      <th className="text-left px-4 py-2 border-b">Price</th>
+                      <th className="text-left px-4 py-2 border-b">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredProducts.map((product) => (
+                      <tr key={product._id} className="hover:bg-gray-50">
+                        <td className="px-4 py-2 border-b">
+                          {product.imageUrls?.[0] ? (
+                            <img
+                              src={product.imageUrls[0]}
+                              alt={product.productName}
+                              className="w-20 h-16 object-cover rounded"
+                            />
+                          ) : (
+                            <span className="text-gray-400 italic">
+                              No Image
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-4 py-2 border-b">
+                          {product.productName}
+                        </td>
+                        <td className="px-4 py-2 border-b">{product.brand}</td>
+                        <td className="px-4 py-2 border-b">
+                          {product.category}
+                        </td>
+                        <td className="px-4 py-2 border-b">₹{product.price}</td>
+                        <td className="px-4 py-2 border-b space-x-2">
+                          <button
+                            onClick={() => handleEdit(product)}
+                            className="bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => handleDelete(product._id)}
+                            className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </>
       ) : (
         <div>

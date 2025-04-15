@@ -36,6 +36,20 @@ interface Service {
   };
 }
 
+const SkeletonCard = () => (
+  <div className={Servicestyles1.servicecardmain}>
+    <div className={`${Servicestyles1.card} animate-pulse`}>
+      <div className="w-full h-48 bg-gray-200 rounded-lg"></div>
+      <div className={`${Servicestyles1.button} bg-gray-200`}></div>
+    </div>
+    <div className="h-6 bg-gray-200 rounded w-3/4 mt-4"></div>
+    <div className="h-4 bg-gray-200 rounded w-full mt-2"></div>
+    <div className={Servicestyles1.divmain}>
+      <div className={`${Servicestyles1.div1} bg-gray-200`}></div>
+    </div>
+  </div>
+);
+
 const ServiceModal = ({
   isOpen,
   onClose,
@@ -351,7 +365,6 @@ const MultiService = () => {
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -369,8 +382,9 @@ const MultiService = () => {
         setServices(data.services);
         setLoading(false);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-        setLoading(false);
+        // Keep showing loading state on error
+        console.error('Error fetching services:', err);
+        // Don't set loading to false on error to keep showing skeleton
       }
     };
 
@@ -406,39 +420,6 @@ const MultiService = () => {
     }
   }, [isModalOpen]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-red-500">Error: {error}</div>
-      </div>
-    );
-  }
-
-  const totalSlides = Math.ceil(services.length / servicesPerSlide);
-
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % totalSlides);
-  const prevSlide = () =>
-    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-
-  const handleButtonClick = (service: Service, event: React.MouseEvent) => {
-    event.stopPropagation();
-    setSelectedService(service);
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setSelectedService(null);
-  };
-
   const ServiceCard = ({ service }: { service: Service }) => (
     <div className={Servicestyles1.servicecardmain}>
       <div className={Servicestyles1.card}>
@@ -466,6 +447,51 @@ const MultiService = () => {
       </div>
     </div>
   );
+
+  const LoadingView = () => (
+    <div className={Servicestyles1.div2}>
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
+        <div className="lg:w-1/4">
+          <div className="lg:top-24 mb-6 lg:mb-0">
+            <div className="h-6 bg-gray-200 rounded w-32 animate-pulse"></div>
+            <div className="h-12 bg-gray-200 rounded w-full mt-4 animate-pulse"></div>
+            <div className="flex gap-2 mt-4 sm:mt-20">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 animate-pulse"></div>
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:w-3/4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (loading) {
+    return <LoadingView />;
+  }
+
+  const totalSlides = Math.ceil(services.length / servicesPerSlide);
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % totalSlides);
+  const prevSlide = () =>
+    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+
+  const handleButtonClick = (service: Service, event: React.MouseEvent) => {
+    event.stopPropagation();
+    setSelectedService(service);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedService(null);
+  };
 
   return (
     <div className={Servicestyles1.div2}>
