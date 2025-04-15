@@ -12,37 +12,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-// Stats Cards
-const stats = [
-  {
-    label: "Customers",
-    value: "12k",
-    change: "100",
-    up: true,
-    color: "from-purple-500 to-purple-300",
-  },
-  {
-    label: "Orders",
-    value: "50k",
-    change: "10k",
-    up: true,
-    color: "from-blue-500 to-blue-300",
-  },
-  {
-    label: "Inquiries",
-    value: "10",
-    change: "5",
-    up: false,
-    color: "from-red-500 to-red-300",
-  },
-  {
-    label: "Revenue",
-    value: "108k",
-    change: "50k",
-    up: true,
-    color: "from-pink-500 to-pink-300",
-  },
-];
 
 // Growth Chart Data
 const growthData = [
@@ -61,9 +30,6 @@ const brands = [
 
 const categories = ["Network Cameras", "NVRs"];
 
-// --------------------------
-// Report Chart Component
-// --------------------------
 const Reports = () => {
   return (
     <div className="card mt-8">
@@ -108,6 +74,41 @@ export default function DashboardOverview() {
   const productsPerPage = 20;
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
+  // Dashboard stats
+  const [customerCount, setCustomerCount] = useState(0);
+  const [orderCount, setOrderCount] = useState(0);
+  const [inquiryCount, setInquiryCount] = useState(0);
+  const [revenue, setRevenue] = useState(0);
+
+  useEffect(() => {
+    const fetchDashboardStats = async () => {
+      try {
+        // Fetch customers
+        const customerRes = await fetch(`${backendUrl}/api/users/user`);
+        const customerData = await customerRes.json();
+        setCustomerCount(customerData.length || 0);
+
+        // Fetch orders
+        const orderRes = await fetch(`${backendUrl}/api/orders`);
+        const orderData = await orderRes.json();
+        setOrderCount(orderData.length || 0);
+
+        const totalRevenue = orderData.reduce((acc, order) => acc + (order.totalAmount || 0), 0);
+        setRevenue(totalRevenue);
+
+        // Fetch inquiries
+        const inquiryRes = await fetch(`${backendUrl}/api/inquiries`);
+        const inquiryData = await inquiryRes.json();
+        setInquiryCount(inquiryData.length || 0);
+      } catch (err) {
+        console.error("Error fetching stats:", err);
+      }
+    };
+
+    fetchDashboardStats();
+  }, []);
+
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -133,6 +134,37 @@ export default function DashboardOverview() {
 
     fetchProducts();
   }, []);
+
+  const stats = [
+    {
+      label: "Customers",
+      value: `${customerCount}`,
+      change: "+",
+      up: true,
+      color: "from-purple-500 to-purple-300",
+    },
+    {
+      label: "Orders",
+      value: `${orderCount}`,
+      change: "+",
+      up: true,
+      color: "from-blue-500 to-blue-300",
+    },
+    {
+      label: "Inquiries",
+      value: `${inquiryCount}`,
+      change: "-",
+      up: false,
+      color: "from-red-500 to-red-300",
+    },
+    {
+      label: "Revenue",
+      value: `₹${revenue.toLocaleString()}`,
+      change: "+",
+      up: true,
+      color: "from-pink-500 to-pink-300",
+    },
+  ];
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);

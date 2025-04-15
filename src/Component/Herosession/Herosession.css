@@ -1,92 +1,92 @@
 .herosectio {
-    padding: 0rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .awssld__timer {
-    background-color:rgb(0 0 0 / 0%);
-  }
-  .awssld__wrapper {
-    border-radius: 1vw;
-  }
-  .awssld__controls{
-    visibility: hidden;
-  }
+  padding: 0rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.awssld__timer {
+  background-color:rgb(0 0 0 / 0%);
+}
+.awssld__wrapper {
+  border-radius: 1vw;
+}
+.awssld__controls{
+  visibility: hidden;
+}
+.awssld__bullets{
+  background: #f0f2f4;
+  opacity: 1;
+  translate: none;
+  rotate: none;
+  scale: none;
+  transform: translate(0%, -50%) translate(2px, -50px);
+  inset: 64% 0px auto auto;
+  pointer-events: auto;
+  display: grid !important;
+  width: 50px !important;
+  height: 132px;
+  z-index: 20;
+  border-radius: 30px 0 0 30px;
+  padding: 14px 11px;
+  position: absolute !important; 
+}
+.awssld__bullets button{
+  width: 12px !important;
+  height: 12px !important;
+}
+.awssld__bullets .awssld__bullets--active {
+  transform: none !important;
+  width: 12px;
+  height: 12px;
+}
+.awssld__bullets .awssld__bullets--active{
+  background: oklch(0.424 0.199 265.638) !important; 
+}
+.awssld__bullets::before {
+  right: 1px;
+  left: initial;
+  top: -40px;
+  padding: 0 !important;
+  margin: 0 !important;
+  -webkit-border-radius: 0;
+  border-radius: 0;
+  border-bottom-right-radius: 20px;
+}
+.awssld__bullets::before, .awssld__bullets::after {
+  content: "";
+  position: absolute;
+  background-color: transparent;
+  bottom: 0;
+  height: 40px !important;
+  width: 20px !important;
+  box-shadow: 1px 20px 0 0 #f0f2f4;
+}
+.awssld__bullets::after {
+  right: 13px;
+  left: initial;
+  padding: 0 !important;
+  margin: 0 !important;
+  -webkit-border-radius: 0;
+  border-radius: 0;
+  border-bottom-right-radius: 20px;
+  transform: rotate(-452deg);
+  bottom: -30px;
+}
+.awssld__container {
+  padding-bottom: 29% !important;
+}
+
+@media (max-width:426px) and (min-width:320px) {
   .awssld__bullets{
-    background: #f0f2f4;
-    opacity: 1;
-    translate: none;
-    rotate: none;
-    scale: none;
-    transform: translate(0%, -50%) translate(2px, -50px);
-    inset: 64% 0px auto auto;
-    pointer-events: auto;
-    display: grid !important;
-    width: 50px !important;
-    height: 132px;
-    z-index: 999;
-    border-radius: 30px 0 0 30px;
-    padding: 14px 11px;
-    position: absolute !important; 
+    display: none !important;
   }
-  .awssld__bullets button{
-    width: 12px !important;
-    height: 12px !important;
+}
+@media (max-width:768px) and (min-width:426px) {
+  .awssld__bullets{
+      transform: translate(0%, -50%) translate(2px, -34px);
   }
-  .awssld__bullets .awssld__bullets--active {
-    transform: none !important;
-    width: 12px;
-    height: 12px;
-  }
-  .awssld__bullets .awssld__bullets--active{
-    background: oklch(0.424 0.199 265.638) !important; 
-  }
-  .awssld__bullets::before {
-    right: 1px;
-    left: initial;
-    top: -40px;
-    padding: 0 !important;
-    margin: 0 !important;
-    -webkit-border-radius: 0;
-    border-radius: 0;
-    border-bottom-right-radius: 20px;
-  }
-  .awssld__bullets::before, .awssld__bullets::after {
-    content: "";
-    position: absolute;
-    background-color: transparent;
-    bottom: 0;
-    height: 40px !important;
-    width: 20px !important;
-    box-shadow: 1px 20px 0 0 #f0f2f4;
-  }
-  .awssld__bullets::after {
-    right: 13px;
-    left: initial;
-    padding: 0 !important;
-    margin: 0 !important;
-    -webkit-border-radius: 0;
-    border-radius: 0;
-    border-bottom-right-radius: 20px;
-    transform: rotate(-452deg);
-    bottom: -30px;
-  }
-  .awssld__container {
-    padding-bottom: 29% !important;
-  }
-  
-  @media (max-width:426px) and (min-width:320px) {
-    .awssld__bullets{
-      display: none !important;
-    }
-  }
-  @media (max-width:768px) and (min-width:426px) {
-    .awssld__bullets{
-        transform: translate(0%, -50%) translate(2px, -34px);
-    }
-  }
+}

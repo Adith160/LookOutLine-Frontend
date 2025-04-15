@@ -5,7 +5,7 @@ import Payment from "../Checkout/payment";
 import OrderReview from "./ordereview";
 import { useCart } from "../Cart/cartcontext";
 
-function App() {
+function Checkout() {
   const { cartItems } = useCart();
   const [currentStep, setCurrentStep] = useState(1);
   const [orderPlaced, setOrderPlaced] = useState(false);
@@ -207,4 +207,4 @@ function App() {
   );
 }
 
-export default App;
+export default Checkout;

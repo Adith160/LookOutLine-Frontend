@@ -162,12 +162,34 @@ export default function Products() {
           <h2 className="text-lg font-bold mb-4">Products Management</h2>
           <p className="mb-4">Manage and view all your products here.</p>
           <div className="flex space-x-4 mb-6">
-            <button
-              onClick={handleAddProduct}
-              className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
-            >
-              Add Product
-            </button>
+          <button
+  onClick={() => {
+    setProductData({
+      productName: "",
+      sku: "",
+      category: "",
+      brand: "",
+      shortDescription: "",
+      price: "",
+      stockQuantity: "",
+      productCategory: "",
+      channels: "",
+      cameraType: "",
+      megapixel: "",
+      audio: "",
+      smpsChannels: "",
+      poeChannels: "",
+      storageType: "",
+      storageCapacity: "",
+      imageUrls: ["", "", "", ""],
+      keySpecs: "",
+    });
+    setShowForm(true);
+  }}
+  className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
+>
+  Add Product
+</button>
             <button
               onClick={handleAddServices}
               className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"

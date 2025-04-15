@@ -28,12 +28,12 @@ export default function CustomerTable() {
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
-      <div className="bg-white p-6 rounded-2xl shadow-lg mb-4">
+    <div className="max-w-5xl mx-auto bg-white shadow-md rounded-2xl p-6">
+      <div className="mb-4">
         <h2 className="text-lg font-bold">Customer Management</h2>
         <p>View and manage your customers.</p>
       </div>
-      <div className="max-w-5xl mx-auto bg-white shadow-md rounded-lg p-4">
-        <div className="flex justify-between items-center mb-4">
+      <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">
             Customers ({filteredCustomers.length})
           </h2>

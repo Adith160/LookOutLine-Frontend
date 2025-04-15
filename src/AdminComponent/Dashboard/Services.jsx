@@ -1,161 +1,120 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 
 export default function Services() {
-  const [showForm, setShowForm] = useState(false);
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const [services, setServices] = useState([]);
+  const [showForm, setShowForm] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const [serviceData, setServiceData] = useState({
-    id: "",
     title: "",
     description: "",
     image: "",
     price: "",
-    serviceImage: null,
+    serviceImage: ""
   });
-  const [services, setServices] = useState([]);
-  const [isEditing, setIsEditing] = useState(false);
-  const [editId, setEditId] = useState(null);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setServiceData({ ...serviceData, [name]: value });
+  };
+
+  const fetchServices = async () => {
+    try {
+      const res = await axios.get(`${backendUrl}/api/services`);
+      setServices(Array.isArray(res.data) ? res.data : res.data.services || []);
+    } catch (err) {
+      console.error("Error fetching services:", err);
+    }
+  };
+
+  const handleEdit = (service) => {
+    setServiceData(service);
+    setShowForm(true);
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this service?")) return;
+    try {
+      await axios.delete(`${backendUrl}/api/services/${id}`);
+      alert("Service deleted!");
+      fetchServices();
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
+  };
+
+  const handleSubmit = async () => {
+    try {
+      if (serviceData._id) {
+        await axios.put(`${backendUrl}/api/services/${serviceData._id}`, serviceData);
+        alert("Service updated!");
+      } else {
+        await axios.post(`${backendUrl}/api/services`, serviceData);
+        alert("Service added!");
+      }
+      setServiceData({
+        title: "",
+        description: "",
+        image: "",
+        price: "",
+        serviceImage: ""
+      });
+      setShowForm(false);
+      fetchServices();
+    } catch (err) {
+      console.error("Submit failed:", err);
+      alert("Something went wrong. Try again.");
+    }
+  };
 
   useEffect(() => {
     fetchServices();
   }, []);
 
-  const fetchServices = () => {
-    fetch(`${backendUrl}/api/services?t=${Date.now()}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setServices(data);
-        } else if (Array.isArray(data.services)) {
-          setServices(data.services);
-        } else {
-          setServices([]);
-        }
-      })
-      .catch((err) => {
-        console.error("Error fetching services:", err);
-        setServices([]);
-      });
-  };
+  const filteredServices = searchTerm
+    ? services.filter(service =>
+        service.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        service.description?.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+    : services;
 
-  const handleAddService = () => {
-    setIsEditing(false);
-    setEditId(null);
+  return (
+    <div className="bg-white p-6 rounded-2xl shadow-lg">
+      <h2 className="text-xl font-bold mb-4">Services Management</h2>
+      <div className="flex space-x-4 mb-4">
+      <button
+  onClick={() => {
     setServiceData({
-      id: "",
       title: "",
       description: "",
       image: "",
       price: "",
-      serviceImage: null,
+      serviceImage: ""
     });
     setShowForm(true);
-  };
-
-  const handleCloseForm = () => {
-    setShowForm(false);
-    setIsEditing(false);
-    setEditId(null);
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setServiceData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleFileChange = (e) => {
-    setServiceData((prev) => ({ ...prev, serviceImage: e.target.files[0] }));
-  };
-
-  const handleSubmit = () => {
-    const formData = new FormData();
-    formData.append("id", serviceData.id);
-    formData.append("title", serviceData.title);
-    formData.append("description", serviceData.description);
-    formData.append("image", serviceData.image);
-    formData.append("price", serviceData.price);
-
-    // Only add the file if it exists
-    if (serviceData.serviceImage) {
-      formData.append("serviceImage", serviceData.serviceImage);
-    }
-
-    const url = isEditing
-      ? `${backendUrl}/api/services/${editId}`
-      : `${backendUrl}/api/services`;
-
-    const method = isEditing ? "PUT" : "POST";
-
-    fetch(url, {
-      method,
-      body: formData,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to submit service");
-        return res.json();
-      })
-      .then(() => {
-        alert(isEditing ? "Service updated successfully!" : "Service added!");
-        fetchServices();
-        handleCloseForm();
-      })
-      .catch((err) => {
-        console.error("Error submitting service:", err);
-        alert("Something went wrong. Please try again.");
-      });
-  };
-
-  const handleEdit = (service) => {
-    setIsEditing(true);
-    setEditId(service._id);
-    setServiceData({
-      id: service.id,
-      title: service.title,
-      description: service.description,
-      image: service.image,
-      price: service.price,
-      serviceImage: null, // new file will be uploaded optionally
-    });
-    setShowForm(true);
-  };
-
-  const handleDelete = (id) => {
-    if (window.confirm("Are you sure you want to delete this service?")) {
-      fetch(`${backendUrl}/api/services/${id}`, {
-        method: "DELETE",
-      })
-        .then(() => {
-          alert("Service deleted.");
-          fetchServices();
-        })
-        .catch((err) => {
-          console.error("Error deleting service:", err);
-          alert("Error deleting service");
-        });
-    }
-  };
-
-  return (
-    <div className="bg-white p-6 rounded-2xl shadow">
-      <h2 className="text-lg font-bold mb-4">Services Management</h2>
-      <p className="mb-4">Manage and view all your services here.</p>
-
-      {!showForm && (
-        <button
-          onClick={handleAddService}
-          className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600 mb-6"
-        >
-          Add Service
-        </button>
-      )}
+  }}
+  className="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-600"
+>
+  Add Service
+</button>
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Search services..."
+          className="p-2 border rounded-lg"
+        />
+      </div>
 
       {showForm && (
-        <div className="mb-8 bg-gray-50 p-6 rounded-2xl shadow-md">
+        <div className="bg-gray-50 p-6 rounded-xl shadow mb-6">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-xl font-bold">
-              {isEditing ? "Edit Service" : "Add Service"}
+            <h3 className="text-lg font-semibold">
+              {serviceData._id ? "Edit Service" : "Add Service"}
             </h3>
             <button
-              onClick={handleCloseForm}
+              onClick={() => setShowForm(false)}
               className="text-blue-500 hover:underline"
             >
               Close
@@ -163,65 +122,53 @@ export default function Services() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <input
-              type="number"
-              name="id"
-              value={serviceData.id}
-              onChange={handleChange}
-              placeholder="ID"
-              className="p-2 border rounded-lg"
-            />
-            <input
-              type="text"
               name="title"
               value={serviceData.title}
               onChange={handleChange}
-              placeholder="Title"
-              className="p-2 border rounded-lg"
+              placeholder="Service Title"
+              className="p-2 border rounded"
             />
             <input
-              type="text"
-              name="image"
-              value={serviceData.image}
-              onChange={handleChange}
-              placeholder="External Image URL"
-              className="p-2 border rounded-lg"
-            />
-            <input
-              type="number"
               name="price"
               value={serviceData.price}
               onChange={handleChange}
               placeholder="Price"
-              className="p-2 border rounded-lg"
+              type="number"
+              className="p-2 border rounded"
+            />
+            <input
+              name="image"
+              value={serviceData.image}
+              onChange={handleChange}
+              placeholder="Image URL"
+              className="p-2 border rounded"
+            />
+            <input
+              name="serviceImage"
+              value={serviceData.serviceImage}
+              onChange={handleChange}
+              placeholder="Service Icon URL"
+              className="p-2 border rounded"
             />
             <textarea
               name="description"
               value={serviceData.description}
               onChange={handleChange}
-              placeholder="Description"
-              className="p-2 border rounded-lg col-span-2"
-              rows="3"
-            />
-            <div className="col-span-2">
-              <label className="block mb-2">Upload Service Image</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="p-2 border rounded-lg w-full"
-              />
-            </div>
+              placeholder="Service Description"
+              className="col-span-2 p-2 border rounded"
+              rows="4"
+            ></textarea>
           </div>
           <div className="mt-4 flex gap-4">
             <button
               onClick={handleSubmit}
-              className="bg-blue-500 text-white px-4 py-2 rounded-lg"
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
             >
-              {isEditing ? "Update Service" : "Submit Service"}
+              {serviceData._id ? "Update Service" : "Submit Service"}
             </button>
             <button
-              onClick={handleCloseForm}
-              className="bg-gray-200 px-4 py-2 rounded-lg"
+              onClick={() => setShowForm(false)}
+              className="bg-gray-300 px-4 py-2 rounded"
             >
               Cancel
             </button>
@@ -229,54 +176,53 @@ export default function Services() {
         </div>
       )}
 
-      <h3 className="text-lg font-semibold mb-3">All Services</h3>
+      {/* Services Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left border">
+        <table className="min-w-full border border-gray-300 rounded-xl">
           <thead className="bg-gray-100">
             <tr>
-              <th className="p-2 border">ID</th>
-              <th className="p-2 border">Title</th>
-              <th className="p-2 border">Image</th>
-              <th className="p-2 border">Price</th>
-              <th className="p-2 border">Description</th>
-              <th className="p-2 border">Actions</th>
+              <th className="text-left px-4 py-2 border-b">Image</th>
+              <th className="text-left px-4 py-2 border-b">Title</th>
+              <th className="text-left px-4 py-2 border-b">Price</th>
+              <th className="text-left px-4 py-2 border-b">Actions</th>
             </tr>
           </thead>
           <tbody>
-            {Array.isArray(services) && services.length > 0 ? (
-              services.map((service) => (
-                <tr key={service._id} className="border-t">
-                  <td className="p-2 border">{service.id}</td>
-                  <td className="p-2 border">{service.title}</td>
-                  <td className="p-2 border">
+            {filteredServices.map((service) => (
+              <tr key={service._id} className="hover:bg-gray-50">
+                <td className="px-4 py-2 border-b">
+                  {service.image ? (
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="w-16 h-16 object-cover rounded"
+                      className="w-20 h-16 object-cover rounded"
                     />
-                  </td>
-                  <td className="p-2 border">₹{service.price}</td>
-                  <td className="p-2 border">{service.description}</td>
-                  <td className="p-2 flex gap-2">
-                    <button
-                      onClick={() => handleEdit(service)}
-                      className="bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDelete(service._id)}
-                      className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))
-            ) : (
+                  ) : (
+                    <span className="text-gray-400 italic">No Image</span>
+                  )}
+                </td>
+                <td className="px-4 py-2 border-b">{service.title}</td>
+                <td className="px-4 py-2 border-b">₹{service.price}</td>
+                <td className="px-4 py-2 border-b space-x-2">
+                  <button
+                    onClick={() => handleEdit(service)}
+                    className="bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(service._id)}
+                    className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+            {filteredServices.length === 0 && (
               <tr>
-                <td colSpan="6" className="text-center p-4 text-gray-500">
-                  No services found
+                <td colSpan="4" className="text-center text-gray-500 py-4">
+                  No services found.
                 </td>
               </tr>
             )}

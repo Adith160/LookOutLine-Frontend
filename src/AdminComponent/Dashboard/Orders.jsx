@@ -11,10 +11,10 @@ export default function OrdersTable() {
       .then((response) => response.json())
       .then((data) => setOrders(data.carts))
       .catch((error) => console.error("Error fetching orders:", error));
-  }, []);    
+  }, []);
 
   const filteredOrders = orders.filter((order) =>
-    order.id.toString().includes(search) || order.userId.toString().includes(search) 
+    order.id.toString().includes(search) || order.userId.toString().includes(search)
   );
 
   const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
@@ -22,11 +22,12 @@ export default function OrdersTable() {
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
-      <div className="bg-white p-6 rounded-2xl shadow-lg mb-4">
-        <h2 className="text-lg font-bold">Order Management</h2>
-        <p>View and manage your orders.</p>
-      </div>
-      <div className="max-w-5xl mx-auto bg-white shadow-md rounded-lg p-4">
+      <div className="max-w-5xl mx-auto bg-white shadow-md rounded-2xl p-6">
+        <div className="mb-4">
+          <h2 className="text-2xl font-bold mb-1">Order Management</h2>
+          <p className="text-gray-600">View and manage your orders.</p>
+        </div>
+
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">Orders ({filteredOrders.length})</h2>
           <input
@@ -37,6 +38,7 @@ export default function OrdersTable() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
+
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
@@ -65,6 +67,7 @@ export default function OrdersTable() {
             </tbody>
           </table>
         </div>
+
         <div className="flex justify-between items-center mt-4">
           <button
             disabled={currentPage === 1}
