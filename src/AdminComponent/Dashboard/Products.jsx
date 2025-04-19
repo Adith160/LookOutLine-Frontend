@@ -17,7 +17,7 @@ export default function Products() {
     brand: "",
     shortDescription: "",
     price: "",
-    stockQuantity: "",
+    // stockQuantity: "",
     productCategory: "",
     channels: "",
     cameraType: "",
@@ -114,7 +114,7 @@ export default function Products() {
         brand: "",
         shortDescription: "",
         price: "",
-        stockQuantity: "",
+        // stockQuantity: "",
         productCategory: "",
         channels: "",
         cameraType: "",
@@ -171,7 +171,7 @@ export default function Products() {
       brand: "",
       shortDescription: "",
       price: "",
-      stockQuantity: "",
+      // stockQuantity: "",
       productCategory: "",
       channels: "",
       cameraType: "",
@@ -276,14 +276,14 @@ export default function Products() {
                   className="p-2 border rounded-lg"
                 />
                 <div className="flex space-x-4">
-                  <input
+                  {/* <input
                     type="number"
                     name="stockQuantity"
                     value={productData.stockQuantity}
                     onChange={handleChange}
                     placeholder="Stock Quantity"
                     className="p-2 border rounded-lg"
-                  />
+                  /> */}
                   <select
                     name="productCategory"
                     value={productData.productCategory}

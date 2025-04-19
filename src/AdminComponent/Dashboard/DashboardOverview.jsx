@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowDown, RefreshCw } from "lucide-react";
+import { ArrowUp, ArrowDown, RefreshCw , Cctv, ChevronsLeft, ChevronsRight  } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -71,7 +71,7 @@ export default function DashboardOverview() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
-  const productsPerPage = 20;
+  const productsPerPage = 10;
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   // Dashboard stats
@@ -236,9 +236,11 @@ export default function DashboardOverview() {
       {/* Reports Chart */}
       <Reports />
 
-      {/* Filters */}
-      <div className="mt-6 bg-white p-4 rounded-lg shadow-md">
-        <div className="flex flex-wrap gap-4">
+      
+
+      {/* Products Table */}
+      <div className="mt-6 bg-white p-4 rounded-lg shadow-md overflow-x-auto">
+        <div className="flex flex-wrap gap-6 py-8">
           <select
             value={selectedBrand}
             onChange={(e) => setSelectedBrand(e.target.value)}
@@ -272,20 +274,14 @@ export default function DashboardOverview() {
             onChange={handleSearch}
             className="p-3 w-60 border border-gray-300 rounded-lg"
           />
-        </div>
       </div>
-
-      
-
-      {/* Products Table */}
-      <div className="mt-6 bg-white p-4 rounded-lg shadow-md overflow-x-auto">
         {loading ? (
           <p className="text-center text-gray-500">Loading products...</p>
         ) : error ? (
           <p className="text-center text-red-500">{error}</p>
         ) : (
           <>
-            <table className="w-full text-left border-collapse">
+            {/* <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="text-gray-500 text-sm">
                   <th className="px-6 py-3">Product Name</th>
@@ -316,7 +312,54 @@ export default function DashboardOverview() {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </table> */}
+            <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="text-left text-gray-500 text-sm border-b">
+              <th className="px-6 py-3 font-medium">Product Image</th>
+                <th className="px-6 py-3 font-medium">Product Name</th>
+                <th className="px-6 py-3 font-medium">Brand</th>
+                <th className="px-6 py-3 font-medium">Category</th>
+                <th className="px-6 py-3 font-medium">SKU</th>
+                <th className="px-6 py-3 font-medium">Price</th>
+                {/* <th className="px-6 py-3 font-medium">Quantity</th> */}
+              </tr>
+            </thead>
+            <tbody>
+            {paginatedProducts.length > 0 ? (
+                  paginatedProducts.map((product) => (
+                    <tr key={product._id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4">
+                          {product.imageUrls?.[0] ? (
+                            <img
+                              src={product.imageUrls[0]}
+                              alt={product.productName}
+                              className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center mr-3"
+                            />
+                          ) : (
+                          
+                            <span className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center mr-3">
+                             <Cctv />
+                            </span>
+                          )}
+                        </td>
+                      <td className="px-6 py-4 text-gray-500">{product?.productName || "N/A"}</td>
+                      <td className="px-6 py-4 text-gray-500">{product?.brand || "N/A"}</td>
+                      <td className="px-6 py-4 text-gray-500">{product?.category || "N/A"}</td>
+                      <td className="px-6 py-4 text-gray-500">{product?.sku || "N/A"}</td>
+                      <td className="px-6 py-4 text-gray-500">₹{product?.price ?? "N/A"}</td>
+                      {/* <td className="px-6 py-4 text-gray-500">{product?.stockQuantity ?? "N/A"}</td> */}
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="6" className="px-6 py-4 text-center text-gray-500">
+                      No products found
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table> 
 
             {/* Pagination */}
             <div className="flex justify-between items-center mt-4">
@@ -325,7 +368,7 @@ export default function DashboardOverview() {
                 disabled={currentPage === 0}
                 className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
               >
-                Previous
+                <ChevronsLeft/>
               </button>
               <span className="text-sm text-gray-600">
                 Page {currentPage + 1} of {totalPages}
@@ -335,7 +378,7 @@ export default function DashboardOverview() {
                 disabled={currentPage === totalPages - 1}
                 className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
               >
-                Next
+                <ChevronsRight/>
               </button>
             </div>
           </>

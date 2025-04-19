@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 
 export default function CustomerTable() {
   const [customers, setCustomers] = useState([]);
@@ -28,7 +29,7 @@ export default function CustomerTable() {
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
-    <div className="max-w-5xl mx-auto bg-white shadow-md rounded-2xl p-6">
+    <div className="max-w-8xl bg-white shadow-md rounded-2xl p-6">
       <div className="mb-4">
         <h2 className="text-lg font-bold">Customer Management</h2>
         <p>View and manage your customers.</p>
@@ -46,26 +47,26 @@ export default function CustomerTable() {
           />
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
+        <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-200 text-gray-700">
-                <th className="p-3 text-left">Customer ID</th>
-                <th className="p-3 text-left">Name</th>
-                <th className="p-3 text-left">Address</th>
-                <th className="p-3 text-left">Phone Number</th>
-                <th className="p-3 text-left">Orders Count</th>
+              <tr className="text-left text-gray-500 text-sm border-b">
+                <th className="px-6 py-3 font-medium">Customer ID</th>
+                <th className="px-6 py-3 font-medium">Name</th>
+                <th className="px-6 py-3 font-medium">Address</th>
+                <th className="px-6 py-3 font-medium">Phone Number</th>
+                <th className="px-6 py-3 font-medium">Orders Count</th>
               </tr>
             </thead>
             <tbody>
               {visibleCustomers.map((customer) => (
                 <tr key={customer.id} className="border-b hover:bg-gray-50">
-                  <td className="p-3">#{customer.uid}</td>
-                  <td className="p-3">
+                  <td className="px-6 py-4 text-gray-500">#{customer.uid}</td>
+                  <td className="px-6 py-4 text-gray-500">
                     {customer.name} {customer.lastName?.lastName || ""}
                   </td>
-                  <td className="p-3">{customer.address?.address || "N/A"}</td>
-                  <td className="p-3">{customer.phone}</td>
-                  <td className="p-3">{customer.orders?.length || 0}</td>
+                  <td className="px-6 py-4 text-gray-500">{customer.address?.address || "N/A"}</td>
+                  <td className="px-6 py-4 text-gray-500">{customer.phone}</td>
+                  <td className="px-6 py-4 text-gray-500">{customer.orders?.length || 0}</td>
                 </tr>
               ))}
             </tbody>
@@ -77,7 +78,7 @@ export default function CustomerTable() {
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
           >
-            Previous
+           <ChevronsLeft/>
           </button>
           <span>
             Page {currentPage} of {totalPages}
@@ -89,7 +90,7 @@ export default function CustomerTable() {
             }
             className="px-4 py-2 bg-blue-500 text-white rounded disabled:opacity-50"
           >
-            Next
+            <ChevronsRight/>
           </button>
         </div>
       </div>

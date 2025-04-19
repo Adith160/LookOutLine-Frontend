@@ -17,16 +17,16 @@ const Footer = () => {
   <div className={FooterStyles.leftsection}>
     <img src={logo} alt="LookOutLine" className={FooterStyles.logo}/>
     <div className={FooterStyles.icons}>
-      <a href="#" className={FooterStyles.facebook}>
+      <a href="#" target="_blank" className={FooterStyles.facebook}>
         <Facebook size={24} />
       </a>
-      <a href="#" className={FooterStyles.twitter}>
+      <a href="#" target="_blank" className={FooterStyles.twitter}>
       <AtSign  size={24} />
       </a>
-      <a href="https://www.instagram.com/look_out_line?igsh=MWtyZDc5enZtMXhkcA" className={FooterStyles.instagram}>
+      <a href="https://www.instagram.com/look_out_line?igsh=MWtyZDc5enZtMXhkcA" target="_blank" className={FooterStyles.instagram}>
         <Instagram size={24} />
       </a>
-      <a href="https://www.linkedin.com/company/look-out-line-tech-solutions-pvt-ltd/" className={FooterStyles.linkedIn}>
+      <a href="https://www.linkedin.com/company/look-out-line-tech-solutions-pvt-ltd/" target="_blank" className={FooterStyles.linkedIn}>
         <Linkedin size={24} />
       </a>
     </div>
