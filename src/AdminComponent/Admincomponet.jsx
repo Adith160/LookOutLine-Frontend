@@ -97,14 +97,14 @@ const AdminComponent = () => {
                )}
           </div>
         </div>
-        <span className="mb-4 text-gray-500 text-sm flex gap-1 justify-items-center">
-        <RefreshCcw className="w-4"/>Last updated: {timeAgo}</span>
+        {/* <span className="mb-4 text-gray-500 text-sm flex gap-1 justify-items-center">
+        <RefreshCcw className="w-4"/>Last updated: {timeAgo}</span> */}
         <hr className="text-gray-300"/>
         <div className="flex-1 flex flex-col">
           <div className="overflow-auto">{renderContent()}</div>
         </div>
         </main>
-      </div>
+      </div>  
     </>
   );
 };

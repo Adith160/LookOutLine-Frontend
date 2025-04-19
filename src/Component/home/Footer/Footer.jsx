@@ -26,7 +26,7 @@ const Footer = () => {
       <a href="https://www.instagram.com/look_out_line?igsh=MWtyZDc5enZtMXhkcA" className={FooterStyles.instagram}>
         <Instagram size={24} />
       </a>
-      <a href="#" className={FooterStyles.linkedIn}>
+      <a href="https://www.linkedin.com/company/look-out-line-tech-solutions-pvt-ltd/" className={FooterStyles.linkedIn}>
         <Linkedin size={24} />
       </a>
     </div>
