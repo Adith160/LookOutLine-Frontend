@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Trash2, Pencil } from 'lucide-react';
 
 const Banner = () => {
   const [images, setImages] = useState([]);
@@ -69,7 +70,7 @@ const Banner = () => {
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
-      <div className="max-w-5xl mx-auto bg-white shadow-md rounded-2xl p-6">
+      <div className="max-w-8xl bg-white shadow-md rounded-2xl p-6">
         <h2 className="text-2xl font-bold mb-4">Upload and Manage Images</h2>
 
         {/* Upload input */}
@@ -117,31 +118,31 @@ const Banner = () => {
 
         {/* Image Table */}
         {images.length > 0 && (
-          <table className="min-w-full table-auto border border-gray-300">
-            <thead>
-              <tr className="bg-gray-100 text-left">
-                <th className="px-4 py-2 border">Preview</th>
-                <th className="px-4 py-2 border">Filename</th>
-                <th className="px-4 py-2 border">Actions</th>
+          <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="text-left text-gray-500 text-sm border-b">
+                <th className="px-6 py-3 font-medium">Preview</th>
+                <th className="px-6 py-3 font-medium">Filename</th>
+                <th className="px-6 py-3 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
               {images.map((img, index) => (
-                <tr key={index} className="border-t">
-                  <td className="px-4 py-2 border">
+                <tr key={index} className="">
+                  <td className="px-6 py-4 text-gray-500">
                     <img
                       src={URL.createObjectURL(img)}
                       alt={`img-${index}`}
                       className="w-16 h-16 object-cover rounded"
                     /> 
                   </td>
-                  <td className="px-4 py-2 border">{img.name}</td>
-                  <td className="px-4 py-2 flex space-x-2">
+                  <td className="px-6 py-4 text-gray-500 ">{img.name}</td>
+                  <td className="px-6 py-4 flex">
                     <button
                       onClick={() => triggerEdit(index)}
-                      className="bg-yellow-500 text-white px-2 py-1 rounded text-sm"
+                      className="text-blue-500 cursor-pointer"
                     >
-                      Edit
+                      <Pencil  className='w-5 h-5'/>
                     </button>
                     <input
                       type="file"
@@ -152,9 +153,7 @@ const Banner = () => {
                     />
                     <button
                       onClick={() => handleRemove(index)}
-                      className="bg-red-500 text-white px-2 py-1 rounded text-sm"
-                    >
-                      Delete
+                      className="ml-2 text-green-500 cursor-pointer"><Trash2 className='w-5 h-5' />
                     </button>
                   </td>
                 </tr>
