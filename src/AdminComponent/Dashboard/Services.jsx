@@ -136,7 +136,7 @@ export default function Services() {
               type="number"
               className="p-2 border rounded"
             />
-            <input
+            {/* <input
               name="image"
               value={serviceData.image}
               onChange={handleChange}
@@ -149,7 +149,27 @@ export default function Services() {
               onChange={handleChange}
               placeholder="Service Icon URL"
               className="p-2 border rounded"
-            />
+            /> */}
+            <input
+  type="file"
+  accept="image/*"
+  onChange={(e) => {
+    const file = e.target.files[0];
+    setServiceData({ ...serviceData, image: file });
+  }}
+  className="p-2 border rounded w-full mb-2"
+/>
+
+<input
+  type="file"
+  accept="image/*"
+  onChange={(e) => {
+    const file = e.target.files[0];
+    setServiceData({ ...serviceData, serviceImage: file });
+  }}
+  className="p-2 border rounded w-full mb-2"
+/>
+
             <textarea
               name="description"
               value={serviceData.description}

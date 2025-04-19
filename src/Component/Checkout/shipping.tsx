@@ -143,7 +143,7 @@ function ShippingAddress({
                 : 'border-gray-200 bg-white hover:border-blue-300'
             }`}
           >
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between  items-start">
               <div>
                 <p className="font-bold">
                   {addr.firstName} {addr.lastName}{" "}
@@ -210,7 +210,7 @@ function ShippingAddress({
                 value={formData.firstName}
                 onChange={handleInputChange}
                 required
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
               />
             </div>
             <div>
@@ -222,7 +222,7 @@ function ShippingAddress({
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
               />
             </div>
             <div>
@@ -234,7 +234,7 @@ function ShippingAddress({
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
               />
             </div>
             <div>
@@ -246,7 +246,7 @@ function ShippingAddress({
                 name="zipCode"
                 value={formData.zipCode}
                 onChange={handlePincodeChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
               />
               {loadingLocation && <p className="text-sm text-gray-500">Fetching location...</p>}
               {locationError && <p className="text-sm text-red-500">{locationError}</p>}
@@ -260,7 +260,7 @@ function ShippingAddress({
                 name="address"
                 value={formData.address}
                 onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
               />
             </div>
             <div>
@@ -272,7 +272,7 @@ function ShippingAddress({
                 name="city"
                 value={formData.city}
                 onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
                 readOnly
               />
             </div>
@@ -285,7 +285,7 @@ function ShippingAddress({
                 name="state"
                 value={formData.state}
                 onChange={handleInputChange}
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
                 readOnly
               />
             </div>
@@ -293,7 +293,7 @@ function ShippingAddress({
           <div className="mt-6 flex space-x-4">
             <button
               onClick={onSaveAddress}
-              className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+              className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition h-12 px-4"
             >
               Save Address
             </button>
@@ -323,7 +323,7 @@ function ShippingAddress({
               name="email"
               value={formData.email}
               onChange={handleInputChange}
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 h-12 px-4"
             />
           </div>
         </div>

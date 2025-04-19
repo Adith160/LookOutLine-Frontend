@@ -380,7 +380,7 @@ export default function Products() {
                     </select>
                   )}
                 </div>
-                <div className="col-span-2">
+                {/* <div className="col-span-2">
                   <label className="block mb-2">Product Images (URLs)</label>
                   {productData.imageUrls.map((url, index) => (
                     <input
@@ -397,7 +397,38 @@ export default function Products() {
                       className="p-2 border rounded-lg w-full mb-2"
                     />
                   ))}
-                </div>
+                </div> */}
+                <div className="col-span-2">
+  <label className="block mb-2">Product Images</label>
+  {[0, 1, 2, 3].map((index) => (
+    <input
+      key={index}
+      type="file"
+      accept="image/*"
+      onChange={(e) => {
+        const files = [...(productData.imageFiles || [])];
+        files[index] = e.target.files[0]; // only one file per input
+        setProductData({ ...productData, imageFiles: files });
+      }}
+      className="p-2 border rounded-lg w-full mb-2"
+    />
+  ))}
+
+  <div className="flex flex-wrap gap-2 mt-2">
+    {productData.imageFiles?.map((file, index) =>
+      file ? (
+        <div key={index} className="w-24 h-24 overflow-hidden border rounded">
+          <img
+            src={URL.createObjectURL(file)}
+            alt={`preview-${index}`}
+            className="object-cover w-full h-full"
+          />
+        </div>
+      ) : null
+    )}
+  </div>
+</div>
+
                 <div className="col-span-2">
                   <label className="block mb-2">Key Specifications</label>
                   <textarea
