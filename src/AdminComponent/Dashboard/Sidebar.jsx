@@ -41,7 +41,7 @@ export default function Sidebar({ setActiveTab, activeTab }) {
   );
 
   return (
-    <aside className="w-64 bg-white shadow-md p-4">
+    <aside className="w-72 h-[100vh] bg-white shadow-md p-4">
       <div className="flex items-center justify-center mb-6">
         <Link to="/" className="w-full lg:w-auto">
           <div>

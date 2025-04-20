@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Services from "./Services";
 import axios from "axios";
+import { Cctv, ChevronsLeft, ChevronsRight, Pencil , View , Trash2  } from "lucide-react";
 
 export default function Products() {
   const [showForm, setShowForm] = useState(false);
@@ -10,6 +11,7 @@ export default function Products() {
   const [selectedBrand] = useState("");
   const [selectedCategory] = useState("");
   const [products, setProducts] = useState([]);
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [productData, setProductData] = useState({
     productName: "",
     sku: "",
@@ -73,6 +75,7 @@ export default function Products() {
     setProductData({ ...productData, [name]: value });
   };
 
+  const handleView = (product) => setSelectedProduct(product);
   const handleEdit = (product) => {
     setProductData(product);
     setShowForm(true);
@@ -472,59 +475,65 @@ export default function Products() {
               />
             </div>
 
+            {/* view details */}
+        {selectedProduct && (
+          <div className="fixed inset-0 bg-gray-600 flex justify-center items-center">
+            <div className="bg-white p-6 rounded-lg w-96">
+              <h2 className="text-xl font-semibold">Product Details</h2>
+              <p><strong>Name:</strong> {selectedProduct.productName}</p>
+              <p><strong>Price:</strong> ${selectedProduct.price}</p>
+              <p><strong>SKU:</strong> {selectedProduct.sku}</p>
+              <p><strong>Purchases:</strong> {selectedProduct.purchases}</p>
+              <button onClick={() => setSelectedProduct(null)} className="mt-4 bg-gray-500 text-white p-2 rounded cursor-pointer">Cancel</button>
+            </div>
+          </div>
+        )}
+
             {products.length === 0 ? (
               <p className="text-gray-500">No products available.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full border border-gray-300 rounded-xl shadow-md">
-                  <thead className="bg-gray-100">
-                    <tr>
-                      <th className="text-left px-4 py-2 border-b">Image</th>
-                      <th className="text-left px-4 py-2 border-b">Name</th>
-                      <th className="text-left px-4 py-2 border-b">Brand</th>
-                      <th className="text-left px-4 py-2 border-b">Category</th>
-                      <th className="text-left px-4 py-2 border-b">Price</th>
-                      <th className="text-left px-4 py-2 border-b">Actions</th>
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="text-left text-gray-500 text-sm border-b">
+                      <th className="px-6 py-3 font-medium">Image</th>
+                      <th className="px-6 py-3 font-medium">Name</th>
+                      <th className="px-6 py-3 font-medium">Brand</th>
+                      <th className="px-6 py-3 font-medium">Category</th>
+                      <th className="px-6 py-3 font-medium">Price</th>
+                      <th className="px-6 py-3 font-medium">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredProducts.map((product) => (
                       <tr key={product._id} className="hover:bg-gray-50">
-                        <td className="px-4 py-2 border-b">
+                        <td className="px-4 py-2">
                           {product.imageUrls?.[0] ? (
                             <img
                               src={product.imageUrls[0]}
                               alt={product.productName}
-                              className="w-20 h-16 object-cover rounded"
+                              className="w-10 h-10 rounded-md bg-gray-100 flex items-center justify-center mr-3 border border-gray-400"
                             />
                           ) : (
-                            <span className="text-gray-400 italic">
-                              No Image
+                            <span className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center mr-3 border border-gray-400">
+                              <Cctv />
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-2 border-b">
+                        <td className="px-6 py-4 text-gray-500">
                           {product.productName}
                         </td>
-                        <td className="px-4 py-2 border-b">{product.brand}</td>
-                        <td className="px-4 py-2 border-b">
+                        <td className="px-6 py-4 text-gray-500">{product.brand}</td>
+                        <td className="px-6 py-4 text-gray-500">
                           {product.category}
                         </td>
-                        <td className="px-4 py-2 border-b">₹{product.price}</td>
-                        <td className="px-4 py-2 border-b space-x-2">
-                          <button
-                            onClick={() => handleEdit(product)}
-                            className="bg-yellow-400 text-white px-2 py-1 rounded hover:bg-yellow-500"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            onClick={() => handleDelete(product._id)}
-                            className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
-                          >
-                            Delete
-                          </button>
-                        </td>
+                        <td className="px-6 py-4 text-gray-500">₹{product.price}</td>
+                        <td className="px-6 py-4 flex">
+                  <button onClick={() => handleView(product)} className="text-blue-500 cursor-pointer"><View  className='w-5 h-5'/></button>
+                  <button onClick={() => handleEdit(product)} className="ml-2 text-green-500 cursor-pointer"><Pencil className='w-5 h-5' /></button>
+                  <button onClick={() => handleDelete(product._id)} className="ml-2 text-red-500 cursor-pointer"><Trash2 className='w-5 h-5' /></button>
+                </td>
+                       
                       </tr>
                     ))}
                   </tbody>

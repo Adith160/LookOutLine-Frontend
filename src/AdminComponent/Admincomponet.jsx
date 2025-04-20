@@ -66,9 +66,11 @@ const AdminComponent = () => {
   };
 
   return (
-    <>
-      <div className="flex min-h-screen bg-gray-100 "> 
+    <div className="flex relative">
+      <div className="fixed sidebar"> 
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      </div>
+      <div className="bg-main-bg min-h-screen md:ml-72 w-full  ">
       <main className="flex-1 p-6">
       <div className="flex justify-between items-center mb-6 ">
           <h1 className="text-2xl font-normal">Overview</h1>
@@ -97,15 +99,13 @@ const AdminComponent = () => {
                )}
           </div>
         </div>
-        {/* <span className="mb-4 text-gray-500 text-sm flex gap-1 justify-items-center">
-        <RefreshCcw className="w-4"/>Last updated: {timeAgo}</span> */}
         <hr className="text-gray-300"/>
         <div className="flex-1 flex flex-col">
           <div className="overflow-auto">{renderContent()}</div>
         </div>
-        </main>
+      </main>
       </div>  
-    </>
+    </div>
   );
 };
 
