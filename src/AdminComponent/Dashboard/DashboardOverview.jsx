@@ -334,11 +334,11 @@ export default function DashboardOverview() {
                             <img
                               src={product.imageUrls[0]}
                               alt={product.productName}
-                              className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center mr-3"
+                              className="w-10 h-10 rounded-md bg-gray-100 flex items-center justify-center mr-3 border border-gray-400"
                             />
                           ) : (
                           
-                            <span className="w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center mr-3">
+                            <span className="w-10 h-10 rounded-md bg-gray-100 flex items-center justify-center mr-3 border border-gray-400">
                              <Cctv />
                             </span>
                           )}
