@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MoveRight } from "lucide-react";
 import { cardStyles } from "../Cards/cardStyles";
-import { Link } from 'react-router-dom';
-
+import { Link } from "react-router-dom";
 
 const Cards = () => {
   const [count, setCount] = useState(0);
@@ -45,7 +44,7 @@ const Cards = () => {
         {/* First Box - Cleaning Services */}
         <div className={cardStyles.FirstrectangleBox}>
           <img
-            src="https://iindia.hik-connect.com/views/login/child/attendance/img/img_right.ddbd9252.webp"
+            src="https://static.vecteezy.com/system/resources/thumbnails/029/624/737/small/technician-installing-cctv-camera-for-security-ai-generative-photo.jpg"
             alt="Cleaning Service"
             className={cardStyles.Firstimg}
           />
@@ -78,28 +77,28 @@ const Cards = () => {
             </span>
           </div>
           <p className={cardStyles.proffesional}>
-          Professional and Experienced Staff Ready to Assist You
+            Professional and Experienced Staff Ready to Assist You
           </p>
         </div>
 
         {/* Last Box - Booking Service */}
         <div className={cardStyles.lastmainbox}>
           <img
-            src="https://iindia.hik-connect.com/views/login/child/attendance/img/img_access.68882931.webp"
+            src="https://img.freepik.com/premium-photo/booking-meeting-appointment-computer-online-digital-tablet-office-book-appointmentxa_36325-5792.jpg"
             alt="Booking Service"
             className={cardStyles.lastimg}
           />
           <div className={cardStyles.divlastmain}>
             <div className={cardStyles.div2}>
               <h2 className={cardStyles.easybooking}>
-              Seamless Booking & 
+                Seamless Booking &
                 <br />
                 Instant Communication
               </h2>
               <Link to="/service" className={cardStyles.btn}>
-  Book Now
-  <MoveRight className={cardStyles.icon} />
-</Link>
+                Book Now
+                <MoveRight className={cardStyles.icon} />
+              </Link>
             </div>
           </div>
         </div>
